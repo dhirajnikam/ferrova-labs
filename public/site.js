@@ -1,4 +1,4 @@
-// Basalt Labs — shared behaviour for every page.
+// Ferrova Labs — shared behaviour for every page.
 
 // Footer year
 const yearEl = document.getElementById("year");

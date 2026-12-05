@@ -1,5 +1,5 @@
 :root {
-  /* Basalt Labs: cool stone ground, basalt black, one lava accent */
+  /* Ferrova Labs: cool steel ground, iron black, one forge-orange accent */
   --paper: #F1F2F3;          /* page ground */
   --paper-2: #E4E6E9;
   --surface: #FFFFFF;
@@ -8,17 +8,17 @@
   --muted: #565D67;          /* 5.9:1 on paper */
   --line: #D7DADF;
   --line-strong: #B4BAC2;
-  --night: #0D0F12;          /* basalt */
+  --night: #0D0F12;          /* iron */
   --night-2: #16191E;
   --night-3: #20242B;
   --line-n: rgba(241,242,243,0.10);
   --line-n2: rgba(241,242,243,0.18);
   --on-n: #F1F2F3;
-  --on-n-muted: #A3A9B2;     /* 8.0:1 on basalt */
-  --accent: #B93A0A;         /* lava as text on light: 5.1:1 */
-  --accent-fill: #FF5A1F;    /* lava fill; basalt text on it 6.1:1 */
+  --on-n-muted: #A3A9B2;     /* 8.0:1 on iron */
+  --accent: #B93A0A;         /* forge orange as text on light: 5.1:1 */
+  --accent-fill: #FF5A1F;    /* forge fill; iron text on it 6.1:1 */
   --accent-press: #E84A10;
-  --accent-n: #FF6A33;       /* lava as text on basalt: 6.7:1 */
+  --accent-n: #FF6A33;       /* forge orange as text on iron: 6.7:1 */
   --accent-tint: rgba(255,90,31,0.12);
   --ok-n: #5FC79A;
   --ok-tint: rgba(95,199,154,0.12);
@@ -88,7 +88,7 @@ h3 { font-family: var(--sans); font-size: 19px; font-weight: 600; letter-spacing
 .site-head { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 1px solid var(--line); }
 .head-row { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-.mark { width: 36px; height: 36px; flex: none; }
+.mark { width: 36px; height: 36px; flex: none; color: var(--ink); }
 .brand-name { font-family: var(--display); font-weight: 800; font-size: 23px; line-height: 1; letter-spacing: -0.04em; }
 .brand-name span { font-weight: 500; color: var(--muted); }
 .nav { display: flex; align-items: center; gap: 2px; }
@@ -349,7 +349,7 @@ section.block:has(h2.big) { padding-top: 160px; }
 /* footer */
 .foot { border-top: 1px solid var(--line-n); padding: 72px 0 40px; }
 .foot-brand { display: flex; align-items: center; gap: 12px; margin: 0 0 16px !important; font-family: var(--display); font-weight: 800; font-size: 23px; letter-spacing: -0.04em; color: var(--on-n); }
-.foot-brand .mark { width: 36px; height: 36px; box-shadow: inset 0 0 0 1px var(--line-n2); border-radius: 7px; }
+.foot-brand .mark { color: var(--on-n); }
 .foot-brand > span > span { font-weight: 500; color: var(--on-n-muted); }
 .foot-cols { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 48px; border-bottom: 1px solid var(--line-n); }
 .foot-cols h4 { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--on-n-muted); margin: 0 0 14px; }

@@ -1,4 +1,4 @@
-// Basalt Labs site server: serves ./public and accepts contact requests.
+// Ferrova Labs site server: serves ./public and accepts contact requests.
 // Run: node server.mjs   (PORT=8080 node server.mjs to change port)
 // Submissions are appended to ./data/submissions.jsonl, one JSON object per line.
 // ponytail: file-based store and no rate limiting; swap appendFile for email/CRM and add a rate limit before heavy public traffic.
@@ -77,5 +77,5 @@ export function createSite() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT) || 8080;
-  createSite().listen(port, () => console.log(`Basalt Labs running at http://localhost:${port}`));
+  createSite().listen(port, () => console.log(`Ferrova Labs running at http://localhost:${port}`));
 }

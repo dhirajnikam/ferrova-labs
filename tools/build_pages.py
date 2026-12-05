@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off generator for the Basalt Labs static pages (output: public/*.html)."""
+"""One-off generator for the Ferrova Labs static pages (output: public/*.html)."""
 import sys, os, re
 OUT = sys.argv[1]
 
@@ -31,9 +31,9 @@ def header(active):
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="brand" href="index.html" aria-label="Basalt Labs home">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0D0F12"/><path d="M6.5 13.4L9.25 12L12.0 13.4L9.25 14.8z" fill="#FFFFFF"/><path d="M6.5 13.4L9.25 14.8V25H6.5z" fill="#D7DADF"/><path d="M9.25 14.8L12.0 13.4V25H9.25z" fill="#8E959F"/><path d="M13.25 7.9L16 6.5L18.75 7.9L16 9.3z" fill="#FFB08F"/><path d="M13.25 7.9L16 9.3V25H13.25z" fill="#FF5A1F"/><path d="M16 9.3L18.75 7.9V25H16z" fill="#C43F0D"/><path d="M20.0 15.9L22.75 14.5L25.5 15.9L22.75 17.3z" fill="#FFFFFF"/><path d="M20.0 15.9L22.75 17.3V25H20.0z" fill="#D7DADF"/><path d="M22.75 17.3L25.5 15.9V25H22.75z" fill="#8E959F"/></svg>
-      <span class="brand-name">Basalt<span> Labs</span></span>
+    <a class="brand" href="index.html" aria-label="Ferrova Labs home">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17.5 5Q24 4.4 30.5 5Q34 5 34 8.5V13.5L27.6 16.4Q26.2 17 26.2 18.6V29Q26.2 32.5 29.7 33.5L40.5 36.6Q43 37.3 43 39.5V43H5V39.5Q5 37.3 7.5 36.6L18.3 33.5Q21.8 32.5 21.8 29V18.6Q21.8 17 20.4 16.4L14 13.5V8.5Q14 5 17.5 5Z" fill="currentColor"/><path d="M14 8.5Q14 5 17.5 5Q24 4.4 30.5 5Q34 5 34 8.5V8.6H14Z" fill="#FF5A1F"/></svg>
+      <span class="brand-name">Ferrova<span> Labs</span></span>
     </a>
     <nav class="nav" aria-label="Main">{links}<a href="contact.html" class="btn">Start a project</a></nav>
     <details class="menu">
@@ -43,17 +43,17 @@ def header(active):
   </div>
 </header>"""
 
-MARK_FOOT = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0D0F12"/><path d="M6.5 13.4L9.25 12L12.0 13.4L9.25 14.8z" fill="#FFFFFF"/><path d="M6.5 13.4L9.25 14.8V25H6.5z" fill="#D7DADF"/><path d="M9.25 14.8L12.0 13.4V25H9.25z" fill="#8E959F"/><path d="M13.25 7.9L16 6.5L18.75 7.9L16 9.3z" fill="#FFB08F"/><path d="M13.25 7.9L16 9.3V25H13.25z" fill="#FF5A1F"/><path d="M16 9.3L18.75 7.9V25H16z" fill="#C43F0D"/><path d="M20.0 15.9L22.75 14.5L25.5 15.9L22.75 17.3z" fill="#FFFFFF"/><path d="M20.0 15.9L22.75 17.3V25H20.0z" fill="#D7DADF"/><path d="M22.75 17.3L25.5 15.9V25H22.75z" fill="#8E959F"/></svg>'
+MARK_FOOT = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17.5 5Q24 4.4 30.5 5Q34 5 34 8.5V13.5L27.6 16.4Q26.2 17 26.2 18.6V29Q26.2 32.5 29.7 33.5L40.5 36.6Q43 37.3 43 39.5V43H5V39.5Q5 37.3 7.5 36.6L18.3 33.5Q21.8 32.5 21.8 29V18.6Q21.8 17 20.4 16.4L14 13.5V8.5Q14 5 17.5 5Z" fill="currentColor"/><path d="M14 8.5Q14 5 17.5 5Q24 4.4 30.5 5Q34 5 34 8.5V8.6H14Z" fill="#FF5A1F"/></svg>'
 FOOTER = f"""<footer class="foot night">
   <div class="wrap">
     <div class="foot-cols">
-      <div><p class="foot-brand">{MARK_FOOT}<span>Basalt<span> Labs</span></span></p><p>A full-service software company. Strategy, design, engineering, AI, cloud, quality and support.</p></div>
+      <div><p class="foot-brand">{MARK_FOOT}<span>Ferrova<span> Labs</span></span></p><p>A full-service software company. Strategy, design, engineering, AI, cloud, quality and support.</p></div>
       <div><h4>Services</h4><ul><li><a href="services.html#engineering">Engineering</a></li><li><a href="services.html#ai-data">AI &amp; Data</a></li><li><a href="services.html#cloud">Cloud</a></li><li><a href="services.html#quality">Quality</a></li><li><a href="services.html">All services</a></li></ul></div>
       <div><h4>Products</h4><ul><li><a href="salesbot.html">SalesBot</a></li><li><a href="products.html#supportdesk">SupportDesk AI</a></li><li><a href="products.html#docflow">DocFlow</a></li><li><a href="products.html#pulse">Pulse</a></li><li><a href="products.html#fieldops">FieldOps</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="ai.html">AI practice</a></li><li><a href="about.html#process">Process</a></li></ul></div>
       <div><h4>Start</h4><ul><li><a href="contact.html?engagement=pilot">Plan a pilot</a></li><li><a href="contact.html?engagement=project">Scope a project</a></li><li><a href="contact.html?engagement=team">Build a team</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     </div>
-    <div class="foot-base"><span>© <span id="year">2026</span> Basalt Labs</span><span>Software, end to end</span></div>
+    <div class="foot-base"><span>© <span id="year">2026</span> Ferrova Labs</span><span>Software, end to end</span></div>
   </div>
 </footer>
 <script src="site.js" defer></script>
@@ -71,6 +71,7 @@ def page(file, title, desc, body, active=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -271,14 +272,14 @@ index_groups = "".join(
   "".join(f"<li>{t}</li>" for t, _ in items[:5]) + "</ul></div>"
   for i, (cid, name, _, items) in enumerate(CAPS)).replace("&", "&amp;").replace("&amp;amp;", "&amp;")
 
-page("index.html", "Basalt Labs — Software, end to end",
- "Basalt Labs is a full-service software company: strategy, design, engineering, AI, cloud, quality and support.",
+page("index.html", "Ferrova Labs — Software, end to end",
+ "Ferrova Labs is a full-service software company: strategy, design, engineering, AI, cloud, quality and support.",
 f"""<section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
     <p class="eyebrow">A full-service software company</p>
     <h1 id="hero-title">Every kind of software. <span>And everything in between.</span></h1>
     <div class="hero-row">
-      <p class="lede">Strategy, design, engineering, AI, cloud, testing and long-term support — under one roof. If it runs on a screen, a server or a model, Basalt Labs plans it, builds it and keeps it running.</p>
+      <p class="lede">Strategy, design, engineering, AI, cloud, testing and long-term support — under one roof. If it runs on a screen, a server or a model, Ferrova Labs plans it, builds it and keeps it running.</p>
       <div class="hero-actions">
         <a href="contact.html" class="btn btn-accent">Start a project {ico("up")}</a>
         <a href="services.html" class="btn btn-ghost">View all services</a>
@@ -401,7 +402,7 @@ svc_secs = "".join(
   f'</div><a class="link" href="contact.html?service={SERVICE_VALUE[cid]}">Discuss {name.replace("&", "&amp;").lower() if cid != "ai-data" else "AI &amp; data"} {ico("up", "ico ico-sm")}</a></section>'
   for i, (cid, name, lede, items) in enumerate(CAPS))
 
-page("services.html", "Services — Basalt Labs",
+page("services.html", "Services — Ferrova Labs",
  "Every software service under one roof: strategy, design, engineering, AI and data, cloud, enterprise systems, quality and support.",
 f"""<section class="page-hero" aria-labelledby="page-title">
   <div class="wrap">
@@ -417,7 +418,7 @@ f"""<section class="page-hero" aria-labelledby="page-title">
 {CTA}""")
 
 # ---------- AI ----------
-page("ai.html", "AI practice — Basalt Labs",
+page("ai.html", "AI practice — Ferrova Labs",
  "AI agents, document AI, LLM integration and machine learning — built on solid engineering with evaluation and humans in the loop.",
 f"""<section class="page-hero night lab" aria-labelledby="page-title" style="padding-bottom:0">
   <div class="wrap">
@@ -482,8 +483,8 @@ f"""<section class="page-hero night lab" aria-labelledby="page-title" style="pad
 {CTA}""")
 
 # ---------- about ----------
-page("about.html", "About — Basalt Labs",
- "Basalt Labs is a full-service software company. How we work, our standards and our process.",
+page("about.html", "About — Ferrova Labs",
+ "Ferrova Labs is a full-service software company. How we work, our standards and our process.",
 f"""<section class="page-hero" aria-labelledby="page-title">
   <div class="wrap">
     <p class="crumb"><a href="index.html">Home</a> / About</p>
@@ -499,7 +500,7 @@ f"""<section class="page-hero" aria-labelledby="page-title">
       <h2 id="story-title">Fewer vendors. Better software.</h2>
     </div>
     <div class="story-body">
-      <p>Basalt Labs is built on a simple idea: companies shouldn’t need five different vendors to get one piece of software built, tested and kept running. So we put strategists, designers, engineers, testers, AI specialists and support under one roof.</p>
+      <p>Ferrova Labs is built on a simple idea: companies shouldn’t need five different vendors to get one piece of software built, tested and kept running. So we put strategists, designers, engineers, testers, AI specialists and support under one roof.</p>
       <p>Technology keeps changing — cloud, mobile, now AI. Our approach doesn’t: understand the problem, show working software early, tell the truth about time and cost, and stay after launch.</p>
       <ul class="facts">
         <li><span>What we do</span><span>Every kind of software</span></li>
@@ -542,8 +543,8 @@ svc_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in [("unsure", "
 prod_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in [("none", "No — custom work"), ("salesbot", "SalesBot"), ("supportdesk", "SupportDesk AI"), ("docflow", "DocFlow"), ("pulse", "Pulse"), ("fieldops", "FieldOps")])
 eng_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in [("unsure", "Not sure yet"), ("pilot", "Pilot"), ("project", "Project build"), ("team", "Dedicated team")])
 
-page("contact.html", "Start a project — Basalt Labs",
- "Tell Basalt Labs what you want to build, fix or automate. A senior engineer replies within one business day.",
+page("contact.html", "Start a project — Ferrova Labs",
+ "Tell Ferrova Labs what you want to build, fix or automate. A senior engineer replies within one business day.",
 f"""<section class="block night" aria-labelledby="page-title" style="padding-top:88px">
   <div class="wrap">
     <p class="crumb"><a href="index.html">Home</a> / Contact</p>
@@ -610,8 +611,8 @@ prod_secs = "".join(
   for i, (pid, name, kind, line, feats, _) in enumerate(PRODUCTS))
 prod_nav = "".join(f'<li><a href="#{pid}">{name}</a></li>' for i, (pid, name, *_r) in enumerate(PRODUCTS))
 
-page("products.html", "Products — Basalt Labs",
- "Basalt Labs products: SalesBot AI sales assistant, SupportDesk AI, DocFlow document automation, Pulse analytics and FieldOps field service.",
+page("products.html", "Products — Ferrova Labs",
+ "Ferrova Labs products: SalesBot AI sales assistant, SupportDesk AI, DocFlow document automation, Pulse analytics and FieldOps field service.",
 f"""<section class="page-hero" aria-labelledby="page-title">
   <div class="wrap">
     <p class="crumb"><a href="index.html">Home</a> / Products</p>
@@ -626,7 +627,7 @@ f"""<section class="page-hero" aria-labelledby="page-title">
 {CTA}""")
 
 # ---------- salesbot ----------
-page("salesbot.html", "SalesBot — AI sales assistant by Basalt Labs",
+page("salesbot.html", "SalesBot — AI sales assistant by Ferrova Labs",
  "SalesBot answers questions, qualifies leads and books meetings on your website around the clock, then sends every lead to your CRM.",
 f"""<section class="page-hero night lab" aria-labelledby="page-title" style="padding-bottom:96px">
   <div class="wrap">
@@ -712,7 +713,7 @@ f"""<section class="page-hero night lab" aria-labelledby="page-title" style="pad
 {CTA}""")
 
 # ---------- 404 ----------
-page("404.html", "Page not found — Basalt Labs", "This page does not exist.",
+page("404.html", "Page not found — Ferrova Labs", "This page does not exist.",
 f"""<section class="lost" aria-labelledby="page-title">
   <div class="wrap">
     <p class="eyebrow">Error 404</p>
