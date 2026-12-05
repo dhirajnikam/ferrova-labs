@@ -43,23 +43,51 @@
   </div>
 </header>
 <main id="main">
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap">
-    <p class="eyebrow">A full-service software company</p>
-    <h1 id="hero-title">Every kind of software. <span>And everything in between.</span></h1>
-    <div class="hero-row">
+<section class="hero night" aria-labelledby="hero-title">
+  <img class="hero-ph" src="img/girders-1000.webp" srcset="img/girders-1000.webp 1000w, img/girders-2000.webp 2000w" sizes="(max-width: 900px) 100vw, 64vw" width="1000" height="668" alt="" loading="eager" fetchpriority="high" decoding="async">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">A full-service software company</p>
+      <h1 id="hero-title">Every kind of software. <span>And everything in between.</span></h1>
       <p class="lede">Strategy, design, engineering, AI, cloud, testing and long-term support — under one roof. If it runs on a screen, a server or a model, Ferrova Labs plans it, builds it and keeps it running.</p>
       <div class="hero-actions">
         <a href="contact.html" class="btn btn-accent">Start a project <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a>
         <a href="services.html" class="btn btn-ghost">View all services</a>
       </div>
     </div>
-    <ol class="pillars" aria-label="What we do">
-      <li><b>Advise</b><p>Technology strategy, architecture and roadmaps.</p></li>
-      <li><b>Design</b><p>Research, product design and design systems.</p></li>
-      <li><b>Build</b><p>Web, mobile, desktop, AI, data and integrations.</p></li>
-      <li><b>Run</b><p>Cloud, testing, security, maintenance and support.</p></li>
-    </ol>
+    <div class="hero-stack" aria-label="Illustrative examples of software we build">
+      <div class="hs hs-chat">
+        <div class="hs-top"><span class="sb-avatar"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-bot"/></svg></span><div><b>SalesBot</b><small>on your website</small></div><span class="hs-live">Live</span></div>
+        <div class="pv-msg in">Do you integrate with our CRM?</div>
+        <div class="pv-msg out">Yes — every lead syncs with the full conversation. Shall I book a 20-minute call with the team?</div>
+        <div class="pv-lead"><span>Qualified · Growth</span><span class="hot">Meeting booked</span></div>
+      </div>
+      <div class="hs hs-ship">
+        <div class="hs-h"><b>Release 4.2</b><span>production</span></div>
+        <ul>
+          <li><svg class="ico ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span>1,284 tests passed</span></li>
+          <li><svg class="ico ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span>Security scan clean</span></li>
+          <li><svg class="ico ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span>Deployed · 2 min ago</span></li>
+        </ul>
+        <div class="hs-spark"><span>Response time</span><svg viewBox="0 0 120 28" aria-hidden="true"><polyline points="0,20 12,18 24,21 36,14 48,16 60,11 72,13 84,8 96,10 108,6 120,7" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>182 ms</b></div>
+      </div>
+      <p class="hs-note">Illustrative screens</p>
+    </div>
+  </div>
+</section>
+
+<section class="block what" aria-labelledby="what-title">
+  <div class="wrap">
+    <div class="sec-head split">
+      <h2 id="what-title">Advise. Design. Build. Run.</h2>
+      <p class="lede">One accountable team for the whole life of your software — so nothing gets lost between the people who plan it, the people who build it and the people who keep it running.</p>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="services.html#strategy"><figure><img class="mono" src="img/station-1000.webp" srcset="img/station-1000.webp 1000w, img/station-2000.webp 2000w" sizes="(max-width: 620px) 100vw, (max-width: 1060px) 50vw, 25vw" width="1000" height="750" alt="" loading="lazy" decoding="async"></figure><h3>Advise</h3><p>Technology strategy, architecture reviews and honest roadmaps.</p><span class="go">Strategy <svg class="ico ico-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="tile" href="services.html#design"><figure><img class="mono" src="img/lattice-1000.webp" srcset="img/lattice-1000.webp 1000w, img/lattice-2000.webp 2000w" sizes="(max-width: 620px) 100vw, (max-width: 1060px) 50vw, 25vw" width="1000" height="563" alt="" loading="lazy" decoding="async"></figure><h3>Design</h3><p>Research, product design, prototypes and design systems.</p><span class="go">Design <svg class="ico ico-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="tile" href="services.html#engineering"><figure><img class="mono" src="img/crane-1000.webp" srcset="img/crane-1000.webp 1000w, img/crane-2000.webp 2000w" sizes="(max-width: 620px) 100vw, (max-width: 1060px) 50vw, 25vw" width="1000" height="1500" alt="" loading="lazy" decoding="async"></figure><h3>Build</h3><p>Web, mobile, desktop, AI, data and integrations.</p><span class="go">Engineering <svg class="ico ico-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="tile" href="services.html#cloud"><figure><img class="mono" src="img/datacenter-1000.webp" srcset="img/datacenter-1000.webp 1000w, img/datacenter-2000.webp 2000w" sizes="(max-width: 620px) 100vw, (max-width: 1060px) 50vw, 25vw" width="1000" height="562" alt="" loading="lazy" decoding="async"></figure><h3>Run</h3><p>Cloud, testing, security, maintenance and support.</p><span class="go">Cloud &amp; support <svg class="ico ico-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+    </div>
   </div>
 </section>
 
@@ -148,12 +176,30 @@
     </div>
     <div class="prod-grid">
       <a class="prod-card flagship" href="salesbot.html">
+        <div class="pv pv-sb" aria-hidden="true">
+    <div class="pv-msg out">Hi! I can answer questions, check if we’re a fit and book a call. What brings you here?</div>
+    <div class="pv-msg in">We’re a 40-person sales team and miss leads after hours.</div>
+    <div class="pv-msg out">That’s exactly what I’m for — I reply in seconds, day or night, and qualify each visitor.</div>
+    <div class="pv-msg in">Can it book demos straight into our calendar?</div>
+    <div class="pv-msg out">Yes — I can offer your team’s open slots now. Tuesday 10:00 or Wednesday 14:30?</div>
+    <div class="pv-slots"><span>Tue 10:00</span><span class="on">Wed 14:30</span></div>
+    <div class="pv-lead"><span>Lead · Growth plan</span><span class="hot">Meeting booked</span></div></div>
         <span class="k"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-bot"/></svg>Flagship · AI sales assistant</span>
         <b>SalesBot</b>
         <span class="d">Turns website visitors into qualified meetings, day and night — and puts every lead in your CRM.</span>
         <span class="go">See SalesBot <svg class="ico ico-sm" aria-hidden="true"><use href="#i-up"/></svg></span>
       </a>
-      <a class="prod-card" href="products.html#supportdesk"><span class="k"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-flow"/></svg>AI customer support</span><b>SupportDesk AI</b><span class="d">Resolves routine support requests and routes the rest.</span><span class="go">Learn more <svg class="ico ico-sm" aria-hidden="true"><use href="#i-up"/></svg></span></a><a class="prod-card" href="products.html#docflow"><span class="k"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-file"/></svg>Document automation</span><b>DocFlow</b><span class="d">Reads invoices, contracts and forms and files the data.</span><span class="go">Learn more <svg class="ico ico-sm" aria-hidden="true"><use href="#i-up"/></svg></span></a><a class="prod-card" href="products.html#pulse"><span class="k"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-brain"/></svg>Analytics & reporting</span><b>Pulse</b><span class="d">Dashboards your team can question in plain language.</span><span class="go">Learn more <svg class="ico ico-sm" aria-hidden="true"><use href="#i-up"/></svg></span></a><a class="prod-card" href="products.html#fieldops"><span class="k"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-code"/></svg>Field service app</span><b>FieldOps</b><span class="d">Scheduling and job management for teams on the move.</span><span class="go">Learn more <svg class="ico ico-sm" aria-hidden="true"><use href="#i-up"/></svg></span></a>
+      <a class="prod-card" href="products.html#supportdesk"><div class="pv pv-tickets" aria-hidden="true">
+    <div class="pv-row"><span><b>#4821</b> Where is my order?</span><span class="chip ok">Resolved by AI</span></div>
+    <div class="pv-row"><span><b>#4822</b> Change delivery address</span><span class="chip warn">Draft · review</span></div>
+    <div class="pv-row"><span><b>#4823</b> Item arrived damaged</span><span class="chip ">Sent to agent</span></div></div><span class="k"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-flow"/></svg>AI customer support</span><b>SupportDesk AI</b><span class="d">Resolves routine support requests and routes the rest.</span><span class="go">Learn more <svg class="ico ico-sm" aria-hidden="true"><use href="#i-up"/></svg></span></a><a class="prod-card" href="products.html#docflow"><div class="pv pv-doc" aria-hidden="true">
+    <div class="pv-sheet"><b>Invoice</b><i></i><i style="width:60%"></i><i style="width:75%"></i><i style="width:40%"></i></div>
+    <div class="pv-fields"><span><svg class="ico ico-sm" aria-hidden="true"><use href="#i-check"/></svg>Supplier</span><span><svg class="ico ico-sm" aria-hidden="true"><use href="#i-check"/></svg>Total 3,180.00</span><span><svg class="ico ico-sm" aria-hidden="true"><use href="#i-check"/></svg>Due 30 Jan</span></div></div><span class="k"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-file"/></svg>Document automation</span><b>DocFlow</b><span class="d">Reads invoices, contracts and forms and files the data.</span><span class="go">Learn more <svg class="ico ico-sm" aria-hidden="true"><use href="#i-up"/></svg></span></a><a class="prod-card" href="products.html#pulse"><div class="pv pv-chart" aria-hidden="true">
+    <div class="pv-ask">Which region grew fastest last month?</div>
+    <div class="pv-bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:46%"></i><i style="height:88%"></i><i style="height:60%"></i><i style="height:66%"></i></div></div><span class="k"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-brain"/></svg>Analytics & reporting</span><b>Pulse</b><span class="d">Dashboards your team can question in plain language.</span><span class="go">Learn more <svg class="ico ico-sm" aria-hidden="true"><use href="#i-up"/></svg></span></a><a class="prod-card" href="products.html#fieldops"><div class="pv pv-jobs" aria-hidden="true">
+    <div class="pv-row"><span><b>08:30</b> Boiler service · Unit 4</span><span class="chip ok">On site</span></div>
+    <div class="pv-row"><span><b>11:00</b> Install · Elm Street</span><span class="chip warn">En route</span></div>
+    <div class="pv-row"><span><b>14:15</b> Safety inspection</span><span class="chip ">Scheduled</span></div></div><span class="k"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-code"/></svg>Field service app</span><b>FieldOps</b><span class="d">Scheduling and job management for teams on the move.</span><span class="go">Learn more <svg class="ico ico-sm" aria-hidden="true"><use href="#i-up"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -172,7 +218,15 @@
   </div>
 </section>
 
-<section class="block" aria-labelledby="ai-title" style="padding-top:0">
+<section class="band night has-bg" aria-labelledby="band-title">
+  <img class="bg mono" src="img/mist-1000.webp" srcset="img/mist-1000.webp 1000w, img/mist-2000.webp 2000w" sizes="100vw" width="1000" height="1343" alt="" loading="lazy" decoding="async">
+  <div class="wrap">
+    <h2 id="band-title">The people who plan your software are the people who build it — and keep it running.</h2>
+    <a class="link" href="about.html">How we work <svg class="ico ico-sm" aria-hidden="true"><use href="#i-up"/></svg></a>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="ai-title">
   <div class="wrap">
     <div class="sec-head">
       <div><h2 class="big" id="ai-title">AI, built on solid engineering.</h2></div>
@@ -215,12 +269,14 @@
 </div>
 
 <section class="block" aria-labelledby="engage-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><h2 id="engage-title">Three ways to work with us.</h2></div>
-      <p class="lede">Pick the shape that fits where you are today. Change it as you grow.</p>
-    </div>
-    <div class="models">
+  <div class="wrap engage">
+    <figure class="engage-ph"><img class="mono" src="img/foundry-1000.webp" srcset="img/foundry-1000.webp 1000w, img/foundry-2000.webp 2000w" sizes="(max-width: 1060px) 100vw, 40vw" width="1000" height="677" alt="" loading="lazy" decoding="async"></figure>
+    <div>
+      <div class="sec-head">
+        <h2 id="engage-title">Three ways to work with us.</h2>
+        <p class="lede">Pick the shape that fits where you are today. Change it as you grow.</p>
+      </div>
+      <div class="models stack">
   <article class="model">
     <h3>Pilot</h3><p class="tag">Most clients start here</p>
     <p>A short, fixed-scope project that proves one idea — AI or otherwise — on your own data.</p>
@@ -240,6 +296,7 @@
     <a class="link" href="contact.html?engagement=team">Build a team <svg class="ico ico-sm" aria-hidden="true"><use href="#i-up"/></svg></a>
   </article>
 </div>
+    </div>
   </div>
 </section>
 
@@ -255,7 +312,8 @@
   </div>
 </section>
 
-<section class="cta-band night" aria-labelledby="cta-title">
+<section class="cta-band night has-bg" aria-labelledby="cta-title">
+  <img class="bg mono" src="img/tracks-1000.webp" srcset="img/tracks-1000.webp 1000w, img/tracks-2000.webp 2000w" sizes="100vw" width="1000" height="831" alt="" loading="lazy" decoding="async">
   <div class="wrap">
     <h2 class="big" id="cta-title">Have something to build? Let’s talk.</h2>
     <a href="contact.html" class="btn btn-accent">Start a project <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a>
@@ -271,7 +329,7 @@
       <div><h4>Company</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="ai.html">AI practice</a></li><li><a href="about.html#process">Process</a></li></ul></div>
       <div><h4>Start</h4><ul><li><a href="contact.html?engagement=pilot">Plan a pilot</a></li><li><a href="contact.html?engagement=project">Scope a project</a></li><li><a href="contact.html?engagement=team">Build a team</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     </div>
-    <div class="foot-base"><span>© <span id="year">2026</span> Ferrova Labs</span><span>Software, end to end</span></div>
+    <div class="foot-base"><span>© <span id="year">2026</span> Ferrova Labs</span><span>Software, end to end · Photography via Unsplash</span></div>
   </div>
 </footer>
 <script src="site.js" defer></script>

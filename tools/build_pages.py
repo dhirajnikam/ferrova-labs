@@ -25,6 +25,22 @@ NAV = [("products.html", "Products"), ("services.html", "Services"), ("ai.html",
 def ico(name, cls="ico"):
     return f'<svg class="{cls}" aria-hidden="true"><use href="#i-{name}"/></svg>'
 
+def _webp_size(path):
+    b = open(path, "rb").read(30)
+    kind = b[12:16]
+    if kind == b"VP8X": return 1 + int.from_bytes(b[24:27], "little"), 1 + int.from_bytes(b[27:30], "little")
+    if kind == b"VP8 ": return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
+    if kind == b"VP8L":
+        bits = int.from_bytes(b[21:25], "little"); return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    raise ValueError(path)
+
+def photo(name, alt="", cls="", sizes="100vw", eager=False):
+    """Responsive Unsplash photo from public/img (name-1000.webp / name-2000.webp). alt="" marks it decorative."""
+    w, h = _webp_size(os.path.join(OUT, "img", f"{name}-1000.webp"))
+    load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<img class="{cls}" src="img/{name}-1000.webp" srcset="img/{name}-1000.webp 1000w, img/{name}-2000.webp 2000w" '
+            f'sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" {load} decoding="async">')
+
 def header(active):
     cur = ' aria-current="page"'
     links = "".join(f'<a href="{h}"{cur if h == active else ""}>{t}</a>' for h, t in NAV)
@@ -53,7 +69,7 @@ FOOTER = f"""<footer class="foot night">
       <div><h4>Company</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="ai.html">AI practice</a></li><li><a href="about.html#process">Process</a></li></ul></div>
       <div><h4>Start</h4><ul><li><a href="contact.html?engagement=pilot">Plan a pilot</a></li><li><a href="contact.html?engagement=project">Scope a project</a></li><li><a href="contact.html?engagement=team">Build a team</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     </div>
-    <div class="foot-base"><span>© <span id="year">2026</span> Ferrova Labs</span><span>Software, end to end</span></div>
+    <div class="foot-base"><span>© <span id="year">2026</span> Ferrova Labs</span><span>Software, end to end · Photography via Unsplash</span></div>
   </div>
 </footer>
 <script src="site.js" defer></script>
@@ -86,7 +102,8 @@ def page(file, title, desc, body, active=None):
     with open(os.path.join(OUT, file), "w") as f:
         f.write(html)
 
-CTA = f"""<section class="cta-band night" aria-labelledby="cta-title">
+CTA = f"""<section class="cta-band night has-bg" aria-labelledby="cta-title">
+  {photo("tracks", cls="bg mono")}
   <div class="wrap">
     <h2 class="big" id="cta-title">Have something to build? <em>Let’s talk.</em></h2>
     <a href="contact.html" class="btn btn-accent">Start a project {ico("up")}</a>
@@ -266,6 +283,31 @@ PRODUCTS = [
   ("fieldops", "FieldOps", "Field service app", "Scheduling and job management for teams on the move.", ["Job scheduling and dispatch", "Offline checklists, photos and signatures", "iOS and Android apps for technicians", "Live job status for the office"], "code"),
 ]
 
+
+# Illustrative product previews (decorative; the products pages describe what each one does)
+def chip(text, tone=""): return f'<span class="chip {tone}">{text}</span>'
+PREVIEW = {
+  "supportdesk": f"""<div class="pv pv-tickets" aria-hidden="true">
+    <div class="pv-row"><span><b>#4821</b> Where is my order?</span>{chip("Resolved by AI", "ok")}</div>
+    <div class="pv-row"><span><b>#4822</b> Change delivery address</span>{chip("Draft · review", "warn")}</div>
+    <div class="pv-row"><span><b>#4823</b> Item arrived damaged</span>{chip("Sent to agent")}</div></div>""",
+  "docflow": f"""<div class="pv pv-doc" aria-hidden="true">
+    <div class="pv-sheet"><b>Invoice</b><i></i><i style="width:60%"></i><i style="width:75%"></i><i style="width:40%"></i></div>
+    <div class="pv-fields"><span>{ico("check", "ico ico-sm")}Supplier</span><span>{ico("check", "ico ico-sm")}Total 3,180.00</span><span>{ico("check", "ico ico-sm")}Due 30 Jan</span></div></div>""",
+  "pulse": """<div class="pv pv-chart" aria-hidden="true">
+    <div class="pv-ask">Which region grew fastest last month?</div>
+    <div class="pv-bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:46%"></i><i style="height:88%"></i><i style="height:60%"></i><i style="height:66%"></i></div></div>""",
+  "fieldops": f"""<div class="pv pv-jobs" aria-hidden="true">
+    <div class="pv-row"><span><b>08:30</b> Boiler service · Unit 4</span>{chip("On site", "ok")}</div>
+    <div class="pv-row"><span><b>11:00</b> Install · Elm Street</span>{chip("En route", "warn")}</div>
+    <div class="pv-row"><span><b>14:15</b> Safety inspection</span>{chip("Scheduled")}</div></div>""",
+}
+SB_PREVIEW = """<div class="pv pv-sb" aria-hidden="true">
+    <div class="pv-msg in">Can it book demos straight into our calendar?</div>
+    <div class="pv-msg out">Yes — I can offer your team’s open slots now. Tuesday 10:00 or Wednesday 14:30?</div>
+    <div class="pv-slots"><span>Tue 10:00</span><span class="on">Wed 14:30</span></div>
+    <div class="pv-lead"><span>Lead · Growth plan</span><span class="hot">Meeting booked</span></div></div>"""
+
 # ---------- index ----------
 index_groups = "".join(
   f'<div class="group"><h3><a href="services.html#{cid}">{name}</a></h3><ul>' +
@@ -274,23 +316,51 @@ index_groups = "".join(
 
 page("index.html", "Ferrova Labs — Software, end to end",
  "Ferrova Labs is a full-service software company: strategy, design, engineering, AI, cloud, quality and support.",
-f"""<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap">
-    <p class="eyebrow">A full-service software company</p>
-    <h1 id="hero-title">Every kind of software. <span>And everything in between.</span></h1>
-    <div class="hero-row">
+f"""<section class="hero night" aria-labelledby="hero-title">
+  {photo("girders", cls="hero-ph", sizes="(max-width: 900px) 100vw, 64vw", eager=True)}
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">A full-service software company</p>
+      <h1 id="hero-title">Every kind of software. <span>And everything in between.</span></h1>
       <p class="lede">Strategy, design, engineering, AI, cloud, testing and long-term support — under one roof. If it runs on a screen, a server or a model, Ferrova Labs plans it, builds it and keeps it running.</p>
       <div class="hero-actions">
         <a href="contact.html" class="btn btn-accent">Start a project {ico("up")}</a>
         <a href="services.html" class="btn btn-ghost">View all services</a>
       </div>
     </div>
-    <ol class="pillars" aria-label="What we do">
-      <li><b>Advise</b><p>Technology strategy, architecture and roadmaps.</p></li>
-      <li><b>Design</b><p>Research, product design and design systems.</p></li>
-      <li><b>Build</b><p>Web, mobile, desktop, AI, data and integrations.</p></li>
-      <li><b>Run</b><p>Cloud, testing, security, maintenance and support.</p></li>
-    </ol>
+    <div class="hero-stack" aria-label="Illustrative examples of software we build">
+      <div class="hs hs-chat">
+        <div class="hs-top"><span class="sb-avatar">{ico("bot", "ico ico-sm")}</span><div><b>SalesBot</b><small>on your website</small></div><span class="hs-live">Live</span></div>
+        <div class="pv-msg in">Do you integrate with our CRM?</div>
+        <div class="pv-msg out">Yes — every lead syncs with the full conversation. Shall I book a 20-minute call with the team?</div>
+        <div class="pv-lead"><span>Qualified · Growth</span><span class="hot">Meeting booked</span></div>
+      </div>
+      <div class="hs hs-ship">
+        <div class="hs-h"><b>Release 4.2</b><span>production</span></div>
+        <ul>
+          <li>{ico("check", "ico ico-sm")}<span>1,284 tests passed</span></li>
+          <li>{ico("check", "ico ico-sm")}<span>Security scan clean</span></li>
+          <li>{ico("check", "ico ico-sm")}<span>Deployed · 2 min ago</span></li>
+        </ul>
+        <div class="hs-spark"><span>Response time</span><svg viewBox="0 0 120 28" aria-hidden="true"><polyline points="0,20 12,18 24,21 36,14 48,16 60,11 72,13 84,8 96,10 108,6 120,7" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>182 ms</b></div>
+      </div>
+      <p class="hs-note">Illustrative screens</p>
+    </div>
+  </div>
+</section>
+
+<section class="block what" aria-labelledby="what-title">
+  <div class="wrap">
+    <div class="sec-head split">
+      <h2 id="what-title">Advise. Design. Build. Run.</h2>
+      <p class="lede">One accountable team for the whole life of your software — so nothing gets lost between the people who plan it, the people who build it and the people who keep it running.</p>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="services.html#strategy"><figure>{photo("station", cls="mono", sizes="(max-width: 620px) 100vw, (max-width: 1060px) 50vw, 25vw")}</figure><h3>Advise</h3><p>Technology strategy, architecture reviews and honest roadmaps.</p><span class="go">Strategy {ico("arrow", "ico ico-sm")}</span></a>
+      <a class="tile" href="services.html#design"><figure>{photo("lattice", cls="mono", sizes="(max-width: 620px) 100vw, (max-width: 1060px) 50vw, 25vw")}</figure><h3>Design</h3><p>Research, product design, prototypes and design systems.</p><span class="go">Design {ico("arrow", "ico ico-sm")}</span></a>
+      <a class="tile" href="services.html#engineering"><figure>{photo("crane", cls="mono", sizes="(max-width: 620px) 100vw, (max-width: 1060px) 50vw, 25vw")}</figure><h3>Build</h3><p>Web, mobile, desktop, AI, data and integrations.</p><span class="go">Engineering {ico("arrow", "ico ico-sm")}</span></a>
+      <a class="tile" href="services.html#cloud"><figure>{photo("datacenter", cls="mono", sizes="(max-width: 620px) 100vw, (max-width: 1060px) 50vw, 25vw")}</figure><h3>Run</h3><p>Cloud, testing, security, maintenance and support.</p><span class="go">Cloud &amp; support {ico("arrow", "ico ico-sm")}</span></a>
+    </div>
   </div>
 </section>
 
@@ -312,12 +382,13 @@ f"""<section class="hero" aria-labelledby="hero-title">
     </div>
     <div class="prod-grid">
       <a class="prod-card flagship" href="salesbot.html">
+        {SB_PREVIEW.replace('<div class="pv-msg in">Can it', '<div class="pv-msg out">Hi! I can answer questions, check if we’re a fit and book a call. What brings you here?</div>\n    <div class="pv-msg in">We’re a 40-person sales team and miss leads after hours.</div>\n    <div class="pv-msg out">That’s exactly what I’m for — I reply in seconds, day or night, and qualify each visitor.</div>\n    <div class="pv-msg in">Can it')}
         <span class="k">{ico("bot", "ico ico-sm")}Flagship · AI sales assistant</span>
         <b>SalesBot</b>
         <span class="d">Turns website visitors into qualified meetings, day and night — and puts every lead in your CRM.</span>
         <span class="go">See SalesBot {ico("up", "ico ico-sm")}</span>
       </a>
-      {"".join(f'<a class="prod-card" href="products.html#{pid}"><span class="k">{ico(i, "ico ico-sm")}{kind}</span><b>{name}</b><span class="d">{line}</span><span class="go">Learn more {ico("up", "ico ico-sm")}</span></a>' for pid, name, kind, line, _, i in PRODUCTS[1:])}
+      {"".join(f'<a class="prod-card" href="products.html#{pid}">{PREVIEW[pid]}<span class="k">{ico(i, "ico ico-sm")}{kind}</span><b>{name}</b><span class="d">{line}</span><span class="go">Learn more {ico("up", "ico ico-sm")}</span></a>' for pid, name, kind, line, _, i in PRODUCTS[1:])}
     </div>
   </div>
 </section>
@@ -336,7 +407,15 @@ f"""<section class="hero" aria-labelledby="hero-title">
   </div>
 </section>
 
-<section class="block" aria-labelledby="ai-title" style="padding-top:0">
+<section class="band night has-bg" aria-labelledby="band-title">
+  {photo("mist", cls="bg mono")}
+  <div class="wrap">
+    <h2 id="band-title">The people who plan your software are the people who build it — and keep it running.</h2>
+    <a class="link" href="about.html">How we work {ico("up", "ico ico-sm")}</a>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="ai-title">
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Featured practice</p><h2 class="big" id="ai-title">AI, built on <em>solid engineering.</em></h2></div>
@@ -374,12 +453,15 @@ f"""<section class="hero" aria-labelledby="hero-title">
 {INDUSTRIES}
 
 <section class="block" aria-labelledby="engage-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">Engagements</p><h2 id="engage-title">Three ways <em>to work with us.</em></h2></div>
-      <p class="lede">Pick the shape that fits where you are today. Change it as you grow.</p>
+  <div class="wrap engage">
+    <figure class="engage-ph">{photo("foundry", cls="mono", sizes="(max-width: 1060px) 100vw, 40vw")}</figure>
+    <div>
+      <div class="sec-head">
+        <h2 id="engage-title">Three ways <em>to work with us.</em></h2>
+        <p class="lede">Pick the shape that fits where you are today. Change it as you grow.</p>
+      </div>
+      {MODELS.replace('class="models"', 'class="models stack"')}
     </div>
-    {MODELS}
   </div>
 </section>
 
@@ -404,11 +486,14 @@ svc_secs = "".join(
 
 page("services.html", "Services — Ferrova Labs",
  "Every software service under one roof: strategy, design, engineering, AI and data, cloud, enterprise systems, quality and support.",
-f"""<section class="page-hero" aria-labelledby="page-title">
-  <div class="wrap">
-    <p class="crumb"><a href="index.html">Home</a> / Services</p>
-    <h1 id="page-title">Every service, <em>one partner.</em></h1>
-    <p class="lede">Forty-two services across eight practices. Use one, or let us run the whole thing from strategy to support.</p>
+f"""<section class="page-hero has-ph" aria-labelledby="page-title">
+  <div class="wrap ph-grid">
+    <div>
+      <p class="crumb"><a href="index.html">Home</a> / Services</p>
+      <h1 id="page-title">Every service, <em>one partner.</em></h1>
+      <p class="lede">Forty-two services across eight practices. Use one, or let us run the whole thing from strategy to support.</p>
+    </div>
+    <figure class="ph-frame">{photo("cabinets", cls="mono", sizes="(max-width: 900px) 100vw, 40vw", eager=True)}</figure>
   </div>
 </section>
 <div class="wrap svc-layout">
@@ -485,11 +570,14 @@ f"""<section class="page-hero night lab" aria-labelledby="page-title" style="pad
 # ---------- about ----------
 page("about.html", "About — Ferrova Labs",
  "Ferrova Labs is a full-service software company. How we work, our standards and our process.",
-f"""<section class="page-hero" aria-labelledby="page-title">
-  <div class="wrap">
-    <p class="crumb"><a href="index.html">Home</a> / About</p>
-    <h1 id="page-title">One team. The whole job.</h1>
-    <p class="lede">A full-service software company built on one rule: the people who plan your software are the people who build it and keep it running.</p>
+f"""<section class="page-hero has-ph" aria-labelledby="page-title">
+  <div class="wrap ph-grid">
+    <div>
+      <p class="crumb"><a href="index.html">Home</a> / About</p>
+      <h1 id="page-title">One team. The whole job.</h1>
+      <p class="lede">A full-service software company built on one rule: the people who plan your software are the people who build it and keep it running.</p>
+    </div>
+    <figure class="ph-frame">{photo("foundry", cls="mono", sizes="(max-width: 900px) 100vw, 40vw", eager=True)}</figure>
   </div>
 </section>
 
@@ -557,6 +645,7 @@ f"""<section class="block night" aria-labelledby="page-title" style="padding-top
           <li><div><b>We reply within one business day</b><span>With questions, and a time to talk if it’s a fit.</span></div></li>
           <li><div><b>You get a first-step proposal</b><span>Scope, rough cost and timeline, sized to your budget.</span></div></li>
         </ol>
+        <figure class="ph-frame contact-ph">{photo("forest", cls="mono", sizes="(max-width: 1060px) 100vw, 45vw")}</figure>
       </div>
 
       <form class="form" id="contact-form" action="/api/contact" method="post" novalidate>
@@ -606,6 +695,7 @@ f"""<section class="block night" aria-labelledby="page-title" style="padding-top
 prod_secs = "".join(
   f'''<section class="svc-sec" id="{pid}" aria-labelledby="h-{pid}"><span class="num">{kind}</span>
   <h2 id="h-{pid}">{name}</h2><p class="lede">{line}</p>
+  {PREVIEW.get(pid, SB_PREVIEW).replace('class="pv ', 'class="pv pv-lg ')}
   <div class="svc-items">{"".join(f'<div class="svc-item feat">{ico("check", "ico ico-sm")}<span>{f}</span></div>' for f in feats)}</div>
   <div class="prod-actions"><a class="btn btn-accent" href="contact.html?product={pid}&amp;engagement=unsure">Book a {name} demo {ico("up")}</a>{'<a class="btn btn-ghost" href="salesbot.html">Try the live demo</a>' if pid == "salesbot" else ""}</div></section>'''
   for i, (pid, name, kind, line, feats, _) in enumerate(PRODUCTS))
@@ -613,11 +703,14 @@ prod_nav = "".join(f'<li><a href="#{pid}">{name}</a></li>' for i, (pid, name, *_
 
 page("products.html", "Products — Ferrova Labs",
  "Ferrova Labs products: SalesBot AI sales assistant, SupportDesk AI, DocFlow document automation, Pulse analytics and FieldOps field service.",
-f"""<section class="page-hero" aria-labelledby="page-title">
-  <div class="wrap">
+f"""<section class="page-hero has-ph" aria-labelledby="page-title">
+  <div class="wrap ph-grid">
+    <div>
     <p class="crumb"><a href="index.html">Home</a> / Products</p>
     <h1 id="page-title">Software we <em>build and sell.</em></h1>
     <p class="lede">Proven products you can switch on quickly — set up, connected to your systems and supported by our team. Need something they don’t do? <a href="services.html">We’ll build it.</a></p>
+    </div>
+    <figure class="ph-frame">{photo("code", cls="mono", sizes="(max-width: 900px) 100vw, 40vw", eager=True)}</figure>
   </div>
 </section>
 <div class="wrap svc-layout">

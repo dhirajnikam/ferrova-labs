@@ -1,0 +1,15 @@
+Photographs from Unsplash (https://unsplash.com/license — free for commercial use, attribution not required but given here).
+
+girders     Alain Pham          https://unsplash.com/photos/P_qvsF7Yodw
+tracks      Mihai Lazăr          https://unsplash.com/photos/8QZz0b3wsvE
+mist        Neelkamal Deka       https://unsplash.com/photos/9-lAaGgY6Uc
+station     Ryan Miller          https://unsplash.com/photos/hfAzRsAAy2A
+lattice     Roman Serdyuk        https://unsplash.com/photos/wFFw_xUTXOY
+crane       Adam Birkett         https://unsplash.com/photos/y1gd1-xqdqg
+foundry     The New York Public Library  https://unsplash.com/photos/_atmac_wxyQ
+datacenter  Taylor Vick          https://unsplash.com/photos/aWslrFhs1w4
+cabinets    Tony Marinescu       https://unsplash.com/photos/fImCPTZ026U
+code        Jakub Żerdzicki      https://unsplash.com/photos/WD7S-Lz12Es
+forest      Derek Story          https://unsplash.com/photos/Kd7Fdg337Qk
+
+Black-and-white grade is applied in CSS (img.mono); files are unmodified.

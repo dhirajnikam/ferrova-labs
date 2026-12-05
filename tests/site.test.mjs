@@ -62,6 +62,18 @@ describe("pages and links", () => {
     }
   });
 
+  test("every image exists, has alt text and a responsive srcset", async () => {
+    for (const p of PAGES) {
+      const html = await (await fetch(`${base}/${p}`)).text();
+      for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+        assert.match(tag, /\salt="[^"]*"/, `${p}: img without alt`);
+        const urls = [tag.match(/\ssrc="([^"]+)"/)[1], ...[...(tag.match(/srcset="([^"]+)"/)?.[1] ?? "").matchAll(/(\S+)\s+\d+w/g)].map(m => m[1])];
+        assert.ok(urls.length > 1, `${p}: img without srcset`);
+        for (const u of urls) assert.equal((await fetch(`${base}/${u}`)).status, 200, `${p} → ${u}`);
+      }
+    }
+  });
+
   test("every page links to every main section of the site", async () => {
     for (const p of PAGES) {
       const html = await (await fetch(`${base}/${p}`)).text();
