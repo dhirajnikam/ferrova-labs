@@ -20,7 +20,7 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
   <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M12 9a4.17 4.17 0 0 1-3 4"/><path d="M16 8V5a2 2 0 0 1 2-2"/><path d="M6 18a4 4 0 0 1-2-7.465"/><path d="M6.004 5.125a4 4 0 0 0-2.526 5.77"/><path d="M6.294 6.294A3 3 0 1 1 12 5v13a4 4 0 1 1-7.967-.518"/><circle cx="16" cy="13" r=".5" fill="currentColor"/><circle cx="18" cy="3" r=".5" fill="currentColor"/><circle cx="20" cy="21" r=".5" fill="currentColor"/><circle cx="20" cy="8" r=".5" fill="currentColor"/></symbol>
 </svg>"""
 
-NAV = [("services.html", "Services"), ("ai.html", "AI"), ("products.html", "Products"), ("about.html", "About"), ("contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("services.html", "Services"), ("ai.html", "AI"), ("products.html", "Products"), ("about.html", "About")]
 
 def ico(name, cls="ico"):
     return f'<svg class="{cls}" aria-hidden="true"><use href="#i-{name}"/></svg>'
@@ -54,7 +54,7 @@ def header(active):
     <nav class="nav" aria-label="Main">{links}<a href="contact.html" class="btn">Start a project</a></nav>
     <details class="menu">
       <summary aria-label="Menu">{ico("menu", "ico ico-lg i-open")}{ico("x", "ico ico-lg i-close")}</summary>
-      <nav class="menu-panel" aria-label="Mobile"><a href="index.html"{cur if active == "index.html" else ""}>Home</a>{links}<a href="contact.html" class="btn">Start a project</a></nav>
+      <nav class="menu-panel" aria-label="Mobile">{links}<a href="contact.html" class="btn">Start a project</a></nav>
     </details>
   </div>
 </header>"""

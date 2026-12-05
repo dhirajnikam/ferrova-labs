@@ -64,11 +64,14 @@ describe("pages and links", () => {
 
   const PRACTICES = ["strategy", "design", "engineering", "ai-data", "cloud", "enterprise", "quality", "support"];
 
-  test("Services is the first item in the main navigation on every page", async () => {
+  test("every page's main navigation starts Home, Services and has one link to the contact page", async () => {
     for (const p of PAGES) {
       const html = await (await fetch(`${base}/${p}`)).text();
-      const nav = html.match(/<nav class="nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
-      assert.match(nav, /^\s*<a href="services\.html"/, `${p}: first nav link is not Services`);
+      for (const cls of ["nav", "menu-panel"]) {
+        const nav = html.match(new RegExp(`<nav class="${cls}"[^>]*>([\\s\\S]*?)<\\/nav>`))[1];
+        assert.match(nav, /^\s*<a href="index\.html"[^>]*>Home<\/a><a href="services\.html"/, `${p} ${cls}: should start Home, Services`);
+        assert.equal(nav.match(/href="contact\.html"/g).length, 1, `${p} ${cls}: Contact and Start a project both link to contact.html`);
+      }
     }
   });
 
