@@ -1,4 +1,4 @@
-// Tidewell Labs — shared behaviour for every page.
+// Basalt Labs — shared behaviour for every page.
 
 // Footer year
 const yearEl = document.getElementById("year");
@@ -38,6 +38,7 @@ tabs.forEach((t, i) => {
 
 // Services page: highlight the section in view
 const svcLinks = [...document.querySelectorAll(".svc-nav a")];
+svcLinks[0]?.classList.add("on"); // first section is in view on load
 if (svcLinks.length && "IntersectionObserver" in window) {
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => {

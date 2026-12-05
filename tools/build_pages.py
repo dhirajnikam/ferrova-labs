@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""One-off generator for the Tidewell Labs static pages (output: public/*.html)."""
-import sys, os
+"""One-off generator for the Basalt Labs static pages (output: public/*.html)."""
+import sys, os, re
 OUT = sys.argv[1]
 
 SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -29,12 +29,11 @@ def header(active):
     cur = ' aria-current="page"'
     links = "".join(f'<a href="{h}"{cur if h == active else ""}>{t}</a>' for h, t in NAV)
     return f"""<a class="skip" href="#main">Skip to content</a>
-<div class="util"><div class="wrap"><span>Tidewell Labs · Software, end to end · Est. 2009</span><a href="contact.html">Start a project →</a></div></div>
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="brand" href="index.html" aria-label="Tidewell Labs home">
-      <svg class="seal" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#101820"/><circle cx="24" cy="24" r="19.5" fill="none" stroke="#F3F0E8" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="1.5 2"/><text x="24" y="30.5" text-anchor="middle" font-family="Instrument Serif, serif" font-size="20" fill="#F3F0E8">T<tspan font-style="italic" fill="#F07A52">L</tspan></text></svg>
-      <span class="brand-name">Tidewell Labs<small>Est. 2009</small></span>
+    <a class="brand" href="index.html" aria-label="Basalt Labs home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0D0F12"/><path d="M6.5 13.4L9.25 12L12.0 13.4L9.25 14.8z" fill="#FFFFFF"/><path d="M6.5 13.4L9.25 14.8V25H6.5z" fill="#D7DADF"/><path d="M9.25 14.8L12.0 13.4V25H9.25z" fill="#8E959F"/><path d="M13.25 7.9L16 6.5L18.75 7.9L16 9.3z" fill="#FFB08F"/><path d="M13.25 7.9L16 9.3V25H13.25z" fill="#FF5A1F"/><path d="M16 9.3L18.75 7.9V25H16z" fill="#C43F0D"/><path d="M20.0 15.9L22.75 14.5L25.5 15.9L22.75 17.3z" fill="#FFFFFF"/><path d="M20.0 15.9L22.75 17.3V25H20.0z" fill="#D7DADF"/><path d="M22.75 17.3L25.5 15.9V25H22.75z" fill="#8E959F"/></svg>
+      <span class="brand-name">Basalt<span> Labs</span></span>
     </a>
     <nav class="nav" aria-label="Main">{links}<a href="contact.html" class="btn">Start a project</a></nav>
     <details class="menu">
@@ -44,17 +43,17 @@ def header(active):
   </div>
 </header>"""
 
+MARK_FOOT = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0D0F12"/><path d="M6.5 13.4L9.25 12L12.0 13.4L9.25 14.8z" fill="#FFFFFF"/><path d="M6.5 13.4L9.25 14.8V25H6.5z" fill="#D7DADF"/><path d="M9.25 14.8L12.0 13.4V25H9.25z" fill="#8E959F"/><path d="M13.25 7.9L16 6.5L18.75 7.9L16 9.3z" fill="#FFB08F"/><path d="M13.25 7.9L16 9.3V25H13.25z" fill="#FF5A1F"/><path d="M16 9.3L18.75 7.9V25H16z" fill="#C43F0D"/><path d="M20.0 15.9L22.75 14.5L25.5 15.9L22.75 17.3z" fill="#FFFFFF"/><path d="M20.0 15.9L22.75 17.3V25H20.0z" fill="#D7DADF"/><path d="M22.75 17.3L25.5 15.9V25H22.75z" fill="#8E959F"/></svg>'
 FOOTER = f"""<footer class="foot night">
   <div class="wrap">
-    <p class="foot-big" aria-hidden="true">Tidewell <em>Labs</em></p>
     <div class="foot-cols">
-      <div><h4>Tidewell Labs</h4><p>A full-service software company. Strategy, design, engineering, AI, cloud, quality and support — since 2009.</p></div>
+      <div><p class="foot-brand">{MARK_FOOT}<span>Basalt<span> Labs</span></span></p><p>A full-service software company. Strategy, design, engineering, AI, cloud, quality and support.</p></div>
       <div><h4>Services</h4><ul><li><a href="services.html#engineering">Engineering</a></li><li><a href="services.html#ai-data">AI &amp; Data</a></li><li><a href="services.html#cloud">Cloud</a></li><li><a href="services.html#quality">Quality</a></li><li><a href="services.html">All services</a></li></ul></div>
       <div><h4>Products</h4><ul><li><a href="salesbot.html">SalesBot</a></li><li><a href="products.html#supportdesk">SupportDesk AI</a></li><li><a href="products.html#docflow">DocFlow</a></li><li><a href="products.html#pulse">Pulse</a></li><li><a href="products.html#fieldops">FieldOps</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="ai.html">AI practice</a></li><li><a href="about.html#process">Process</a></li></ul></div>
       <div><h4>Start</h4><ul><li><a href="contact.html?engagement=pilot">Plan a pilot</a></li><li><a href="contact.html?engagement=project">Scope a project</a></li><li><a href="contact.html?engagement=team">Build a team</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     </div>
-    <div class="foot-base"><span>© <span id="year">2026</span> Tidewell Labs</span><span>Software, end to end · Est. 2009</span></div>
+    <div class="foot-base"><span>© <span id="year">2026</span> Basalt Labs</span><span>Software, end to end</span></div>
   </div>
 </footer>
 <script src="site.js" defer></script>
@@ -71,7 +70,7 @@ def page(file, title, desc, body, active=None):
 <meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -81,12 +80,14 @@ def page(file, title, desc, body, active=None):
 {body}
 </main>
 {FOOTER}"""
+    html = html.replace("<em>", "").replace("</em>", "")
+    html = re.sub(r'<p class="eyebrow">(?!A full-service|Industries|Error 404)[^<]*</p>\s*', "", html)
     with open(os.path.join(OUT, file), "w") as f:
         f.write(html)
 
 CTA = f"""<section class="cta-band night" aria-labelledby="cta-title">
   <div class="wrap">
-    <h2 id="cta-title">Have something to build? <em>Let’s talk.</em></h2>
+    <h2 class="big" id="cta-title">Have something to build? <em>Let’s talk.</em></h2>
     <a href="contact.html" class="btn btn-accent">Start a project {ico("up")}</a>
   </div>
 </section>"""
@@ -217,19 +218,19 @@ CONSOLE = f"""<div class="console" aria-label="Illustrative demo of work we deli
 
 MODELS = f"""<div class="models">
   <article class="model">
-    <span class="num">No. 1</span><h3>Pilot</h3><p class="tag">Most clients start here</p>
+    <h3>Pilot</h3><p class="tag">Most clients start here</p>
     <p>A short, fixed-scope project that proves one idea — AI or otherwise — on your own data.</p>
     <ul><li>{ico("check", "ico ico-sm")}Working prototype on real inputs</li><li>{ico("check", "ico ico-sm")}Clear go / no-go at the end</li></ul>
     <a class="link" href="contact.html?engagement=pilot">Plan a pilot {ico("up", "ico ico-sm")}</a>
   </article>
   <article class="model">
-    <span class="num">No. 2</span><h3>Project build</h3>
+    <h3>Project build</h3>
     <p>We take a product or system from specification to launch, with a dedicated lead.</p>
     <ul><li>{ico("check", "ico ico-sm")}Fixed milestones and budget</li><li>{ico("check", "ico ico-sm")}Demo at the end of every sprint</li></ul>
     <a class="link" href="contact.html?engagement=project">Scope a project {ico("up", "ico ico-sm")}</a>
   </article>
   <article class="model">
-    <span class="num">No. 3</span><h3>Dedicated team</h3>
+    <h3>Dedicated team</h3>
     <p>Engineers, designers, testers and AI specialists working as part of your team.</p>
     <ul><li>{ico("check", "ico ico-sm")}Scale up or down month to month</li><li>{ico("check", "ico ico-sm")}Your tools, your rituals</li></ul>
     <a class="link" href="contact.html?engagement=team">Build a team {ico("up", "ico ico-sm")}</a>
@@ -266,28 +267,28 @@ PRODUCTS = [
 
 # ---------- index ----------
 index_groups = "".join(
-  f'<div class="group"><h3><a href="services.html#{cid}"><span>{i+1:02d}</span>{name}</a></h3><ul>' +
+  f'<div class="group"><h3><a href="services.html#{cid}">{name}</a></h3><ul>' +
   "".join(f"<li>{t}</li>" for t, _ in items[:5]) + "</ul></div>"
   for i, (cid, name, _, items) in enumerate(CAPS)).replace("&", "&amp;").replace("&amp;amp;", "&amp;")
 
-page("index.html", "Tidewell Labs — Software, end to end",
- "Tidewell Labs is a full-service software company: strategy, design, engineering, AI, cloud, quality and support.",
+page("index.html", "Basalt Labs — Software, end to end",
+ "Basalt Labs is a full-service software company: strategy, design, engineering, AI, cloud, quality and support.",
 f"""<section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
     <p class="eyebrow">A full-service software company</p>
-    <h1 id="hero-title">Every kind of software. <em>And everything in between.</em></h1>
+    <h1 id="hero-title">Every kind of software. <span>And everything in between.</span></h1>
     <div class="hero-row">
-      <p class="lede">Strategy, design, engineering, AI, cloud, testing and long-term support — under one roof. If it runs on a screen, a server or a model, Tidewell Labs plans it, builds it and keeps it running.</p>
+      <p class="lede">Strategy, design, engineering, AI, cloud, testing and long-term support — under one roof. If it runs on a screen, a server or a model, Basalt Labs plans it, builds it and keeps it running.</p>
       <div class="hero-actions">
         <a href="contact.html" class="btn btn-accent">Start a project {ico("up")}</a>
         <a href="services.html" class="btn btn-ghost">View all services</a>
       </div>
     </div>
     <ol class="pillars" aria-label="What we do">
-      <li><span class="rn">i.</span><b>Advise</b><p>Technology strategy, architecture and roadmaps.</p></li>
-      <li><span class="rn">ii.</span><b>Design</b><p>Research, product design and design systems.</p></li>
-      <li><span class="rn">iii.</span><b>Build</b><p>Web, mobile, desktop, AI, data and integrations.</p></li>
-      <li><span class="rn">iv.</span><b>Run</b><p>Cloud, testing, security, maintenance and support.</p></li>
+      <li><b>Advise</b><p>Technology strategy, architecture and roadmaps.</p></li>
+      <li><b>Design</b><p>Research, product design and design systems.</p></li>
+      <li><b>Build</b><p>Web, mobile, desktop, AI, data and integrations.</p></li>
+      <li><b>Run</b><p>Cloud, testing, security, maintenance and support.</p></li>
     </ol>
   </div>
 </section>
@@ -295,7 +296,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
 <section class="lab night" aria-labelledby="lab-title">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow">The lab at work</p><h2 id="lab-title">Built for the work <em>your business</em> actually does.</h2></div>
+      <div><p class="eyebrow">The lab at work</p><h2 class="big" id="lab-title">Built for the work <em>your business</em> actually does.</h2></div>
       <p class="lede">A look at the kind of systems we deliver — from AI agents that handle customer requests to document pipelines and the apps people use every day.</p>
     </div>
     {CONSOLE}
@@ -305,7 +306,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
 <section class="block" aria-labelledby="prod-title">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow">Products</p><h2 id="prod-title">Ready-made software, <em>ready this week.</em></h2></div>
+      <div><p class="eyebrow">Products</p><h2 class="big" id="prod-title">Ready-made software, <em>ready this week.</em></h2></div>
       <p class="lede">Alongside custom work, we build and sell our own products — each one set up, connected and supported by the same team.</p>
     </div>
     <div class="prod-grid">
@@ -337,7 +338,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
 <section class="block" aria-labelledby="ai-title" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow">Featured practice</p><h2 id="ai-title">AI, built on <em>solid engineering.</em></h2></div>
+      <div><p class="eyebrow">Featured practice</p><h2 class="big" id="ai-title">AI, built on <em>solid engineering.</em></h2></div>
       <p class="lede">We start from one task your team repeats every day, prove AI can do it on your own data, then ship it into the tools people already use.</p>
     </div>
     <div class="feature">
@@ -383,7 +384,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
 
 <section class="block" aria-labelledby="std-title" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Our standards</p><h2 id="std-title">How we’ve <em>always</em> worked.</h2></div>
+    <div class="sec-head"><div><p class="eyebrow">Our standards</p><h2 id="std-title">How we work.</h2></div>
     <a class="link" href="about.html">About the company {ico("up", "ico ico-sm")}</a></div>
     {STANDARDS}
   </div>
@@ -392,15 +393,15 @@ f"""<section class="hero" aria-labelledby="hero-title">
 {CTA}""")
 
 # ---------- services ----------
-svc_nav = "".join(f'<li><a href="#{cid}"><span>{i+1:02d}</span>{name.replace("&", "&amp;")}</a></li>' for i, (cid, name, _, _) in enumerate(CAPS))
+svc_nav = "".join(f'<li><a href="#{cid}">{name.replace("&", "&amp;")}</a></li>' for i, (cid, name, _, _) in enumerate(CAPS))
 svc_secs = "".join(
-  f'<section class="svc-sec" id="{cid}" aria-labelledby="h-{cid}"><span class="num">{i+1:02d} / 08</span>'
+  f'<section class="svc-sec" id="{cid}" aria-labelledby="h-{cid}">'
   f'<h2 id="h-{cid}">{name.replace("&", "&amp;")}</h2><p class="lede">{lede}</p><div class="svc-items">' +
   "".join(f'<div class="svc-item"><h3>{t.replace("&", "&amp;")}</h3><p>{d}</p></div>' for t, d in items) +
   f'</div><a class="link" href="contact.html?service={SERVICE_VALUE[cid]}">Discuss {name.replace("&", "&amp;").lower() if cid != "ai-data" else "AI &amp; data"} {ico("up", "ico ico-sm")}</a></section>'
   for i, (cid, name, lede, items) in enumerate(CAPS))
 
-page("services.html", "Services — Tidewell Labs",
+page("services.html", "Services — Basalt Labs",
  "Every software service under one roof: strategy, design, engineering, AI and data, cloud, enterprise systems, quality and support.",
 f"""<section class="page-hero" aria-labelledby="page-title">
   <div class="wrap">
@@ -416,7 +417,7 @@ f"""<section class="page-hero" aria-labelledby="page-title">
 {CTA}""")
 
 # ---------- AI ----------
-page("ai.html", "AI practice — Tidewell Labs",
+page("ai.html", "AI practice — Basalt Labs",
  "AI agents, document AI, LLM integration and machine learning — built on solid engineering with evaluation and humans in the loop.",
 f"""<section class="page-hero night lab" aria-labelledby="page-title" style="padding-bottom:0">
   <div class="wrap">
@@ -481,13 +482,13 @@ f"""<section class="page-hero night lab" aria-labelledby="page-title" style="pad
 {CTA}""")
 
 # ---------- about ----------
-page("about.html", "About — Tidewell Labs",
- "Tidewell Labs is a full-service software company. How we work, our standards and our process.",
+page("about.html", "About — Basalt Labs",
+ "Basalt Labs is a full-service software company. How we work, our standards and our process.",
 f"""<section class="page-hero" aria-labelledby="page-title">
   <div class="wrap">
     <p class="crumb"><a href="index.html">Home</a> / About</p>
-    <h1 id="page-title">Building software <em>since 2009.</em></h1>
-    <p class="lede">We started as a small engineering lab and grew into a full-service software company — without losing the habits that got us here.</p>
+    <h1 id="page-title">One team. The whole job.</h1>
+    <p class="lede">A full-service software company built on one rule: the people who plan your software are the people who build it and keep it running.</p>
   </div>
 </section>
 
@@ -495,13 +496,12 @@ f"""<section class="page-hero" aria-labelledby="page-title">
   <div class="wrap story">
     <div>
       <p class="eyebrow">The company</p>
-      <h2 id="story-title">One firm for <em>the whole job.</em></h2>
+      <h2 id="story-title">Fewer vendors. Better software.</h2>
     </div>
     <div class="story-body">
-      <p>Tidewell Labs was founded on a simple idea: companies shouldn’t need five different vendors to get one piece of software built, tested and kept running. So we put strategists, designers, engineers, testers, AI specialists and support under one roof.</p>
-      <p>Technology has changed many times since then — from the first smartphones to cloud computing to today’s AI. Our approach hasn’t: understand the problem, show working software early, tell the truth about time and cost, and stay after launch.</p>
+      <p>Basalt Labs is built on a simple idea: companies shouldn’t need five different vendors to get one piece of software built, tested and kept running. So we put strategists, designers, engineers, testers, AI specialists and support under one roof.</p>
+      <p>Technology keeps changing — cloud, mobile, now AI. Our approach doesn’t: understand the problem, show working software early, tell the truth about time and cost, and stay after launch.</p>
       <ul class="facts">
-        <li><span>Founded</span><span>2009</span></li>
         <li><span>What we do</span><span>Every kind of software</span></li>
         <li><span>How we engage</span><span>Pilot · Project · Team</span></li>
         <li><span>After launch</span><span>Support &amp; maintenance</span></li>
@@ -512,7 +512,7 @@ f"""<section class="page-hero" aria-labelledby="page-title">
 
 <section class="block" aria-labelledby="std-title" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Our standards</p><h2 id="std-title">How we’ve <em>always</em> worked.</h2></div></div>
+    <div class="sec-head"><div><p class="eyebrow">Our standards</p><h2 id="std-title">How we work.</h2></div></div>
     {STANDARDS}
   </div>
 </section>
@@ -520,7 +520,7 @@ f"""<section class="page-hero" aria-labelledby="page-title">
 <section id="process" class="block night" aria-labelledby="process-title">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow">Process</p><h2 id="process-title">A method refined <em>over many years.</em></h2></div>
+      <div><p class="eyebrow">Process</p><h2 id="process-title">A clear method, start to finish.</h2></div>
       <p class="lede">Clear stages, honest estimates and working software at every step — whatever the size of the job.</p>
     </div>
     {PROCESS}
@@ -542,8 +542,8 @@ svc_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in [("unsure", "
 prod_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in [("none", "No — custom work"), ("salesbot", "SalesBot"), ("supportdesk", "SupportDesk AI"), ("docflow", "DocFlow"), ("pulse", "Pulse"), ("fieldops", "FieldOps")])
 eng_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in [("unsure", "Not sure yet"), ("pilot", "Pilot"), ("project", "Project build"), ("team", "Dedicated team")])
 
-page("contact.html", "Start a project — Tidewell Labs",
- "Tell Tidewell Labs what you want to build, fix or automate. A senior engineer replies within one business day.",
+page("contact.html", "Start a project — Basalt Labs",
+ "Tell Basalt Labs what you want to build, fix or automate. A senior engineer replies within one business day.",
 f"""<section class="block night" aria-labelledby="page-title" style="padding-top:88px">
   <div class="wrap">
     <p class="crumb"><a href="index.html">Home</a> / Contact</p>
@@ -603,15 +603,15 @@ f"""<section class="block night" aria-labelledby="page-title" style="padding-top
 
 # ---------- products ----------
 prod_secs = "".join(
-  f'''<section class="svc-sec" id="{pid}" aria-labelledby="h-{pid}"><span class="num">{i+1:02d} / {len(PRODUCTS):02d} · {kind}</span>
+  f'''<section class="svc-sec" id="{pid}" aria-labelledby="h-{pid}"><span class="num">{kind}</span>
   <h2 id="h-{pid}">{name}</h2><p class="lede">{line}</p>
   <div class="svc-items">{"".join(f'<div class="svc-item feat">{ico("check", "ico ico-sm")}<span>{f}</span></div>' for f in feats)}</div>
   <div class="prod-actions"><a class="btn btn-accent" href="contact.html?product={pid}&amp;engagement=unsure">Book a {name} demo {ico("up")}</a>{'<a class="btn btn-ghost" href="salesbot.html">Try the live demo</a>' if pid == "salesbot" else ""}</div></section>'''
   for i, (pid, name, kind, line, feats, _) in enumerate(PRODUCTS))
-prod_nav = "".join(f'<li><a href="#{pid}"><span>{i+1:02d}</span>{name}</a></li>' for i, (pid, name, *_r) in enumerate(PRODUCTS))
+prod_nav = "".join(f'<li><a href="#{pid}">{name}</a></li>' for i, (pid, name, *_r) in enumerate(PRODUCTS))
 
-page("products.html", "Products — Tidewell Labs",
- "Tidewell Labs products: SalesBot AI sales assistant, SupportDesk AI, DocFlow document automation, Pulse analytics and FieldOps field service.",
+page("products.html", "Products — Basalt Labs",
+ "Basalt Labs products: SalesBot AI sales assistant, SupportDesk AI, DocFlow document automation, Pulse analytics and FieldOps field service.",
 f"""<section class="page-hero" aria-labelledby="page-title">
   <div class="wrap">
     <p class="crumb"><a href="index.html">Home</a> / Products</p>
@@ -626,7 +626,7 @@ f"""<section class="page-hero" aria-labelledby="page-title">
 {CTA}""")
 
 # ---------- salesbot ----------
-page("salesbot.html", "SalesBot — AI sales assistant by Tidewell Labs",
+page("salesbot.html", "SalesBot — AI sales assistant by Basalt Labs",
  "SalesBot answers questions, qualifies leads and books meetings on your website around the clock, then sends every lead to your CRM.",
 f"""<section class="page-hero night lab" aria-labelledby="page-title" style="padding-bottom:96px">
   <div class="wrap">
@@ -712,7 +712,7 @@ f"""<section class="page-hero night lab" aria-labelledby="page-title" style="pad
 {CTA}""")
 
 # ---------- 404 ----------
-page("404.html", "Page not found — Tidewell Labs", "This page does not exist.",
+page("404.html", "Page not found — Basalt Labs", "This page does not exist.",
 f"""<section class="lost" aria-labelledby="page-title">
   <div class="wrap">
     <p class="eyebrow">Error 404</p>

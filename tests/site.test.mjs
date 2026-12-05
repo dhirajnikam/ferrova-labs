@@ -73,7 +73,7 @@ describe("pages and links", () => {
   test("unknown URL returns the 404 page", async () => {
     const r = await fetch(base + "/does-not-exist");
     assert.equal(r.status, 404);
-    assert.match(await r.text(), /Lost <em>page/);
+    assert.match(await r.text(), /Lost page/);
   });
 
   test("path traversal cannot read files outside public/", async () => {
@@ -169,7 +169,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
       await page.viewport(w, h);
       for (const p of PAGES) {
         await page.open(`${base}/${p}`);
-        const r = await page.js(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, font: document.fonts.check('16px "Instrument Serif"'), h1: !!document.querySelector("h1"),
+        const r = await page.js(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, font: document.fonts.check('800 16px "Archivo"'), h1: !!document.querySelector("h1"),
           // text that sits flush against the screen edge (lost page margin)
           edge: [...document.querySelectorAll("main h1, main h2, main h3, main p, main a, main li, footer a, footer p")].filter(el => {
             const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
