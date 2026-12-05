@@ -1,0 +1,22 @@
+# Teravon Labs
+
+> Teravon Labs is an AI services company. We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as the EU AI Act. Every engagement is tied to a business metric agreed at the start.
+
+We sell services, not software products. Most clients start with a fixed-scope pilot on one workflow that ends in a go or no-go decision, then move to a project or a dedicated team.
+
+## Services
+
+- [AI agents & generative AI](services.html#ai): Agents and LLM tools that answer requests, read documents and draft the next step, with people approving what matters. Measured by: Cost per resolved request · hours of manual work saved.
+- [Machine learning](services.html#ml): Models trained on your history that forecast demand, score customers and flag risk before it costs you. Measured by: Accuracy against your current method.
+- [AI governance & compliance](services.html#compliance): Risk assessments, documentation and controls that get your AI ready for the EU AI Act, ISO/IEC 42001 and data-protection rules. We work alongside your legal team. Measured by: Systems assessed · open risks closed before launch.
+- [Data engineering](services.html#data): Pipelines, warehouses and MLOps that keep data clean and current, so reports agree and models stay accurate. Measured by: Data freshness · failed loads · time to answer.
+- [Software development](services.html#software): Web and mobile apps, APIs and modernised legacy systems, built with automated tests and released every sprint. Measured by: Release frequency · defects reaching users.
+- [Cloud & DevOps](services.html#cloud): Secure, observable infrastructure on AWS, Azure or Google Cloud, with the GPU capacity AI workloads need. Measured by: Monthly cloud spend · uptime · time to recover.
+
+## How we work
+
+- [Approach](approach.html): measured pilots (find, prove, scale), safeguards for data, testing and human oversight, and three ways to engage (pilot, project, dedicated team).
+
+## Contact
+
+- [Start a project](contact.html): describe the work you want AI to take on; an engineer replies within one business day.

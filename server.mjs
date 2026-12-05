@@ -1,4 +1,4 @@
-// Ferrova Labs site server: serves ./public and accepts contact requests.
+// Teravon Labs site server: serves ./public and accepts contact requests.
 // Run: node server.mjs   (PORT=8080 node server.mjs to change port)
 // Submissions are appended to ./data/submissions.jsonl, one JSON object per line.
 // ponytail: file-based store and no rate limiting; swap appendFile for email/CRM and add a rate limit before heavy public traffic.
@@ -13,21 +13,19 @@ const DATA_FILE = process.env.DATA_FILE || join(ROOT, "data", "submissions.jsonl
 const MAX_BODY = 16 * 1024;
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".png": "image/png", ".webp": "image/webp", ".txt": "text/plain; charset=utf-8" };
-export const SERVICES = ["agents", "genai", "ml", "data", "unsure"];
+export const SERVICES = ["ai", "ml", "compliance", "data", "software", "cloud", "unsure"];
 export const ENGAGEMENTS = ["pilot", "project", "team", "unsure"];
-export const PRODUCTS = ["none", "salesbot"];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validate(b) {
   const s = v => (typeof v === "string" ? v.trim() : "");
-  const out = { name: s(b.name), email: s(b.email), company: s(b.company), service: s(b.service), engagement: s(b.engagement), product: s(b.product) || "none", message: s(b.message) };
+  const out = { name: s(b.name), email: s(b.email), company: s(b.company), service: s(b.service), engagement: s(b.engagement), message: s(b.message) };
   const bad = [];
   if (!out.name || out.name.length > 120) bad.push("name");
   if (!EMAIL.test(out.email) || out.email.length > 254) bad.push("email");
   if (!out.company || out.company.length > 160) bad.push("company");
   if (!SERVICES.includes(out.service)) bad.push("service");
   if (!ENGAGEMENTS.includes(out.engagement)) bad.push("engagement");
-  if (!PRODUCTS.includes(out.product)) bad.push("product");
   if (out.message.length > 2000) bad.push("message");
   return { out, bad };
 }
@@ -77,5 +75,5 @@ export function createSite() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT) || 8080;
-  createSite().listen(port, () => console.log(`Ferrova Labs running at http://localhost:${port}`));
+  createSite().listen(port, () => console.log(`Teravon Labs running at http://localhost:${port}`));
 }

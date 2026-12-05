@@ -1,4 +1,4 @@
-// Ferrova Labs — shared behaviour for every page.
+// Teravon Labs — shared behaviour for every page.
 
 // Footer year
 const yearEl = document.getElementById("year");
@@ -30,7 +30,7 @@ const form = document.getElementById("contact-form");
 if (form) {
   // Prefill from links like contact.html?service=ai&engagement=pilot
   const params = new URLSearchParams(location.search);
-  for (const name of ["service", "engagement", "product"]) {
+  for (const name of ["service", "engagement"]) {
     const v = params.get(name), sel = form.elements[name];
     if (v && [...sel.options].some(o => o.value === v)) sel.value = v;
   }
@@ -98,64 +98,4 @@ if (form) {
       submit.textContent = label;
     }
   });
-}
-
-// SalesBot page: scripted demo conversation (no AI call; answers are fixed for the demo)
-const demo = document.getElementById("salesbot-demo");
-if (demo) {
-  const log = demo.querySelector(".sb-log");
-  const choices = demo.querySelector(".sb-choices");
-  const lead = k => demo.querySelector(`[data-lead="${k}"]`);
-  const SCRIPT = {
-    start: { bot: "Hi! I’m SalesBot. I can answer questions about our products, check if we’re a fit and book a call with the team. What brings you here?",
-      options: [["What does your product do?", "what"], ["How much does it cost?", "price"], ["I’d like a demo", "demo"]] },
-    what: { bot: "We help sales teams capture and qualify website leads automatically. What’s your team size?", need: "Lead capture",
-      options: [["Under 10 people", "small"], ["10–100 people", "mid"], ["Over 100 people", "large"]] },
-    price: { bot: "Pricing depends on your volume and integrations. If you tell me your team size, I can point you to the right plan.", need: "Pricing",
-      options: [["Under 10 people", "small"], ["10–100 people", "mid"], ["Over 100 people", "large"]] },
-    small: { bot: "The Starter plan fits teams your size. Want me to book a quick call to get you a quote?", status: "Qualified · Starter", options: [["Yes, book a call", "demo"], ["Just browsing", "later"]] },
-    mid: { bot: "Growth is our most popular plan for teams like yours — it includes calendar booking and CRM sync. Shall I book a call?", status: "Qualified · Growth", options: [["Yes, book a call", "demo"], ["Just browsing", "later"]] },
-    large: { bot: "For larger teams we tailor an Enterprise setup. I’ll get you time with a solutions lead.", status: "Qualified · Enterprise", options: [["Book a call", "demo"]] },
-    demo: { bot: "Great — here are the next open slots with our team:", options: [["Tue 10:00", "booked"], ["Wed 14:30", "booked"], ["Thu 09:00", "booked"]] },
-    booked: { bot: "Booked! You’ll get a calendar invite by email, and your details are now with our sales team. Anything else?", status: "Meeting booked", options: [["Start over", "start"]] },
-    later: { bot: "No problem. I’ve saved this chat — ask me anything whenever you’re ready.", status: "Nurture", options: [["Start over", "start"]] },
-  };
-  const add = (who, text) => {
-    const m = document.createElement("div");
-    m.className = "msg " + who;
-    m.innerHTML = `<span class="who">${who === "bot" ? "SalesBot" : "Visitor"}</span>`;
-    m.append(text);
-    log.append(m);
-    log.scrollTop = log.scrollHeight;
-  };
-  let timer;
-  const step = key => {
-    const s = SCRIPT[key];
-    choices.replaceChildren();
-    const dots = document.createElement("div");
-    dots.className = "msg bot typing"; dots.setAttribute("aria-label", "SalesBot is typing");
-    dots.innerHTML = "<i></i><i></i><i></i>";
-    log.append(dots); log.scrollTop = log.scrollHeight;
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      dots.remove();
-      add("bot", s.bot);
-      if (s.need) lead("need").textContent = s.need;
-      if (s.status) { lead("status").textContent = s.status; lead("status").classList.toggle("hot", /Qualified|booked/.test(s.status)); }
-      if (key === "booked" || key === "later") lead("name").textContent = "Website visitor";
-      s.options.forEach(([label, next]) => {
-        const b = document.createElement("button");
-        b.type = "button"; b.textContent = label;
-        b.addEventListener("click", () => { add("user", label); if (next === "start") reset(); else step(next); });
-        choices.append(b);
-      });
-    }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650);
-  };
-  const reset = () => {
-    log.replaceChildren(); lead("name").textContent = "—"; lead("need").textContent = "—";
-    lead("status").textContent = "New visitor"; lead("status").classList.remove("hot");
-    step("start");
-  };
-  demo.querySelector("[data-reset]").addEventListener("click", reset);
-  reset();
 }

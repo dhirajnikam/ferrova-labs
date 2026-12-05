@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off generator for the Ferrova Labs static pages (output: public/*.html)."""
+"""One-off generator for the Teravon Labs static pages (output: public/*.html)."""
 import sys, os, re
 OUT = sys.argv[1]
 
@@ -41,7 +41,12 @@ def photo(name, alt="", cls="", sizes="100vw", eager=False):
             f'sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" {load} decoding="async">')
 
 
-NAV = [("index.html", "Home"), ("solutions.html", "Solutions"), ("salesbot.html", "SalesBot")]
+BRAND = "Teravon"
+NAV = [("index.html", "Home"), ("services.html", "Services"), ("approach.html", "Approach")]
+
+# Logo: a T whose orange top bar is the AI layer, standing on three blocks (software, cloud, data).
+MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="11" rx="2" fill="#FF5A1F"/><rect x="15.5" y="18" width="17" height="7.5" rx="1.5" fill="currentColor"/><rect x="15.5" y="27.5" width="17" height="7.5" rx="1.5" fill="currentColor"/><rect x="15.5" y="37" width="17" height="7" rx="1.5" fill="currentColor"/></svg>'
+WORDMARK = f'<span class="brand-name">{BRAND}<span> Labs</span></span>'
 
 def header(active):
     cur = ' aria-current="page"'
@@ -49,10 +54,7 @@ def header(active):
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="brand" href="index.html" aria-label="Ferrova Labs home">
-      {MARK}
-      <span class="brand-name">Ferrova<span> Labs</span></span>
-    </a>
+    <a class="brand" href="index.html" aria-label="{BRAND} Labs home">{MARK}{WORDMARK}</a>
     <nav class="nav" aria-label="Main">{links}<a href="contact.html" class="btn">Start a project</a></nav>
     <details class="menu">
       <summary aria-label="Menu">{ico("menu", "ico ico-lg i-open")}{ico("x", "ico ico-lg i-close")}</summary>
@@ -61,72 +63,66 @@ def header(active):
   </div>
 </header>"""
 
-MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17.5 5Q24 4.4 30.5 5Q34 5 34 8.5V13.5L27.6 16.4Q26.2 17 26.2 18.6V29Q26.2 32.5 29.7 33.5L40.5 36.6Q43 37.3 43 39.5V43H5V39.5Q5 37.3 7.5 36.6L18.3 33.5Q21.8 32.5 21.8 29V18.6Q21.8 17 20.4 16.4L14 13.5V8.5Q14 5 17.5 5Z" fill="currentColor"/><path d="M14 8.5Q14 5 17.5 5Q24 4.4 30.5 5Q34 5 34 8.5V8.6H14Z" fill="#FF5A1F"/></svg>'
+def esc(t): return t.replace("&", "&amp;")
+def chip(text, tone=""): return f'<span class="chip {tone}">{text}</span>'
+def rows(*items): return '<div class="pv" aria-hidden="true">' + "".join(f'<div class="pv-row"><span><b>{k}</b> {t}</span>{chip(c, tone)}</div>' for k, t, c, tone in items) + "</div>"
 
-# ---------- the four AI/ML capabilities (shared by home, solutions, footer, contact) ----------
-# id, short name, outcome headline, what it does, what we measure, use cases
+# ---------- services: id, name, outcome, what it does, what we measure, use cases, preview ----------
 CAPS = [
-  ("agents", "AI agents", "Lower cost to serve",
-   "Agents answer routine customer and staff requests, look things up in your systems and draft the rest for your team.",
-   "Cost per resolved request · first-reply time",
-   [("Customer support", "Order status, returns and account questions, answered in seconds."),
-    ("Internal help desks", "IT and HR questions resolved from your own policies."),
-    ("Back-office tasks", "Bookings, updates and follow-ups done across your tools.")]),
-  ("genai", "Generative AI", "Hours back every week",
-   "LLMs read, search, summarise and extract data from documents and email, so people stop retyping.",
-   "Hours of manual handling · error rate",
-   [("Document processing", "Invoices, contracts, claims and forms into clean data."),
-    ("Knowledge search", "Answers from your documents, with the source linked."),
-    ("Drafting & summaries", "Reports, replies and briefs drafted for review.")]),
+  ("ai", "AI agents & generative AI", "Lower cost to serve",
+   "Agents and LLM tools that answer requests, read documents and draft the next step, with people approving what matters.",
+   "Cost per resolved request · hours of manual work saved",
+   [("AI agents", "Support, operations and back-office requests handled across your systems."),
+    ("Document AI", "Invoices, contracts and forms turned into clean data."),
+    ("Knowledge assistants", "Answers from your own documents, with sources linked.")],
+   rows(("#4821", "Where is my order?", "Resolved by AI", "ok"), ("#4822", "Change delivery address", "Draft · review", "warn"), ("#4823", "Item arrived damaged", "Sent to a person", ""))),
   ("ml", "Machine learning", "Better decisions, sooner",
-   "Models trained on your history forecast demand, score leads and flag risk before it costs you.",
-   "Forecast accuracy against your current method",
+   "Models trained on your history that forecast demand, score customers and flag risk before it costs you.",
+   "Accuracy against your current method",
    [("Forecasting", "Demand, stock, cash flow and staffing."),
-    ("Scoring", "Lead, churn and credit scoring your team can act on."),
-    ("Anomaly & fraud detection", "Unusual transactions and faults flagged early.")]),
-  ("data", "Data & MLOps", "AI that keeps working",
-   "Clean pipelines, monitoring and retraining, so models stay accurate and costs stay predictable after launch.",
-   "Model drift · uptime · cost per prediction",
-   [("Data pipelines", "Reliable, current data for every model."),
-    ("Monitoring", "Quality, drift and spend tracked on every release."),
-    ("Retraining", "Models refreshed on new data, on a schedule.")]),
+    ("Scoring", "Lead, churn and credit scores your team can act on."),
+    ("Anomaly detection", "Fraud, faults and unusual activity flagged early.")],
+   """<div class="pv pv-chart" aria-hidden="true"><div class="pv-ask">Demand forecast · next 4 weeks</div><div class="pv-bars"><i style="height:42%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:63%"></i><i style="height:58%"></i><i class="f" style="height:70%"></i><i class="f" style="height:76%"></i><i class="f" style="height:66%"></i><i class="f" style="height:82%"></i></div></div>"""),
+  ("compliance", "AI governance & compliance", "AI you can defend",
+   "Risk assessments, documentation and controls that get your AI ready for the EU AI Act, ISO/IEC 42001 and data-protection rules. We work alongside your legal team.",
+   "Systems assessed · open risks closed before launch",
+   [("AI risk assessment", "Classify each system and map what the rules require."),
+    ("Model documentation", "Model cards, data sheets and decision logs auditors can read."),
+    ("Bias & safety testing", "Test sets that check fairness, accuracy and misuse.")],
+   rows(("EU AI Act", "Risk classification", "Done", "ok"), ("Model card", "Support agent v3", "Approved", "ok"), ("Bias test", "Loan scoring model", "In review", "warn"))),
+  ("data", "Data engineering", "Data you can trust",
+   "Pipelines, warehouses and MLOps that keep data clean and current, so reports agree and models stay accurate.",
+   "Data freshness · failed loads · time to answer",
+   [("Pipelines & warehouses", "Reliable, current data from every system."),
+    ("Analytics & BI", "Dashboards people actually use."),
+    ("MLOps", "Model monitoring, drift checks and retraining.")],
+   rows(("06:00", "Nightly data load", "Healthy", "ok"), ("model v7", "Drift check", "Passed", "ok"), ("Sun", "Retrain on new data", "Scheduled", ""))),
+  ("software", "Software development", "Products shipped, not stuck",
+   "Web and mobile apps, APIs and modernised legacy systems, built with automated tests and released every sprint.",
+   "Release frequency · defects reaching users",
+   [("Web & mobile apps", "Customer products and internal tools."),
+    ("APIs & integrations", "Your systems connected, and AI wired into them."),
+    ("Legacy modernisation", "Old systems rebuilt without stopping the business.")],
+   rows(("v4.2", "Automated tests", "Passed", "ok"), ("v4.2", "Security scan", "Clean", "ok"), ("v4.2", "Production release", "Deployed", "ok"))),
+  ("cloud", "Cloud & DevOps", "Lower bills, fewer outages",
+   "Secure, observable infrastructure on AWS, Azure or Google Cloud, with the GPU capacity AI workloads need.",
+   "Monthly cloud spend · uptime · time to recover",
+   [("Cloud migration", "Workloads moved safely, with a rollback plan."),
+    ("DevOps & CI/CD", "Automated builds, tests and releases."),
+    ("Cost optimisation", "Spend you don’t need found and removed.")],
+   rows(("eu-west", "Autoscaling", "On", "ok"), ("nightly", "Backup restore test", "Verified", "ok"), ("monthly", "Spend review", "Due Fri", "warn"))),
 ]
 SERVICE_NAMES = {c[0]: c[1] for c in CAPS}
-
-def chip(text, tone=""): return f'<span class="chip {tone}">{text}</span>'
-# Illustrative previews of each capability at work (decorative)
-PREVIEW = {
-  "agents": f"""<div class="pv" aria-hidden="true">
-    <div class="pv-row"><span><b>#4821</b> Where is my order?</span>{chip("Resolved by AI", "ok")}</div>
-    <div class="pv-row"><span><b>#4822</b> Change delivery address</span>{chip("Draft · review", "warn")}</div>
-    <div class="pv-row"><span><b>#4823</b> Item arrived damaged</span>{chip("Sent to a person")}</div></div>""",
-  "genai": f"""<div class="pv pv-doc" aria-hidden="true">
-    <div class="pv-sheet"><b>Invoice</b><i></i><i style="width:60%"></i><i style="width:75%"></i><i style="width:40%"></i></div>
-    <div class="pv-fields"><span>{ico("check", "ico ico-sm")}Supplier</span><span>{ico("check", "ico ico-sm")}Total 3,180.00</span><span>{ico("check", "ico ico-sm")}Due 30 Jan</span></div></div>""",
-  "ml": """<div class="pv pv-chart" aria-hidden="true">
-    <div class="pv-ask">Demand forecast · next 4 weeks</div>
-    <div class="pv-bars"><i style="height:42%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:63%"></i><i style="height:58%"></i><i class="f" style="height:70%"></i><i class="f" style="height:76%"></i><i class="f" style="height:66%"></i><i class="f" style="height:82%"></i></div></div>""",
-  "data": f"""<div class="pv" aria-hidden="true">
-    <div class="pv-row"><span><b>06:00</b> Nightly data load</span>{chip("Healthy", "ok")}</div>
-    <div class="pv-row"><span><b>model v7</b> Drift check</span>{chip("Passed", "ok")}</div>
-    <div class="pv-row"><span><b>Sun</b> Retrain on new data</span>{chip("Scheduled")}</div></div>""",
-}
-SB_PREVIEW = """<div class="pv pv-sb" aria-hidden="true">
-    <div class="pv-msg out">Hi! I can answer questions, check if we’re a fit and book a call. What brings you here?</div>
-    <div class="pv-msg in">We miss leads after hours. Can it book demos straight into our calendar?</div>
-    <div class="pv-msg out">Yes — I reply in seconds, day or night. Tuesday 10:00 or Wednesday 14:30?</div>
-    <div class="pv-slots"><span>Tue 10:00</span><span class="on">Wed 14:30</span></div>
-    <div class="pv-lead"><span>Lead · qualified</span><span class="hot">Meeting booked</span></div></div>"""
 
 FOOTER = f"""<footer class="foot night">
   <div class="wrap">
     <div class="foot-cols">
-      <div><p class="foot-brand">{MARK}<span>Ferrova<span> Labs</span></span></p><p>AI and machine learning, measured by the impact on your business.</p></div>
-      <div><h4>Solutions</h4><ul>{"".join(f'<li><a href="solutions.html#{c}">{n.replace("&", "&amp;")}</a></li>' for c, n in SERVICE_NAMES.items())}</ul></div>
-      <div><h4>Product</h4><ul><li><a href="salesbot.html">SalesBot</a></li><li><a href="salesbot.html#salesbot-demo">Try the demo</a></li></ul></div>
+      <div><p class="foot-brand">{MARK}{WORDMARK}</p><p>AI, data, cloud and software engineering, measured by the impact on your business.</p></div>
+      <div><h4>Services</h4><ul>{"".join(f'<li><a href="services.html#{c}">{esc(n)}</a></li>' for c, n in SERVICE_NAMES.items())}</ul></div>
+      <div><h4>Company</h4><ul><li><a href="index.html">Home</a></li><li><a href="approach.html">Approach</a></li><li><a href="approach.html#engage">Ways to work</a></li></ul></div>
       <div><h4>Start</h4><ul><li><a href="contact.html?engagement=pilot">Plan a pilot</a></li><li><a href="contact.html?engagement=project">Scope a project</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     </div>
-    <div class="foot-base"><span>© <span id="year">2026</span> Ferrova Labs</span><span>Photography via Unsplash</span></div>
+    <div class="foot-base"><span>© <span id="year">2026</span> {BRAND} Labs</span><span>Photography via Unsplash</span></div>
   </div>
 </footer>
 <script src="site.js" defer></script>
@@ -166,29 +162,52 @@ CTA = f"""<section class="cta-band night has-bg" aria-labelledby="cta-title">
 </section>"""
 
 PILOT = """<ol class="process three">
-  <li><h3>1 · Find</h3><p>We pick one workflow, measure how it performs today and agree the number AI has to move.</p></li>
-  <li><h3>2 · Prove</h3><p>A working model on your real data, scored against that number. You get a clear go or no-go.</p></li>
-  <li><h3>3 · Scale</h3><p>We put it into production with monitoring and retraining, and report the impact every month.</p></li>
+  <li><h3>1 · Find</h3><p>We pick one workflow, measure how it performs today and agree the number it has to move.</p></li>
+  <li><h3>2 · Prove</h3><p>A working system on your real data, scored against that number. You get a clear go or no-go.</p></li>
+  <li><h3>3 · Scale</h3><p>We take it to production on solid data and cloud foundations, and report the impact every month.</p></li>
 </ol>"""
+
+MODELS = f"""<div class="models">
+  <article class="model"><h3>Pilot</h3><p class="tag">Most clients start here</p><p>A fixed-scope project that proves one AI use case on your own data, with a go or no-go at the end.</p><a class="link" href="contact.html?engagement=pilot">Plan a pilot {ico("up", "ico ico-sm")}</a></article>
+  <article class="model"><h3>Project</h3><p>A system taken from specification to launch: AI, data platform, app or cloud migration, with fixed milestones.</p><a class="link" href="contact.html?engagement=project">Scope a project {ico("up", "ico ico-sm")}</a></article>
+  <article class="model"><h3>Dedicated team</h3><p>AI, data, cloud and software engineers working as part of your team, month to month.</p><a class="link" href="contact.html?engagement=team">Build a team {ico("up", "ico ico-sm")}</a></article>
+</div>"""
+
+
+STACK = """<figure class="stack-fig" aria-label="Diagram: AI built on software, cloud and data, with governance across every layer">
+  <div class="stack-layers">
+    <div class="layer ai"><span class="lnum">01</span><b>AI</b><span>Agents · generative AI · machine learning</span></div>
+    <div class="layer"><span class="lnum">02</span><b>Software</b><span>Apps · APIs · integrations</span></div>
+    <div class="layer"><span class="lnum">03</span><b>Cloud</b><span>Infrastructure · DevOps · GPUs</span></div>
+    <div class="layer"><span class="lnum">04</span><b>Data</b><span>Pipelines · warehouses · MLOps</span></div>
+  </div>
+  <div class="stack-rail"><span>Governance &amp; compliance</span></div>
+</figure>"""
+FRAMEWORKS = """<div class="industries night" aria-label="Frameworks we align to">
+  <div class="wrap">
+    <p class="eyebrow" style="margin:0">Frameworks we align to</p>
+    <ul><li>EU AI Act</li><li>ISO/IEC 42001</li><li>ISO/IEC 27001</li><li>NIST AI RMF</li><li>GDPR</li><li>OWASP Top 10 for LLMs</li></ul>
+  </div>
+</div>"""
 
 # ---------- index ----------
 impact_cards = "".join(
-  f'<a class="prod-card" href="solutions.html#{cid}">{PREVIEW[cid]}<span class="k">{name.replace("&", "&amp;")}</span><b>{outcome}</b>'
+  f'<a class="prod-card" href="services.html#{cid}">{pv}<span class="k">{esc(name)}</span><b>{outcome}</b>'
   f'<span class="d">{what}</span><span class="m">We measure: {measure}</span><span class="go">How it works {ico("arrow", "ico ico-sm")}</span></a>'
-  for cid, name, outcome, what, measure, _ in CAPS)
+  for cid, name, outcome, what, measure, _, pv in CAPS)
 
-page("index.html", "Ferrova Labs — AI and machine learning, measured in impact",
- "Ferrova Labs builds AI agents, generative AI and machine learning that move a number your business cares about: cost, time, revenue or risk.",
+page("index.html", f"{BRAND} Labs: AI, data, cloud and software engineering",
+ f"{BRAND} Labs is an AI services company. We build AI agents, machine learning, data platforms, cloud and software, and get AI ready for compliance, each tied to a measurable business outcome.",
 f"""<section class="hero night" aria-labelledby="hero-title">
   {photo("hero-dev", cls="hero-ph grade", sizes="(max-width: 1060px) 100vw, 64vw", eager=True)}
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="eyebrow">AI &amp; machine learning</p>
+      <p class="eyebrow">AI services &amp; engineering</p>
       <h1 id="hero-title">AI that moves <span>your numbers.</span></h1>
-      <p class="lede">We find where AI will pay off in your business, prove it on your own data, and run it in production. Every project starts with the metric it has to move.</p>
+      <p class="lede">We build AI, and the data, cloud and software it runs on, then prove the impact on your own data. Every project starts with the metric it has to move.</p>
       <div class="hero-actions">
         <a href="contact.html?engagement=pilot" class="btn btn-accent">Plan a pilot {ico("up")}</a>
-        <a href="#impact" class="btn btn-ghost">See where AI pays off</a>
+        <a href="#impact" class="btn btn-ghost">See what we do</a>
       </div>
     </div>
     <div class="hero-stack" aria-label="Illustrative pilot scorecard">
@@ -208,10 +227,83 @@ f"""<section class="hero night" aria-labelledby="hero-title">
 <section class="block" id="impact" aria-labelledby="impact-title">
   <div class="wrap">
     <div class="sec-head split">
-      <h2 id="impact-title">Where AI pays off.</h2>
-      <p class="lede">Four kinds of impact, each tied to a number we track with you from day one.</p>
+      <h2 id="impact-title">Six services. One measure: impact.</h2>
+      <p class="lede">AI first, with the data, cloud, software and compliance work that makes it last. Each one is tied to a number we track with you.</p>
     </div>
     <div class="impact">{impact_cards}</div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="stack-title" style="padding-top:0">
+  <div class="wrap stack-sec">
+    <div>
+      <h2 id="stack-title">AI on solid foundations.</h2>
+      <p class="lede">Most AI projects fail on what’s underneath. We build the whole stack, so the system that impresses in a demo still works a year later.</p>
+      <p class="lede">Governance runs through every layer, not bolted on at the end.</p>
+    </div>
+    {STACK}
+  </div>
+</section>
+
+{FRAMEWORKS}
+
+<section class="block" aria-labelledby="pilot-title">
+  <div class="wrap engage">
+    <figure class="engage-ph">{photo("ai-data", "Two data specialists discussing model results on a laptop in front of a chalkboard of diagrams", "grade", "(max-width: 1060px) 100vw, 40vw")}</figure>
+    <div>
+      <div class="sec-head">
+        <h2 id="pilot-title">Proof before you scale.</h2>
+        <p class="lede">Every engagement starts small, on one workflow, with a number agreed up front.</p>
+      </div>
+      {PILOT.replace('class="process three"', 'class="process vert"')}
+      <p class="more"><a class="link" href="approach.html">Our approach {ico("up", "ico ico-sm")}</a></p>
+    </div>
+  </div>
+</section>
+
+{CTA}""")
+
+# ---------- services ----------
+svc_nav = "".join(f'<li><a href="#{cid}">{esc(name)}</a></li>' for cid, name, *_r in CAPS)
+svc_secs = "".join(
+  f'<section class="svc-sec" id="{cid}" aria-labelledby="h-{cid}"><span class="num">{esc(name)}</span>'
+  f'<h2 id="h-{cid}">{outcome}</h2><p class="lede">{what}</p>'
+  f'{pv.replace(chr(34) + "pv", chr(34) + "pv pv-lg", 1)}'
+  f'<div class="svc-items three">' + "".join(f'<div class="svc-item"><h3>{esc(t)}</h3><p>{d}</p></div>' for t, d in uses) + '</div>'
+  f'<p class="measure"><b>Impact we measure</b>{measure}</p>'
+  f'<a class="link" href="contact.html?service={cid}&amp;engagement=pilot">Talk to us about this {ico("up", "ico ico-sm")}</a></section>'
+  for cid, name, outcome, what, measure, uses, pv in CAPS)
+
+page("services.html", f"Services: {BRAND} Labs",
+ "AI agents and generative AI, machine learning, AI governance and compliance, data engineering, software development and cloud, each tied to a measurable outcome.",
+f"""<section class="page-hero has-ph" aria-labelledby="page-title">
+  <div class="wrap ph-grid">
+    <div>
+      <p class="crumb"><a href="index.html">Home</a> / Services</p>
+      <h1 id="page-title">AI first. Engineering all the way down.</h1>
+      <p class="lede">Six services from one team, each judged against a number you already care about.</p>
+    </div>
+    <figure class="ph-frame">{photo("ai-data", "Two data specialists discussing model results on a laptop in front of a chalkboard of diagrams", "grade", sizes="(max-width: 900px) 100vw, 40vw", eager=True)}</figure>
+  </div>
+</section>
+<div class="wrap svc-layout">
+  <nav class="svc-nav" aria-label="Services"><ol>{svc_nav}</ol></nav>
+  <div>{svc_secs}</div>
+</div>
+{FRAMEWORKS}
+{CTA}""")
+
+# ---------- approach ----------
+page("approach.html", f"Approach: {BRAND} Labs",
+ f"How {BRAND} Labs works: measured pilots, trustworthy AI and three ways to engage.",
+f"""<section class="page-hero has-ph" aria-labelledby="page-title">
+  <div class="wrap ph-grid">
+    <div>
+      <p class="crumb"><a href="index.html">Home</a> / Approach</p>
+      <h1 id="page-title">Measured, safe, and built to last.</h1>
+      <p class="lede">We don’t sell AI for its own sake. We pick work where it will pay off, prove it, and run it properly.</p>
+    </div>
+    <figure class="ph-frame">{photo("whiteboard", "Two people sketching a plan on a whiteboard", "grade", sizes="(max-width: 900px) 100vw, 40vw", eager=True)}</figure>
   </div>
 </section>
 
@@ -219,80 +311,43 @@ f"""<section class="hero night" aria-labelledby="hero-title">
   <div class="wrap">
     <div class="sec-head split">
       <h2 id="pilot-title">Proof before you scale.</h2>
-      <p class="lede">Every engagement starts small, on one workflow, with a number agreed up front.</p>
+      <p class="lede">Every engagement starts with the number it has to move.</p>
     </div>
     {PILOT}
   </div>
 </section>
 
-<section class="block" aria-labelledby="prod-title">
-  <div class="wrap sb-home">
-    <div>
-      <h2 id="prod-title">SalesBot: our own AI, at work.</h2>
-      <p class="lede">An AI sales assistant that answers questions, qualifies visitors and books meetings on your website, day and night.</p>
-      <ul class="ticks">
-        <li>{ico("check", "ico ico-sm")}Answers only from content you approve</li>
-        <li>{ico("check", "ico ico-sm")}Books meetings into your team’s calendar</li>
-        <li>{ico("check", "ico ico-sm")}Sends every lead to your CRM</li>
-      </ul>
-      <div class="hero-actions"><a class="btn" href="salesbot.html">Try the SalesBot demo {ico("up")}</a></div>
-    </div>
-    {SB_PREVIEW}
-  </div>
-</section>
-
-{CTA}""")
-
-# ---------- solutions ----------
-sol_nav = "".join(f'<li><a href="#{cid}">{name.replace("&", "&amp;")}</a></li>' for cid, name, *_r in CAPS)
-sol_secs = "".join(
-  f'<section class="svc-sec" id="{cid}" aria-labelledby="h-{cid}"><span class="num">{name.replace("&", "&amp;")}</span>'
-  f'<h2 id="h-{cid}">{outcome}</h2><p class="lede">{what}</p>'
-  f'{PREVIEW[cid].replace(chr(34) + "pv", chr(34) + "pv pv-lg", 1)}'
-  f'<div class="svc-items">' + "".join(f'<div class="svc-item"><h3>{t.replace("&", "&amp;")}</h3><p>{d}</p></div>' for t, d in uses) + '</div>'
-  f'<p class="measure"><b>Impact we measure</b>{measure}</p>'
-  f'<a class="link" href="contact.html?service={cid}&amp;engagement=pilot">Plan a pilot {ico("up", "ico ico-sm")}</a></section>'
-  for cid, name, outcome, what, measure, uses in CAPS)
-
-page("solutions.html", "AI & ML solutions — Ferrova Labs",
- "AI agents, generative AI, machine learning and MLOps from Ferrova Labs, each tied to a measurable business outcome.",
-f"""<section class="page-hero has-ph" aria-labelledby="page-title">
-  <div class="wrap ph-grid">
-    <div>
-      <p class="crumb"><a href="index.html">Home</a> / Solutions</p>
-      <h1 id="page-title">Four ways AI moves the needle.</h1>
-      <p class="lede">Each starts as a pilot on one workflow, judged against a number you already care about.</p>
-    </div>
-    <figure class="ph-frame">{photo("ai-data", "Two data specialists discussing model results on a laptop in front of a chalkboard of diagrams", "grade", sizes="(max-width: 900px) 100vw, 40vw", eager=True)}</figure>
-  </div>
-</section>
-<div class="wrap svc-layout">
-  <nav class="svc-nav" aria-label="Solutions"><ol>{sol_nav}</ol></nav>
-  <div>{sol_secs}</div>
-</div>
-
-<section class="block night" aria-labelledby="trust-title">
+<section class="block" aria-labelledby="trust-title">
   <div class="wrap">
     <div class="sec-head split">
       <h2 id="trust-title">Built to be trusted.</h2>
       <p class="lede">Impact only counts if the AI is safe to rely on.</p>
     </div>
-    <ol class="process three">
-      <li><h3>Your data stays yours</h3><p>Access controls, logging and hosting chosen with your security team.</p></li>
-      <li><h3>Tested before it ships</h3><p>Test sets built from your real cases, checked on every change.</p></li>
-      <li><h3>People stay in charge</h3><p>Approvals and hand-offs wherever a mistake would matter.</p></li>
-    </ol>
+    <div class="svc-items three">
+      <div class="svc-item"><h3>Your data stays yours</h3><p>Access controls, logging and hosting chosen with your security team.</p></div>
+      <div class="svc-item"><h3>Tested before it ships</h3><p>Test sets built from your real cases, checked on every change.</p></div>
+      <div class="svc-item"><h3>People stay in charge</h3><p>Approvals and hand-offs wherever a mistake would matter.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="engage" aria-labelledby="engage-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head split">
+      <h2 id="engage-title">Three ways to work with us.</h2>
+      <p class="lede">Start with a pilot, then grow into a project or a dedicated team.</p>
+    </div>
+    {MODELS}
   </div>
 </section>
 {CTA}""")
 
 # ---------- contact ----------
-svc_opts = "".join(f'<option value="{v}">{t.replace("&", "&amp;")}</option>' for v, t in [("unsure", "Not sure yet"), *SERVICE_NAMES.items()])
-prod_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in [("none", "No, custom work"), ("salesbot", "SalesBot")])
-eng_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in [("unsure", "Not sure yet"), ("pilot", "Pilot"), ("project", "Project build"), ("team", "Dedicated team")])
+svc_opts = "".join(f'<option value="{v}">{esc(t)}</option>' for v, t in [("unsure", "Not sure yet"), *SERVICE_NAMES.items()])
+eng_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in [("unsure", "Not sure yet"), ("pilot", "Pilot"), ("project", "Project"), ("team", "Dedicated team")])
 
-page("contact.html", "Start a project — Ferrova Labs",
- "Tell Ferrova Labs where you want AI to make a difference. An AI engineer replies within one business day.",
+page("contact.html", f"Start a project: {BRAND} Labs",
+ f"Tell {BRAND} Labs where you want AI to make a difference. An engineer replies within one business day.",
 f"""<section class="block night" aria-labelledby="page-title" style="padding-top:88px">
   <div class="wrap">
     <p class="crumb"><a href="index.html">Home</a> / Start a project</p>
@@ -301,11 +356,10 @@ f"""<section class="block night" aria-labelledby="page-title" style="padding-top
         <h1 id="page-title" style="font-size:clamp(52px,7vw,112px);line-height:.95;margin-bottom:28px">Find your first AI win.</h1>
         <p class="lede">Tell us the work you’d like AI to take on, or the number you want to move. Here’s what happens next:</p>
         <ol class="next">
-          <li><div><b>An AI engineer reads it</b><span>Someone who builds these systems, not a salesperson.</span></div></li>
+          <li><div><b>An engineer reads it</b><span>Someone who builds these systems, not a salesperson.</span></div></li>
           <li><div><b>We reply within one business day</b><span>With questions, and a time to talk if it’s a fit.</span></div></li>
           <li><div><b>You get a pilot proposal</b><span>The metric, the data we need, cost and timeline.</span></div></li>
         </ol>
-        <figure class="ph-frame contact-ph">{photo("whiteboard", "Two people sketching a plan on a whiteboard", "grade", sizes="(max-width: 1060px) 100vw, 45vw")}</figure>
       </div>
 
       <form class="form" id="contact-form" action="/api/contact" method="post" novalidate>
@@ -328,11 +382,7 @@ f"""<section class="block night" aria-labelledby="page-title" style="padding-top
           <label for="f-service">What are you interested in?</label>
           <select id="f-service" name="service">{svc_opts}</select>
         </div>
-        <div class="field">
-          <label for="f-product">Interested in SalesBot?</label>
-          <select id="f-product" name="product">{prod_opts}</select>
-        </div>
-        <div class="field">
+        <div class="field full">
           <label for="f-engagement">How would you like to start?</label>
           <select id="f-engagement" name="engagement">{eng_opts}</select>
         </div>
@@ -351,100 +401,36 @@ f"""<section class="block night" aria-labelledby="page-title" style="padding-top
   </div>
 </section>""")
 
-# ---------- salesbot ----------
-page("salesbot.html", "SalesBot — AI sales assistant by Ferrova Labs",
- "SalesBot answers questions, qualifies leads and books meetings on your website around the clock, then sends every lead to your CRM.",
-f"""<section class="page-hero night lab" aria-labelledby="page-title" style="padding-bottom:96px">
-  <div class="wrap">
-    <p class="crumb"><a href="index.html">Home</a> / SalesBot</p>
-    <div class="sb-hero">
-      <div>
-        <h1 id="page-title">Your best salesperson never sleeps.</h1>
-        <p class="lede" style="margin-top:28px">SalesBot answers questions, qualifies leads and books meetings on your website around the clock — then sends every conversation to your CRM.</p>
-        <div class="hero-actions" style="justify-content:flex-start;margin-top:36px">
-          <a href="contact.html?product=salesbot&amp;engagement=unsure" class="btn btn-accent">Book a SalesBot demo {ico("up")}</a>
-          <a href="#how" class="btn btn-ghost">How it works</a>
-        </div>
-      </div>
-
-      <div class="sb-demo" id="salesbot-demo" aria-label="SalesBot demo">
-        <div class="sb-top"><span class="sb-avatar">{ico("bot", "ico ico-sm")}</span><div><b>SalesBot</b><small>Demo · scripted answers</small></div><button class="sb-reset" type="button" data-reset>Restart</button></div>
-        <div class="sb-log" aria-live="polite"></div>
-        <div class="sb-choices" role="group" aria-label="Suggested questions"></div>
-        <div class="sb-lead" aria-label="Lead captured">
-          <div><small>Lead</small><b data-lead="name">—</b></div>
-          <div><small>Need</small><b data-lead="need">—</b></div>
-          <div><small>Status</small><b data-lead="status">New visitor</b></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="how" class="block" aria-labelledby="how-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><h2 id="how-title">Live on your site in days, not months.</h2></div>
-      <p class="lede">We set SalesBot up with you, train it on your products and connect it to your tools. You approve everything before it talks to a customer.</p>
-    </div>
-    <ol class="process sb-steps">
-      <li><span class="n" aria-hidden="true"></span><h3>Connect</h3><p>Add one line of code to your website, or we do it for you.</p></li>
-      <li><span class="n" aria-hidden="true"></span><h3>Teach</h3><p>We load your catalogue, pricing rules, FAQs and qualification questions.</p></li>
-      <li><span class="n" aria-hidden="true"></span><h3>Qualify &amp; book</h3><p>It answers, asks the right questions and books meetings with your team.</p></li>
-      <li><span class="n" aria-hidden="true"></span><h3>Hand off</h3><p>Every lead and transcript lands in your CRM, ready for follow-up.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="block" aria-labelledby="feat-title" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head"><div><h2 id="feat-title">Everything a sales team wishes it had time for.</h2></div></div>
-    <div class="svc-items">
-      <div class="svc-item"><h3>Answers from your own content</h3><p>Grounded in your catalogue, pricing rules and documents — not the open internet.</p></div>
-      <div class="svc-item"><h3>Your qualification rules</h3><p>Budget, timing, company size, need — asked naturally, scored your way.</p></div>
-      <div class="svc-item"><h3>Meeting booking</h3><p>Offers real open slots from your team’s calendars and sends invites.</p></div>
-      <div class="svc-item"><h3>CRM sync</h3><p>Creates or updates leads with the full conversation attached.</p></div>
-      <div class="svc-item"><h3>Human hand-off</h3><p>Passes the chat to a person for big deals, complaints or anything unusual.</p></div>
-      <div class="svc-item"><h3>Reporting</h3><p>See questions asked, leads captured and meetings booked each week.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="block night" aria-labelledby="plans-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><h2 id="plans-title">A plan for every size of team.</h2></div>
-      <p class="lede">Pricing depends on conversation volume and integrations. Book a demo and we’ll quote within a day.</p>
-    </div>
-    <div class="plans">
-      <article class="plan"><span class="num">Starter</span><h3>For small teams</h3><ul><li>{ico("check", "ico ico-sm")}Website chat widget</li><li>{ico("check", "ico ico-sm")}Trained on your catalogue</li><li>{ico("check", "ico ico-sm")}Email lead alerts</li></ul><a class="link" href="contact.html?product=salesbot&amp;engagement=pilot">Ask for a quote {ico("up", "ico ico-sm")}</a></article>
-      <article class="plan pick"><span class="num">Growth</span><h3>For growing sales teams</h3><ul><li>{ico("check", "ico ico-sm")}Everything in Starter</li><li>{ico("check", "ico ico-sm")}Calendar booking</li><li>{ico("check", "ico ico-sm")}CRM sync</li><li>{ico("check", "ico ico-sm")}Weekly reporting</li></ul><a class="link" href="contact.html?product=salesbot&amp;engagement=project">Ask for a quote {ico("up", "ico ico-sm")}</a></article>
-      <article class="plan"><span class="num">Enterprise</span><h3>For complex sales</h3><ul><li>{ico("check", "ico ico-sm")}Everything in Growth</li><li>{ico("check", "ico ico-sm")}Custom integrations</li><li>{ico("check", "ico ico-sm")}Single sign-on &amp; audit logs</li><li>{ico("check", "ico ico-sm")}Dedicated support</li></ul><a class="link" href="contact.html?product=salesbot&amp;engagement=team">Talk to us {ico("up", "ico ico-sm")}</a></article>
-    </div>
-  </div>
-</section>
-
-<section class="block" aria-labelledby="faq-title">
-  <div class="wrap faq-wrap">
-    <div><h2 id="faq-title">Before you ask.</h2></div>
-    <div class="faq">
-      <details><summary>Will it make things up?</summary><p>SalesBot answers only from the content you approve. If it doesn’t know, it says so and offers a person.</p></details>
-      <details><summary>Does it work with our CRM and calendar?</summary><p>We connect it to the CRM and calendar tools you use during setup. Tell us yours when you book a demo.</p></details>
-      <details><summary>How long does setup take?</summary><p>Most of the time goes into gathering your content and rules. We agree a timeline with you in the first call.</p></details>
-      <details><summary>Can we customise it?</summary><p>Yes — tone, questions, hand-off rules and branding. And because we build AI for a living, we can add anything it doesn’t do yet.</p></details>
-    </div>
-  </div>
-</section>
-{CTA}""")
-
 # ---------- 404 ----------
-page("404.html", "Page not found — Ferrova Labs", "This page does not exist.",
+page("404.html", f"Page not found: {BRAND} Labs", "This page does not exist.",
 f"""<section class="lost" aria-labelledby="page-title">
   <div class="wrap">
     <p class="eyebrow">Error 404</p>
     <h1 id="page-title">Lost page.</h1>
     <p class="lede" style="margin-top:28px">The page you’re looking for doesn’t exist or has moved.</p>
-    <div class="row"><a class="btn" href="index.html">Go to the homepage</a><a class="btn btn-ghost" href="solutions.html">See our solutions</a><a class="btn btn-ghost" href="contact.html">Start a project</a></div>
+    <div class="row"><a class="btn" href="index.html">Go to the homepage</a><a class="btn btn-ghost" href="services.html">See our services</a><a class="btn btn-ghost" href="contact.html">Start a project</a></div>
   </div>
 </section>""", active="")
+
+# ---------- llms.txt (llmstxt.org format: a plain summary for AI assistants and crawlers) ----------
+llms = f"""# {BRAND} Labs
+
+> {BRAND} Labs is an AI services company. We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as the EU AI Act. Every engagement is tied to a business metric agreed at the start.
+
+We sell services, not software products. Most clients start with a fixed-scope pilot on one workflow that ends in a go or no-go decision, then move to a project or a dedicated team.
+
+## Services
+
+""" + "\n".join(f"- [{name}](services.html#{cid}): {what} Measured by: {measure}." for cid, name, _, what, measure, _u, _p in CAPS) + f"""
+
+## How we work
+
+- [Approach](approach.html): measured pilots (find, prove, scale), safeguards for data, testing and human oversight, and three ways to engage (pilot, project, dedicated team).
+
+## Contact
+
+- [Start a project](contact.html): describe the work you want AI to take on; an engineer replies within one business day.
+"""
+with open(os.path.join(OUT, "llms.txt"), "w") as f:
+    f.write(llms)
 print("ok")

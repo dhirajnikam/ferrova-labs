@@ -1,5 +1,5 @@
 :root {
-  /* Ferrova Labs: cool steel ground, iron black, one forge-orange accent */
+  /* Teravon Labs: cool steel ground, iron black, one forge-orange accent */
   --paper: #F1F2F3;          /* page ground */
   --paper-2: #E4E6E9;
   --surface: #FFFFFF;
@@ -663,3 +663,34 @@ section.block:has(h2.big) { padding-top: 160px; }
   .sb-home { gap: 40px; }
 }
 @media (max-width: 620px) { .process.three { grid-template-columns: 1fr; } }
+
+/* Stack diagram: AI on software, cloud and data, governance across all (echoes the logo) */
+.stack-sec { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: center; }
+.stack-sec h2 { margin-bottom: 24px; }
+.stack-sec .lede + .lede { margin-top: 16px; }
+.stack-fig { margin: 0; display: grid; grid-template-columns: 1fr 44px; gap: 10px; }
+.stack-layers { display: grid; gap: 10px; }
+.layer { display: grid; grid-template-columns: 36px 120px 1fr; align-items: center; gap: 12px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-control); }
+.layer .lnum { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.layer b { font-family: var(--display); font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: var(--ink); }
+.layer span:last-child { font-size: 14px; color: var(--muted); }
+.layer.ai { background: var(--accent-fill); border-color: var(--accent-fill); padding-block: 26px; }
+.layer.ai b, .layer.ai span { color: var(--ink); }
+.stack-rail { display: flex; align-items: center; justify-content: center; border: 1px dashed var(--line-strong); border-radius: var(--r-control); }
+.stack-rail span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+.svc-items.three { grid-template-columns: repeat(3, 1fr); }
+.more { margin: 48px 0 0; }
+.impact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1060px) {
+  .stack-sec { grid-template-columns: 1fr; gap: 40px; }
+  .impact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) { .svc-items.three { grid-template-columns: 1fr; } }
+@media (max-width: 620px) {
+  .impact { grid-template-columns: 1fr; }
+  .layer { grid-template-columns: 28px 1fr; padding: 16px; }
+  .layer span:last-child { grid-column: 2; }
+}
+.process.vert { grid-template-columns: 1fr; gap: 28px; }
+.process.vert li { border-top-color: var(--ink); }
+.process.vert p { color: var(--muted); }
