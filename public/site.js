@@ -88,6 +88,16 @@ if (form) {
     statusEl.className = "status";
     submit.disabled = true;
     submit.innerHTML = `<svg class="ico spin" aria-hidden="true"><use href="#i-loader"/></svg>Sending…`;
+    // ponytail: GitHub Pages has no server, so the form only pretends there. Replace with a real endpoint before launch.
+    if (location.hostname.endsWith("github.io")) {
+      await new Promise(r => setTimeout(r, 600));
+      form.reset();
+      required.forEach(el => el.removeAttribute("aria-invalid"));
+      show("ok", "Request received.", "Thank you — this is a preview site, so nothing was sent. Real submissions arrive once the site launches.");
+      submit.disabled = false;
+      submit.textContent = label;
+      return;
+    }
     try {
       const res = await fetch(form.action, {
         method: "POST",
