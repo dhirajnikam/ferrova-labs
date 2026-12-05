@@ -20,7 +20,7 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
   <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M12 9a4.17 4.17 0 0 1-3 4"/><path d="M16 8V5a2 2 0 0 1 2-2"/><path d="M6 18a4 4 0 0 1-2-7.465"/><path d="M6.004 5.125a4 4 0 0 0-2.526 5.77"/><path d="M6.294 6.294A3 3 0 1 1 12 5v13a4 4 0 1 1-7.967-.518"/><circle cx="16" cy="13" r=".5" fill="currentColor"/><circle cx="18" cy="3" r=".5" fill="currentColor"/><circle cx="20" cy="21" r=".5" fill="currentColor"/><circle cx="20" cy="8" r=".5" fill="currentColor"/></symbol>
 </svg>"""
 
-NAV = [("products.html", "Products"), ("services.html", "Services"), ("ai.html", "AI"), ("about.html", "About"), ("contact.html", "Contact")]
+NAV = [("services.html", "Services"), ("ai.html", "AI"), ("products.html", "Products"), ("about.html", "About"), ("contact.html", "Contact")]
 
 def ico(name, cls="ico"):
     return f'<svg class="{cls}" aria-hidden="true"><use href="#i-{name}"/></svg>'
@@ -69,7 +69,7 @@ FOOTER = f"""<footer class="foot night">
       <div><h4>Company</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="ai.html">AI practice</a></li><li><a href="about.html#process">Process</a></li></ul></div>
       <div><h4>Start</h4><ul><li><a href="contact.html?engagement=pilot">Plan a pilot</a></li><li><a href="contact.html?engagement=project">Scope a project</a></li><li><a href="contact.html?engagement=team">Build a team</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     </div>
-    <div class="foot-base"><span>© <span id="year">2026</span> Ferrova Labs</span><span>Software, end to end · Photography via Unsplash</span></div>
+    <div class="foot-base"><span>© <span id="year">2026</span> Ferrova Labs</span><span>Software services, end to end · Photography via Unsplash</span></div>
   </div>
 </footer>
 <script src="site.js" defer></script>
@@ -103,7 +103,7 @@ def page(file, title, desc, body, active=None):
         f.write(html)
 
 CTA = f"""<section class="cta-band night has-bg" aria-labelledby="cta-title">
-  {photo("tracks", cls="bg mono")}
+  {photo("night-office", cls="bg grade")}
   <div class="wrap">
     <h2 class="big" id="cta-title">Have something to build? <em>Let’s talk.</em></h2>
     <a href="contact.html" class="btn btn-accent">Start a project {ico("up")}</a>
@@ -163,6 +163,16 @@ CAPS = [
     ("Training & handover", "Documentation and training so your team can own it."),
     ("Product rescue", "Take over and stabilise a struggling project.")]),
 ]
+PRACTICE_PHOTO = {
+  "strategy": ("strategy", "Two people planning a project with sticky notes on a glass wall"),
+  "design": ("design", "A designer sketching app wireframes on paper"),
+  "engineering": ("engineering", "Two developers working on code at their monitors"),
+  "ai-data": ("ai-data", "An analytics dashboard with charts on a laptop screen"),
+  "cloud": ("datacenter", "Rows of server cabinets in a data centre"),
+  "enterprise": ("enterprise", "A team meeting in a conference room, laptops open, reviewing business systems"),
+  "quality": ("quality", "A tester checking a mobile app in front of code on a monitor"),
+  "support": ("support", "A support engineer wearing a headset at his desk"),
+}
 SERVICE_VALUE = {"strategy": "strategy", "design": "design", "engineering": "engineering", "ai-data": "ai", "cloud": "cloud", "enterprise": "enterprise", "quality": "quality", "support": "support"}
 
 CONSOLE = f"""<div class="console" aria-label="Illustrative demo of work we deliver">
@@ -314,29 +324,41 @@ index_groups = "".join(
   "".join(f"<li>{t}</li>" for t, _ in items[:5]) + "</ul></div>"
   for i, (cid, name, _, items) in enumerate(CAPS)).replace("&", "&amp;").replace("&amp;amp;", "&amp;")
 
-page("index.html", "Ferrova Labs — Software, end to end",
- "Ferrova Labs is a full-service software company: strategy, design, engineering, AI, cloud, quality and support.",
+practice_cards = "".join(
+  f'<a class="practice" href="services.html#{cid}"><figure>{photo(PRACTICE_PHOTO[cid][0], PRACTICE_PHOTO[cid][1], "grade", "(max-width: 620px) 100vw, (max-width: 1060px) 50vw, 25vw")}</figure>'
+  f'<h3>{name.replace("&", "&amp;")}</h3><p>{lede}</p><ul>' + "".join(f"<li>{t.replace('&', '&amp;')}</li>" for t, _ in items[:3]) +
+  f'</ul><span class="go">Explore {name.replace("&", "&amp;").lower() if cid != "ai-data" else "AI &amp; data"} {ico("arrow", "ico ico-sm")}</span></a>'
+  for cid, name, lede, items in CAPS)
+practice_chips = "".join(f'<li><a href="services.html#{cid}">{name.replace("&", "&amp;")}</a></li>' for cid, name, *_r in CAPS)
+
+page("index.html", "Ferrova Labs — Software services, end to end",
+ "Ferrova Labs is a full-service software company: strategy, design, engineering, AI and data, cloud, enterprise systems, quality and support.",
 f"""<section class="hero night" aria-labelledby="hero-title">
-  {photo("girders", cls="hero-ph", sizes="(max-width: 900px) 100vw, 64vw", eager=True)}
+  {photo("hero-dev", cls="hero-ph grade", sizes="(max-width: 1060px) 100vw, 64vw", eager=True)}
   <div class="wrap hero-in">
     <div class="hero-copy">
       <p class="eyebrow">A full-service software company</p>
-      <h1 id="hero-title">Every kind of software. <span>And everything in between.</span></h1>
-      <p class="lede">Strategy, design, engineering, AI, cloud, testing and long-term support — under one roof. If it runs on a screen, a server or a model, Ferrova Labs plans it, builds it and keeps it running.</p>
+      <h1 id="hero-title">We plan, build and run <span>your software.</span></h1>
+      <p class="lede">Strategy, design, engineering, AI, cloud, testing and long-term support from one team — for a single hard problem or a whole product.</p>
       <div class="hero-actions">
         <a href="contact.html" class="btn btn-accent">Start a project {ico("up")}</a>
-        <a href="services.html" class="btn btn-ghost">View all services</a>
+        <a href="services.html" class="btn btn-ghost">Explore our services</a>
       </div>
+      <ul class="hero-chips" aria-label="Our practices">{practice_chips}</ul>
     </div>
-    <div class="hero-stack" aria-label="Illustrative examples of software we build">
-      <div class="hs hs-chat">
-        <div class="hs-top"><span class="sb-avatar">{ico("bot", "ico ico-sm")}</span><div><b>SalesBot</b><small>on your website</small></div><span class="hs-live">Live</span></div>
-        <div class="pv-msg in">Do you integrate with our CRM?</div>
-        <div class="pv-msg out">Yes — every lead syncs with the full conversation. Shall I book a 20-minute call with the team?</div>
-        <div class="pv-lead"><span>Qualified · Growth</span><span class="hot">Meeting booked</span></div>
+    <div class="hero-stack" aria-label="Illustrative examples of software we deliver">
+      <div class="hs hs-plan">
+        <div class="hs-h"><b>One project, every practice</b><span>example</span></div>
+        <ol class="plan-steps">
+          <li class="done"><span class="dot"></span><b>Strategy</b><span>Roadmap &amp; estimate</span><em>Wk 1–2</em></li>
+          <li class="done"><span class="dot"></span><b>Design</b><span>Prototype tested with users</span><em>Wk 3–5</em></li>
+          <li class="now"><span class="dot"></span><b>Engineering</b><span>Web app, API &amp; AI assistant</span><em>Wk 6–14</em></li>
+          <li><span class="dot"></span><b>Quality</b><span>Automated &amp; load tests</span><em>Ongoing</em></li>
+          <li><span class="dot"></span><b>Cloud &amp; support</b><span>Hosting, monitoring, SLAs</span><em>After launch</em></li>
+        </ol>
       </div>
       <div class="hs hs-ship">
-        <div class="hs-h"><b>Release 4.2</b><span>production</span></div>
+        <div class="hs-h"><b>Release 4.2</b><span>engineering · cloud</span></div>
         <ul>
           <li>{ico("check", "ico ico-sm")}<span>1,284 tests passed</span></li>
           <li>{ico("check", "ico ico-sm")}<span>Security scan clean</span></li>
@@ -349,76 +371,44 @@ f"""<section class="hero night" aria-labelledby="hero-title">
   </div>
 </section>
 
-<section class="block what" aria-labelledby="what-title">
+<section class="block" id="what-we-do" aria-labelledby="what-title">
   <div class="wrap">
     <div class="sec-head split">
-      <h2 id="what-title">Advise. Design. Build. Run.</h2>
-      <p class="lede">One accountable team for the whole life of your software — so nothing gets lost between the people who plan it, the people who build it and the people who keep it running.</p>
+      <div><p class="eyebrow">What we do</p><h2 id="what-title">Eight practices. One team.</h2></div>
+      <p class="lede">Every service a software project needs, from the first workshop to support years after launch. Use one practice, or let us run the whole thing.</p>
     </div>
-    <div class="tiles">
-      <a class="tile" href="services.html#strategy"><figure>{photo("station", cls="mono", sizes="(max-width: 620px) 100vw, (max-width: 1060px) 50vw, 25vw")}</figure><h3>Advise</h3><p>Technology strategy, architecture reviews and honest roadmaps.</p><span class="go">Strategy {ico("arrow", "ico ico-sm")}</span></a>
-      <a class="tile" href="services.html#design"><figure>{photo("lattice", cls="mono", sizes="(max-width: 620px) 100vw, (max-width: 1060px) 50vw, 25vw")}</figure><h3>Design</h3><p>Research, product design, prototypes and design systems.</p><span class="go">Design {ico("arrow", "ico ico-sm")}</span></a>
-      <a class="tile" href="services.html#engineering"><figure>{photo("crane", cls="mono", sizes="(max-width: 620px) 100vw, (max-width: 1060px) 50vw, 25vw")}</figure><h3>Build</h3><p>Web, mobile, desktop, AI, data and integrations.</p><span class="go">Engineering {ico("arrow", "ico ico-sm")}</span></a>
-      <a class="tile" href="services.html#cloud"><figure>{photo("datacenter", cls="mono", sizes="(max-width: 620px) 100vw, (max-width: 1060px) 50vw, 25vw")}</figure><h3>Run</h3><p>Cloud, testing, security, maintenance and support.</p><span class="go">Cloud &amp; support {ico("arrow", "ico ico-sm")}</span></a>
+    <div class="practices">{practice_cards}</div>
+    <div class="index-foot">
+      <p>Don’t see it? We probably do that too.</p>
+      <a class="link" href="services.html">All 42 services in detail {ico("up", "ico ico-sm")}</a>
     </div>
   </div>
 </section>
 
-<section class="lab night" aria-labelledby="lab-title">
+<section class="block night" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div><p class="eyebrow">How we work</p><h2 id="process-title">A clear method, start to finish.</h2></div>
+      <p class="lede">The same four stages whether it’s a two-week pilot or a three-year platform — with working software at every step.</p>
+    </div>
+    {PROCESS}
+  </div>
+</section>
+
+<section class="lab night" aria-labelledby="lab-title" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow">The lab at work</p><h2 class="big" id="lab-title">Built for the work <em>your business</em> actually does.</h2></div>
-      <p class="lede">A look at the kind of systems we deliver — from AI agents that handle customer requests to document pipelines and the apps people use every day.</p>
+      <div><p class="eyebrow">The work</p><h2 id="lab-title">What we deliver, up close.</h2></div>
+      <p class="lede">The kind of systems our engineering, AI and design practices ship — from agents that handle customer requests to document pipelines and the apps people use every day.</p>
     </div>
     {CONSOLE}
-  </div>
-</section>
-
-<section class="block" aria-labelledby="prod-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">Products</p><h2 class="big" id="prod-title">Ready-made software, <em>ready this week.</em></h2></div>
-      <p class="lede">Alongside custom work, we build and sell our own products — each one set up, connected and supported by the same team.</p>
-    </div>
-    <div class="prod-grid">
-      <a class="prod-card flagship" href="salesbot.html">
-        {SB_PREVIEW.replace('<div class="pv-msg in">Can it', '<div class="pv-msg out">Hi! I can answer questions, check if we’re a fit and book a call. What brings you here?</div>\n    <div class="pv-msg in">We’re a 40-person sales team and miss leads after hours.</div>\n    <div class="pv-msg out">That’s exactly what I’m for — I reply in seconds, day or night, and qualify each visitor.</div>\n    <div class="pv-msg in">Can it')}
-        <span class="k">{ico("bot", "ico ico-sm")}Flagship · AI sales assistant</span>
-        <b>SalesBot</b>
-        <span class="d">Turns website visitors into qualified meetings, day and night — and puts every lead in your CRM.</span>
-        <span class="go">See SalesBot {ico("up", "ico ico-sm")}</span>
-      </a>
-      {"".join(f'<a class="prod-card" href="products.html#{pid}">{PREVIEW[pid]}<span class="k">{ico(i, "ico ico-sm")}{kind}</span><b>{name}</b><span class="d">{line}</span><span class="go">Learn more {ico("up", "ico ico-sm")}</span></a>' for pid, name, kind, line, _, i in PRODUCTS[1:])}
-    </div>
-  </div>
-</section>
-
-<section class="block" aria-labelledby="cap-title" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">Services</p><h2 id="cap-title">If it’s software, <em>we do it.</em></h2></div>
-      <p class="lede">One accountable partner from the first idea to the tenth release. Bring us a whole product or a single hard problem.</p>
-    </div>
-    <div class="index">{index_groups}</div>
-    <div class="index-foot">
-      <p>Don’t see it? <em>We probably do that too.</em></p>
-      <a class="link" href="services.html">See every service in detail {ico("up", "ico ico-sm")}</a>
-    </div>
-  </div>
-</section>
-
-<section class="band night has-bg" aria-labelledby="band-title">
-  {photo("mist", cls="bg mono")}
-  <div class="wrap">
-    <h2 id="band-title">The people who plan your software are the people who build it — and keep it running.</h2>
-    <a class="link" href="about.html">How we work {ico("up", "ico ico-sm")}</a>
   </div>
 </section>
 
 <section class="block" aria-labelledby="ai-title">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow">Featured practice</p><h2 class="big" id="ai-title">AI, built on <em>solid engineering.</em></h2></div>
+      <div><p class="eyebrow">Featured practice</p><h2 id="ai-title">AI, built on solid engineering.</h2></div>
       <p class="lede">We start from one task your team repeats every day, prove AI can do it on your own data, then ship it into the tools people already use.</p>
     </div>
     <div class="feature">
@@ -450,14 +440,20 @@ f"""<section class="hero night" aria-labelledby="hero-title">
   </div>
 </section>
 
-{INDUSTRIES}
+<section class="band night has-bg" aria-labelledby="band-title">
+  {photo("meeting", cls="bg grade")}
+  <div class="wrap">
+    <h2 id="band-title">The people who plan your software are the people who build it — and keep it running.</h2>
+    <a class="link" href="about.html">About the company {ico("up", "ico ico-sm")}</a>
+  </div>
+</section>
 
 <section class="block" aria-labelledby="engage-title">
   <div class="wrap engage">
-    <figure class="engage-ph">{photo("foundry", cls="mono", sizes="(max-width: 1060px) 100vw, 40vw")}</figure>
+    <figure class="engage-ph">{photo("collab", "A client and delivery team talking through a project in a sunlit office", "grade", "(max-width: 1060px) 100vw, 40vw")}</figure>
     <div>
       <div class="sec-head">
-        <h2 id="engage-title">Three ways <em>to work with us.</em></h2>
+        <h2 id="engage-title">Three ways to work with us.</h2>
         <p class="lede">Pick the shape that fits where you are today. Change it as you grow.</p>
       </div>
       {MODELS.replace('class="models"', 'class="models stack"')}
@@ -465,11 +461,24 @@ f"""<section class="hero night" aria-labelledby="hero-title">
   </div>
 </section>
 
-<section class="block" aria-labelledby="std-title" style="padding-top:0">
+{INDUSTRIES}
+
+<section class="block" aria-labelledby="prod-title">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Our standards</p><h2 id="std-title">How we work.</h2></div>
-    <a class="link" href="about.html">About the company {ico("up", "ico ico-sm")}</a></div>
-    {STANDARDS}
+    <div class="sec-head split">
+      <div><p class="eyebrow">Our products</p><h2 id="prod-title">We also build our own software.</h2></div>
+      <p class="lede">Ready-made products, set up, connected and supported by the same team that delivers our services.</p>
+    </div>
+    <div class="prod-grid">
+      <a class="prod-card flagship" href="salesbot.html">
+        {SB_PREVIEW.replace('<div class="pv-msg in">Can it', '<div class="pv-msg out">Hi! I can answer questions, check if we’re a fit and book a call. What brings you here?</div>\n    <div class="pv-msg in">We’re a 40-person sales team and miss leads after hours.</div>\n    <div class="pv-msg out">That’s exactly what I’m for — I reply in seconds, day or night, and qualify each visitor.</div>\n    <div class="pv-msg in">Can it')}
+        <span class="k">{ico("bot", "ico ico-sm")}Flagship · AI sales assistant</span>
+        <b>SalesBot</b>
+        <span class="d">Turns website visitors into qualified meetings, day and night — and puts every lead in your CRM.</span>
+        <span class="go">See SalesBot {ico("up", "ico ico-sm")}</span>
+      </a>
+      {"".join(f'<a class="prod-card" href="products.html#{pid}">{PREVIEW[pid]}<span class="k">{ico(i, "ico ico-sm")}{kind}</span><b>{name}</b><span class="d">{line}</span><span class="go">Learn more {ico("up", "ico ico-sm")}</span></a>' for pid, name, kind, line, _, i in PRODUCTS[1:])}
+    </div>
   </div>
 </section>
 
@@ -479,6 +488,7 @@ f"""<section class="hero night" aria-labelledby="hero-title">
 svc_nav = "".join(f'<li><a href="#{cid}">{name.replace("&", "&amp;")}</a></li>' for i, (cid, name, _, _) in enumerate(CAPS))
 svc_secs = "".join(
   f'<section class="svc-sec" id="{cid}" aria-labelledby="h-{cid}">'
+  f'<figure class="svc-ph">{photo(PRACTICE_PHOTO[cid][0], PRACTICE_PHOTO[cid][1], "grade", "(max-width: 1060px) 100vw, 900px")}</figure>'
   f'<h2 id="h-{cid}">{name.replace("&", "&amp;")}</h2><p class="lede">{lede}</p><div class="svc-items">' +
   "".join(f'<div class="svc-item"><h3>{t.replace("&", "&amp;")}</h3><p>{d}</p></div>' for t, d in items) +
   f'</div><a class="link" href="contact.html?service={SERVICE_VALUE[cid]}">Discuss {name.replace("&", "&amp;").lower() if cid != "ai-data" else "AI &amp; data"} {ico("up", "ico ico-sm")}</a></section>'
@@ -493,7 +503,7 @@ f"""<section class="page-hero has-ph" aria-labelledby="page-title">
       <h1 id="page-title">Every service, <em>one partner.</em></h1>
       <p class="lede">Forty-two services across eight practices. Use one, or let us run the whole thing from strategy to support.</p>
     </div>
-    <figure class="ph-frame">{photo("cabinets", cls="mono", sizes="(max-width: 900px) 100vw, 40vw", eager=True)}</figure>
+    <figure class="ph-frame">{photo("open-office", "Engineers at their desks in an open-plan office", "grade", sizes="(max-width: 900px) 100vw, 40vw", eager=True)}</figure>
   </div>
 </section>
 <div class="wrap svc-layout">
@@ -577,7 +587,7 @@ f"""<section class="page-hero has-ph" aria-labelledby="page-title">
       <h1 id="page-title">One team. The whole job.</h1>
       <p class="lede">A full-service software company built on one rule: the people who plan your software are the people who build it and keep it running.</p>
     </div>
-    <figure class="ph-frame">{photo("foundry", cls="mono", sizes="(max-width: 900px) 100vw, 40vw", eager=True)}</figure>
+    <figure class="ph-frame">{photo("team", "A team reviewing documents together at a table", "grade", sizes="(max-width: 900px) 100vw, 40vw", eager=True)}</figure>
   </div>
 </section>
 
@@ -645,7 +655,7 @@ f"""<section class="block night" aria-labelledby="page-title" style="padding-top
           <li><div><b>We reply within one business day</b><span>With questions, and a time to talk if it’s a fit.</span></div></li>
           <li><div><b>You get a first-step proposal</b><span>Scope, rough cost and timeline, sized to your budget.</span></div></li>
         </ol>
-        <figure class="ph-frame contact-ph">{photo("forest", cls="mono", sizes="(max-width: 1060px) 100vw, 45vw")}</figure>
+        <figure class="ph-frame contact-ph">{photo("whiteboard", "Two people sketching a plan on a whiteboard", "grade", sizes="(max-width: 1060px) 100vw, 45vw")}</figure>
       </div>
 
       <form class="form" id="contact-form" action="/api/contact" method="post" novalidate>
@@ -710,7 +720,7 @@ f"""<section class="page-hero has-ph" aria-labelledby="page-title">
     <h1 id="page-title">Software we <em>build and sell.</em></h1>
     <p class="lede">Proven products you can switch on quickly — set up, connected to your systems and supported by our team. Need something they don’t do? <a href="services.html">We’ll build it.</a></p>
     </div>
-    <figure class="ph-frame">{photo("code", cls="mono", sizes="(max-width: 900px) 100vw, 40vw", eager=True)}</figure>
+    <figure class="ph-frame">{photo("app", "A phone showing a data dashboard app next to a laptop", "grade", sizes="(max-width: 900px) 100vw, 40vw", eager=True)}</figure>
   </div>
 </section>
 <div class="wrap svc-layout">

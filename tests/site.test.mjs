@@ -62,6 +62,40 @@ describe("pages and links", () => {
     }
   });
 
+  const PRACTICES = ["strategy", "design", "engineering", "ai-data", "cloud", "enterprise", "quality", "support"];
+
+  test("Services is the first item in the main navigation on every page", async () => {
+    for (const p of PAGES) {
+      const html = await (await fetch(`${base}/${p}`)).text();
+      const nav = html.match(/<nav class="nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
+      assert.match(nav, /^\s*<a href="services\.html"/, `${p}: first nav link is not Services`);
+    }
+  });
+
+  test("the homepage leads with what we do: all eight practices, before products", async () => {
+    const html = await (await fetch(`${base}/index.html`)).text();
+    const cards = [...html.matchAll(/<a class="practice" href="services\.html#([\w-]+)">/g)].map(m => m[1]);
+    assert.deepEqual(cards, PRACTICES);
+    assert.ok(html.indexOf('id="what-title"') < html.indexOf('id="prod-title"'), "practices must come before products");
+    assert.ok(html.indexOf('id="what-title"') < html.indexOf('id="lab-title"'), "practices must come before the demo");
+    for (const id of PRACTICES) assert.match(html, new RegExp(`class="hero-chips"[\\s\\S]*href="services\\.html#${id}"`), `hero chip for ${id}`);
+  });
+
+  test("every practice has its own photo with a description, on the homepage and the services page", async () => {
+    const home = await (await fetch(`${base}/index.html`)).text();
+    const svc = await (await fetch(`${base}/services.html`)).text();
+    const srcs = new Set();
+    for (const id of PRACTICES) {
+      const card = home.match(new RegExp(`<a class="practice" href="services\\.html#${id}">([\\s\\S]*?)</a>`))[1];
+      const img = card.match(/<img\b[^>]*>/)[0];
+      assert.match(img, /\salt="[^"]{12,}"/, `${id}: practice photo needs a real description`);
+      srcs.add(img.match(/\ssrc="([^"]+)"/)[1]);
+      const sec = svc.match(new RegExp(`<section class="svc-sec" id="${id}"[\\s\\S]*?</section>`))[0];
+      assert.ok(sec.includes(img.match(/\ssrc="([^"]+)"/)[1]), `${id}: services section should use the same photo as the homepage card`);
+    }
+    assert.equal(srcs.size, PRACTICES.length, "each practice needs a different photo");
+  });
+
   test("every image exists, has alt text and a responsive srcset", async () => {
     for (const p of PAGES) {
       const html = await (await fetch(`${base}/${p}`)).text();
@@ -213,6 +247,21 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
       })()`));
     }
     assert.deepEqual(fails, []);
+  });
+
+  test("every photo on every page actually loads and renders", async () => {
+    await page.viewport(1440, 900);
+    const broken = [];
+    for (const p of PAGES) {
+      await page.open(`${base}/${p}`);
+      broken.push(...await page.js(`(async () => {
+        const imgs = [...document.images];
+        imgs.forEach(i => { i.loading = "eager"; });
+        await Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+        return imgs.filter(i => !i.naturalWidth).map(i => "${p}: " + i.getAttribute("src"));
+      })()`));
+    }
+    assert.deepEqual(broken, []);
   });
 
   test("mobile menu opens and closes after choosing a link", async () => {
