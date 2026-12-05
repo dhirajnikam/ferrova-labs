@@ -187,6 +187,10 @@ img.grade { filter: saturate(0.6) contrast(1.04); }
 .hero-chips a:hover { border-color: var(--accent-n); color: var(--accent-n); }
 .svc-ph { margin: 0 0 32px; aspect-ratio: 21 / 8; overflow: hidden; border-radius: var(--r-surface); background: var(--paper-2); }
 .svc-ph img { width: 100%; height: 100%; object-fit: cover; }
+.practice figure, .svc-ph { position: relative; }
+.ai-chip { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); display: grid; gap: 2px; padding: 8px 12px; border-radius: var(--r-control); background: rgba(22,25,30,0.92); border: 1px solid var(--line-n2); color: var(--on-n-muted); font-size: 12px; line-height: 1.35; }
+.ai-chip b { display: flex; align-items: center; gap: 6px; color: var(--on-n); font-size: 13px; font-weight: 600; }
+.ai-chip b::before { content: ""; width: 7px; height: 7px; border-radius: var(--r-round); background: var(--accent-n); }
 
 /* engagements: photo beside the three models */
 .engage { display: grid; grid-template-columns: 0.85fr 1fr; gap: 64px; align-items: start; }

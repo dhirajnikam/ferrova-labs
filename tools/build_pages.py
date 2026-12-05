@@ -163,11 +163,12 @@ CAPS = [
     ("Training & handover", "Documentation and training so your team can own it."),
     ("Product rescue", "Take over and stabilise a struggling project.")]),
 ]
+AI_CHIP = '<span class="ai-chip" aria-hidden="true"><b>AI forecast</b>Demand model retrained · ready for review</span>'
 PRACTICE_PHOTO = {
   "strategy": ("strategy", "Two people planning a project with sticky notes on a glass wall"),
   "design": ("design", "A designer sketching app wireframes on paper"),
   "engineering": ("engineering", "Two developers working on code at their monitors"),
-  "ai-data": ("ai-data", "An analytics dashboard with charts on a laptop screen"),
+  "ai-data": ("ai-data", "Two data specialists discussing model results on a laptop in front of a chalkboard of diagrams"),
   "cloud": ("datacenter", "Rows of server cabinets in a data centre"),
   "enterprise": ("enterprise", "A team meeting in a conference room, laptops open, reviewing business systems"),
   "quality": ("quality", "A tester checking a mobile app in front of code on a monitor"),
@@ -325,7 +326,7 @@ index_groups = "".join(
   for i, (cid, name, _, items) in enumerate(CAPS)).replace("&", "&amp;").replace("&amp;amp;", "&amp;")
 
 practice_cards = "".join(
-  f'<a class="practice" href="services.html#{cid}"><figure>{photo(PRACTICE_PHOTO[cid][0], PRACTICE_PHOTO[cid][1], "grade", "(max-width: 620px) 100vw, (max-width: 1060px) 50vw, 25vw")}</figure>'
+  f'<a class="practice" href="services.html#{cid}"><figure>{photo(PRACTICE_PHOTO[cid][0], PRACTICE_PHOTO[cid][1], "grade", "(max-width: 620px) 100vw, (max-width: 1060px) 50vw, 25vw")}{AI_CHIP if cid == "ai-data" else ""}</figure>'
   f'<h3>{name.replace("&", "&amp;")}</h3><p>{lede}</p><ul>' + "".join(f"<li>{t.replace('&', '&amp;')}</li>" for t, _ in items[:3]) +
   f'</ul><span class="go">Explore {name.replace("&", "&amp;").lower() if cid != "ai-data" else "AI &amp; data"} {ico("arrow", "ico ico-sm")}</span></a>'
   for cid, name, lede, items in CAPS)
@@ -488,7 +489,7 @@ f"""<section class="hero night" aria-labelledby="hero-title">
 svc_nav = "".join(f'<li><a href="#{cid}">{name.replace("&", "&amp;")}</a></li>' for i, (cid, name, _, _) in enumerate(CAPS))
 svc_secs = "".join(
   f'<section class="svc-sec" id="{cid}" aria-labelledby="h-{cid}">'
-  f'<figure class="svc-ph">{photo(PRACTICE_PHOTO[cid][0], PRACTICE_PHOTO[cid][1], "grade", "(max-width: 1060px) 100vw, 900px")}</figure>'
+  f'<figure class="svc-ph">{photo(PRACTICE_PHOTO[cid][0], PRACTICE_PHOTO[cid][1], "grade", "(max-width: 1060px) 100vw, 900px")}{AI_CHIP if cid == "ai-data" else ""}</figure>'
   f'<h2 id="h-{cid}">{name.replace("&", "&amp;")}</h2><p class="lede">{lede}</p><div class="svc-items">' +
   "".join(f'<div class="svc-item"><h3>{t.replace("&", "&amp;")}</h3><p>{d}</p></div>' for t, d in items) +
   f'</div><a class="link" href="contact.html?service={SERVICE_VALUE[cid]}">Discuss {name.replace("&", "&amp;").lower() if cid != "ai-data" else "AI &amp; data"} {ico("up", "ico ico-sm")}</a></section>'

@@ -4,7 +4,7 @@ hero-dev      Arif Riyanto          https://unsplash.com/photos/person-coding-in
 strategy      airfocus              https://unsplash.com/photos/people-collaborating-on-project-plan-v89zhr0iBFY
 design        Kelly Sikkema         https://unsplash.com/photos/person-writing-on-white-paper-v9FQR4tbIq8
 engineering   Compagnons            https://unsplash.com/photos/people-coding-at-monitors-in-workspace-Im_cQ6hQo10
-ai-data       Luke Chesser          https://unsplash.com/photos/graphs-of-performance-analytics-on-a-laptop-screen-JKUTrJ4vK00
+ai-data       Vitaly Gariev         https://unsplash.com/photos/two-colleagues-discussing-charts-on-a-laptop-screen-JS5dEcIYpxI
 datacenter    Taylor Vick           https://unsplash.com/photos/aWslrFhs1w4
 enterprise    Campaign Creators     https://unsplash.com/photos/man-standing-in-front-of-people-sitting-beside-table-with-laptop-computers-gMsnXqILjp4
 quality       Fahim Muntashir       https://unsplash.com/photos/a-person-holding-a-cell-phone-in-front-of-a-laptop-v-FOvoL3onk
