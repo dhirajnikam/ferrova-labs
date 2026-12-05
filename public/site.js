@@ -13,30 +13,7 @@ if (menu) {
   });
 }
 
-// Demo console tabs (WAI-ARIA tabs pattern)
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-function selectTab(tab, focus) {
-  tabs.forEach(t => {
-    const on = t === tab;
-    t.setAttribute("aria-selected", String(on));
-    t.tabIndex = on ? 0 : -1;
-    const p = document.getElementById(t.getAttribute("aria-controls"));
-    p.hidden = !on;
-    if (on) { p.classList.remove("enter"); void p.offsetWidth; p.classList.add("enter"); }
-  });
-  if (focus) tab.focus();
-}
-tabs.forEach((t, i) => {
-  t.addEventListener("click", () => selectTab(t));
-  t.addEventListener("keydown", e => {
-    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (d) { e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length], true); }
-    if (e.key === "Home") { e.preventDefault(); selectTab(tabs[0], true); }
-    if (e.key === "End") { e.preventDefault(); selectTab(tabs[tabs.length - 1], true); }
-  });
-});
-
-// Services page: highlight the section in view
+// Solutions page: highlight the section in view
 const svcLinks = [...document.querySelectorAll(".svc-nav a")];
 svcLinks[0]?.classList.add("on"); // first section is in view on load
 if (svcLinks.length && "IntersectionObserver" in window) {

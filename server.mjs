@@ -13,9 +13,9 @@ const DATA_FILE = process.env.DATA_FILE || join(ROOT, "data", "submissions.jsonl
 const MAX_BODY = 16 * 1024;
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".png": "image/png", ".webp": "image/webp", ".txt": "text/plain; charset=utf-8" };
-export const SERVICES = ["ai", "engineering", "design", "strategy", "cloud", "enterprise", "quality", "support", "unsure"];
+export const SERVICES = ["agents", "genai", "ml", "data", "unsure"];
 export const ENGAGEMENTS = ["pilot", "project", "team", "unsure"];
-export const PRODUCTS = ["none", "salesbot", "supportdesk", "docflow", "pulse", "fieldops"];
+export const PRODUCTS = ["none", "salesbot"];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validate(b) {

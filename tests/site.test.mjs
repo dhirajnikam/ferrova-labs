@@ -22,11 +22,11 @@ after(() => server.close());
 const post = (body, headers = { "Content-Type": "application/json" }) =>
   fetch(base + "/api/contact", { method: "POST", headers, body: typeof body === "string" ? body : JSON.stringify(body) });
 const stored = async () => (await readFile(DATA_FILE, "utf8").catch(() => "")).trim().split("\n").filter(Boolean).map(JSON.parse);
-const VALID = { name: "Ada Lovelace", email: "ada@example.com", company: "Analytical Engines", service: "ai", engagement: "pilot", message: "Pilot an invoice agent." };
+const VALID = { name: "Ada Lovelace", email: "ada@example.com", company: "Analytical Engines", service: "agents", engagement: "pilot", message: "Pilot an invoice agent." };
 
 describe("pages and links", () => {
   test("every page is served as HTML", async () => {
-    assert.ok(PAGES.length >= 6, `expected at least 6 pages, found ${PAGES}`);
+    assert.ok(PAGES.length >= 5, `expected at least 5 pages, found ${PAGES}`);
     for (const p of PAGES.filter(p => p !== "404.html")) {
       const r = await fetch(`${base}/${p}`);
       assert.equal(r.status, 200, p);
@@ -62,41 +62,37 @@ describe("pages and links", () => {
     }
   });
 
-  const PRACTICES = ["strategy", "design", "engineering", "ai-data", "cloud", "enterprise", "quality", "support"];
+  const SOLUTIONS = ["agents", "genai", "ml", "data"];
 
-  test("every page's main navigation starts Home, Services and has one link to the contact page", async () => {
+  test("every page's main navigation is Home, Solutions, SalesBot and one link to the contact page", async () => {
     for (const p of PAGES) {
       const html = await (await fetch(`${base}/${p}`)).text();
       for (const cls of ["nav", "menu-panel"]) {
         const nav = html.match(new RegExp(`<nav class="${cls}"[^>]*>([\\s\\S]*?)<\\/nav>`))[1];
-        assert.match(nav, /^\s*<a href="index\.html"[^>]*>Home<\/a><a href="services\.html"/, `${p} ${cls}: should start Home, Services`);
-        assert.equal(nav.match(/href="contact\.html"/g).length, 1, `${p} ${cls}: Contact and Start a project both link to contact.html`);
+        assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["index.html", "solutions.html", "salesbot.html", "contact.html"], `${p} ${cls}`);
       }
     }
   });
 
-  test("the homepage leads with what we do: all eight practices, before products", async () => {
+  test("the homepage leads with impact: four AI/ML outcomes, each with the metric we measure, before SalesBot", async () => {
     const html = await (await fetch(`${base}/index.html`)).text();
-    const cards = [...html.matchAll(/<a class="practice" href="services\.html#([\w-]+)">/g)].map(m => m[1]);
-    assert.deepEqual(cards, PRACTICES);
-    assert.ok(html.indexOf('id="what-title"') < html.indexOf('id="prod-title"'), "practices must come before products");
-    assert.ok(html.indexOf('id="what-title"') < html.indexOf('id="lab-title"'), "practices must come before the demo");
-    for (const id of PRACTICES) assert.match(html, new RegExp(`class="hero-chips"[\\s\\S]*href="services\\.html#${id}"`), `hero chip for ${id}`);
+    const cards = [...html.matchAll(/<a class="prod-card" href="solutions\.html#([\w-]+)">([\s\S]*?)<\/a>/g)];
+    assert.deepEqual(cards.map(m => m[1]), SOLUTIONS);
+    for (const [, id, card] of cards) assert.match(card, /We measure: [^<]{10,}/, `${id}: impact card needs a metric`);
+    assert.ok(html.indexOf('id="impact-title"') < html.indexOf('id="prod-title"'), "impact must come before the product");
+    assert.doesNotMatch(html.replace(/<[^>]*>/g, " "), /\d+\s?%/, "no unproven percentage claims in visible text");
   });
 
-  test("every practice has its own photo with a description, on the homepage and the services page", async () => {
-    const home = await (await fetch(`${base}/index.html`)).text();
-    const svc = await (await fetch(`${base}/services.html`)).text();
-    const srcs = new Set();
-    for (const id of PRACTICES) {
-      const card = home.match(new RegExp(`<a class="practice" href="services\\.html#${id}">([\\s\\S]*?)</a>`))[1];
-      const img = card.match(/<img\b[^>]*>/)[0];
-      assert.match(img, /\salt="[^"]{12,}"/, `${id}: practice photo needs a real description`);
-      srcs.add(img.match(/\ssrc="([^"]+)"/)[1]);
-      const sec = svc.match(new RegExp(`<section class="svc-sec" id="${id}"[\\s\\S]*?</section>`))[0];
-      assert.ok(sec.includes(img.match(/\ssrc="([^"]+)"/)[1]), `${id}: services section should use the same photo as the homepage card`);
+  test("every solution has a section with use cases, a preview and the impact we measure", async () => {
+    const html = await (await fetch(`${base}/solutions.html`)).text();
+    for (const id of SOLUTIONS) {
+      const sec = html.match(new RegExp(`<section class="svc-sec" id="${id}"[\\s\\S]*?</section>`))?.[0];
+      assert.ok(sec, `${id}: missing section`);
+      assert.equal(sec.match(/class="svc-item"/g)?.length, 3, `${id}: three use cases`);
+      assert.match(sec, /class="pv pv-lg/, `${id}: preview`);
+      assert.match(sec, /Impact we measure<\/b>[^<]{10,}/, `${id}: measured impact`);
+      assert.match(sec, new RegExp(`contact\\.html\\?service=${id}&amp;engagement=pilot`), `${id}: pilot link`);
     }
-    assert.equal(srcs.size, PRACTICES.length, "each practice needs a different photo");
   });
 
   test("every image exists, has alt text and a responsive srcset", async () => {
@@ -114,7 +110,7 @@ describe("pages and links", () => {
   test("every page links to every main section of the site", async () => {
     for (const p of PAGES) {
       const html = await (await fetch(`${base}/${p}`)).text();
-      for (const target of ["index.html", "products.html", "salesbot.html", "services.html", "ai.html", "about.html", "contact.html"])
+      for (const target of ["index.html", "solutions.html", "salesbot.html", "contact.html"])
         assert.ok(html.includes(`href="${target}`), `${p} is missing a link to ${target}`);
     }
   });
@@ -146,7 +142,7 @@ describe("contact API", () => {
   });
 
   test("missing fields are rejected with their names", async () => {
-    const r = await post({ service: "ai", engagement: "pilot" });
+    const r = await post({ service: "agents", engagement: "pilot" });
     assert.equal(r.status, 400);
     assert.deepEqual((await r.json()).fields, ["name", "email", "company"]);
   });
@@ -272,24 +268,13 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     await page.open(`${base}/index.html`);
     await page.js(`document.querySelector(".menu summary").click()`);
     assert.equal(await page.js(`document.querySelector(".menu").open`), true);
-    await page.js(`document.querySelector('.menu-panel a[href="services.html"]').dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }))`);
+    await page.js(`document.querySelector('.menu-panel a[href="solutions.html"]').dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }))`);
     assert.equal(await page.js(`document.querySelector(".menu").open`), false);
   });
 
-  test("demo tabs switch by click and arrow keys", async () => {
-    await page.viewport(1440, 900);
-    await page.open(`${base}/index.html`);
-    await page.js(`document.getElementById("t-doc").click()`);
-    assert.deepEqual(await page.js(`[document.getElementById("t-doc").getAttribute("aria-selected"), document.getElementById("p-doc").hidden, document.getElementById("p-agent").hidden]`), ["true", false, true]);
-    await page.js(`document.getElementById("t-doc").dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }))`);
-    assert.deepEqual(await page.js(`[document.activeElement.id, document.getElementById("p-app").hidden]`), ["t-app", false]);
-    await page.js(`document.getElementById("t-app").dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }))`);
-    assert.equal(await page.js(`document.activeElement.id`), "t-agent", "wraps around");
-  });
-
   test("contact links prefill the form", async () => {
-    await page.open(`${base}/contact.html?service=cloud&engagement=team`);
-    assert.deepEqual(await page.js(`[document.getElementById("f-service").value, document.getElementById("f-engagement").value]`), ["cloud", "team"]);
+    await page.open(`${base}/contact.html?service=ml&engagement=team`);
+    assert.deepEqual(await page.js(`[document.getElementById("f-service").value, document.getElementById("f-engagement").value]`), ["ml", "team"]);
     await page.open(`${base}/contact.html?service=bogus`);
     assert.equal(await page.js(`document.getElementById("f-service").value`), "unsure", "ignores unknown values");
   });
