@@ -163,13 +163,20 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
   before(async () => { page = await launch(); });
   after(async () => { await page?.close(); });
 
-  for (const [w, h] of [[1440, 900], [390, 844]]) {
-    test(`all pages render at ${w}px without overflow or script errors`, async () => {
+  // Phone, large phone, tablet, iPad landscape / small laptop, desktop, large desktop.
+  for (const [w, h] of [[320, 640], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
+    test(`all pages render at ${w}px without overflow, edge-touching text or script errors`, async () => {
       await page.viewport(w, h);
       for (const p of PAGES) {
         await page.open(`${base}/${p}`);
-        const r = await page.js(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, font: document.fonts.check('16px "Instrument Serif"'), h1: !!document.querySelector("h1") })`);
+        const r = await page.js(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, font: document.fonts.check('16px "Instrument Serif"'), h1: !!document.querySelector("h1"),
+          // text that sits flush against the screen edge (lost page margin)
+          edge: [...document.querySelectorAll("main h1, main h2, main h3, main p, main a, main li, footer a, footer p")].filter(el => {
+            const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+            return r.width && r.height && cs.visibility !== "hidden" && el.closest(".hp") === null && (r.left < 12 || r.right > innerWidth - 12);
+          }).slice(0, 3).map(el => el.tagName + ' "' + el.textContent.trim().slice(0, 30) + '"') })`);
         assert.ok(r.sw <= r.iw, `${p} overflows at ${w}px (${r.sw} > ${r.iw})`);
+        assert.deepEqual(r.edge, [], `${p} has text touching the screen edge at ${w}px`);
         assert.ok(r.h1, `${p} has no h1`);
         assert.ok(r.font, `${p} display font not loaded`);
         assert.deepEqual(page.errors, [], `${p} threw`);

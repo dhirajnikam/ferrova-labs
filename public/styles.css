@@ -231,7 +231,7 @@ section.block { padding: 128px 0; }
 .index-foot p em { color: var(--accent); }
 
 /* services page */
-.svc-layout { display: grid; grid-template-columns: 240px 1fr; gap: 64px; align-items: start; padding: 72px 0 128px; }
+.svc-layout { display: grid; grid-template-columns: 240px 1fr; gap: 64px; align-items: start; padding-block: 72px 128px; }
 .svc-nav { position: sticky; top: 108px; }
 .svc-nav ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
 .svc-nav a { display: flex; gap: 12px; padding: 8px 0 8px 18px; margin-left: -1px; border-left: 1px solid transparent; text-decoration: none; font-size: 15px; color: var(--body); }
@@ -374,9 +374,13 @@ section.block { padding: 128px 0; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 
-@media (max-width: 1060px) {
+@media (max-width: 900px) {
   .nav { display: none; }
   .menu { display: block; }
+}
+@media (max-width: 1060px) {
+  .nav a:not(.btn) { padding: 10px 10px; }
+  .nav .btn { margin-left: 8px; padding: 0 16px; }
   .hero-row, .sec-head, .contact-grid, .feature, .story { grid-template-columns: 1fr; gap: 28px; }
   .hero-actions { justify-content: flex-start; }
   .f-card.dark { grid-row: auto; }
@@ -510,6 +514,7 @@ section.block { padding: 128px 0; }
   .prod-grid { grid-template-columns: 1fr 1fr; }
   .prod-card.flagship { grid-column: 1 / -1; grid-row: auto; min-height: 280px; }
   .sb-hero, .faq-wrap { grid-template-columns: 1fr; gap: 40px; }
+  .sb-hero h1 { max-width: 16ch; }
   .plans { grid-template-columns: 1fr; }
   .foot-cols { grid-template-columns: 1fr 1fr; }
 }
