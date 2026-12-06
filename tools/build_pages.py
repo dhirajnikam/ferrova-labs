@@ -234,6 +234,13 @@ f"""<section class="hero" aria-labelledby="hero-title">
   </div>
 </section>
 
+<section class="strip" aria-label="How to start">
+  <div class="wrap strip-row">
+    <p><b>Start with one six-week pilot.</b> One workflow, one number agreed up front, a fixed price in writing and a go or no-go at the end.</p>
+    <div class="strip-links"><a class="link" href="#example">See an example {ico("arrow", "ico ico-sm")}</a><a class="link" href="sample-report.html">Sample report {ico("file", "ico ico-sm")}</a></div>
+  </div>
+</section>
+
 <section class="sec" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <div class="sec-head">
@@ -293,7 +300,16 @@ f"""<section class="hero" aria-labelledby="hero-title">
 
 <section class="sec" id="approach" aria-labelledby="approach-title">
   <div class="wrap approach">
-    <figure class="tall">{photo("ai-data", "Two data specialists reviewing model results on a laptop", sizes="(max-width: 900px) 100vw, 40vw")}</figure>
+    <a class="tall doc" href="sample-report.html" aria-label="Open the sample pilot report">
+      <span class="doc-tag">Sample · illustrative, not a client</span>
+      <b>Pilot report</b>
+      <span class="doc-sub">Support reply drafting · week 6</span>
+      <span class="doc-row"><i>Main metric</i><em>Median time to first reply</em></span>
+      <span class="doc-row"><i>Baseline (week 1)</i><em>Measured on 3 months of tickets</em></span>
+      <span class="doc-row"><i>Guardrails</i><em>Satisfaction · correction rate</em></span>
+      <span class="doc-row"><i>Decision</i><em class="go">Go / no-go, with reasons</em></span>
+      <span class="doc-open">Read the full sample {ico("arrow", "ico ico-sm")}</span>
+    </a>
     <div>
       <div class="sec-head">
         {kicker("03", "Approach")}
@@ -342,13 +358,18 @@ f"""<section class="hero" aria-labelledby="hero-title">
           <div><dt>You keep</dt><dd>The code, prompts, test set and report</dd></div>
         </dl>
         {to_contact("Plan a pilot like this", service="ai")}
+        <a class="link" href="sample-report.html">See a sample final report {ico("file", "ico ico-sm")}</a>
       </aside>
     </div>
     <div class="also">
-      <p>The same six weeks work for other jobs. Two more examples:</p>
+      <p>The same six weeks work for other jobs. More examples, all illustrative:</p>
       <div>
         <article><p class="tag">Freight &amp; logistics</p><h3>Delivery notes into invoices</h3><p>AI reads delivery notes and proofs of delivery and fills in the invoice lines. A person checks anything it isn’t sure about.</p><dl><div><dt>Measure</dt><dd>Minutes of typing per delivery</dd></div><div><dt>Guardrail</dt><dd>No more invoice errors than today</dd></div></dl></article>
         <article><p class="tag">Finance</p><h3>Supplier invoices matched to orders</h3><p>AI matches each supplier invoice to its purchase order and flags the ones that don’t add up. Your team approves every payment.</p><dl><div><dt>Measure</dt><dd>Invoices processed per person per day</dd></div><div><dt>Guardrail</dt><dd>Every mismatch reviewed by a person</dd></div></dl></article>
+        <article><p class="tag">Fintech</p><h3>Payment disputes summarised</h3><p>AI reads the dispute, the transaction history and the merchant’s evidence, and drafts a one-page summary for the analyst who decides.</p><dl><div><dt>Measure</dt><dd>Minutes per dispute case</dd></div><div><dt>Guardrail</dt><dd>No wrong amounts or dates in a checked sample</dd></div></dl></article>
+        <article><p class="tag">Restaurants &amp; retail</p><h3>Next week’s stock and staff</h3><p>A forecast built from your own sales, weather and holidays tells each site how much to order and how many people to roster.</p><dl><div><dt>Measure</dt><dd>Food waste and overtime hours</dd></div><div><dt>Guardrail</dt><dd>Forecast beats your current method on held-back weeks</dd></div></dl></article>
+        <article><p class="tag">Clinics</p><h3>Booking changes and patient questions</h3><p>AI drafts replies to booking changes and common questions in your inbox. Staff approve each one, and patient data stays in your systems.</p><dl><div><dt>Measure</dt><dd>Staff time per enquiry</dd></div><div><dt>Guardrail</dt><dd>Nothing clinical answered without a person</dd></div></dl></article>
+        <article><p class="tag">Internal knowledge</p><h3>Answers from your own documents</h3><p>A search assistant answers staff questions from your documents, links its sources and respects who is allowed to see what.</p><dl><div><dt>Measure</dt><dd>Share of answers rated correct on a test set</dd></div><div><dt>Guardrail</dt><dd>Every answer cites a document the user can open</dd></div></dl></article>
       </div>
     </div>
   </div>
@@ -380,6 +401,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <details class="faq" open><summary>Where is our data, and who can see it?<span class="pm" aria-hidden="true"></span></summary><p>In your own cloud account, in any region your cloud provider offers: for example the US, Canada, the EU, the UK, the UAE, South Africa, India, Singapore, Japan or Australia. We work under an NDA and a data processing agreement, only the people on your project get access, and your data is never used to train models.</p></details>
       <details class="faq"><summary>Do you hold certifications like ISO 27001?<span class="pm" aria-hidden="true"></span></summary><p>Not yet. We help clients prepare for ISO/IEC 27001, ISO/IEC 42001 and the EU AI Act, and we’ll list any certification we earn on this page.</p></details>
       <details class="faq"><summary>What if the pilot doesn’t work?<span class="pm" aria-hidden="true"></span></summary><p>You’ll hear it plainly in the week-six report, with the reasons and what would have to change. You keep everything built during the pilot and aren’t committed to anything more.</p></details>
+      <details class="faq"><summary>What do we get at the end?<span class="pm" aria-hidden="true"></span></summary><p>Everything, in your own accounts: the code in your repository from day one, the infrastructure defined as code, the test set and the automated checks that run on every change, a runbook, and a walkthrough with your team. No lock-in.</p></details>
       <details class="faq"><summary>What happens to what I type in the form?<span class="pm" aria-hidden="true"></span></summary><p>We use it only to reply to you. It isn’t added to a mailing list or shared with anyone. Our <a href="privacy.html">privacy notice</a> has the details.</p></details>
       <details class="faq"><summary>Can you work with the tools we already have?<span class="pm" aria-hidden="true"></span></summary><p>Usually, yes. We build on your existing cloud, data and business tools rather than asking you to switch.</p></details>
     </div>
@@ -436,6 +458,44 @@ f"""<section class="hero" aria-labelledby="hero-title">
     </form>
   </div>
 </section>""")
+
+# ---------- sample pilot report (illustrative) ----------
+page("sample-report.html", f"Sample pilot report: {BRAND} Labs", "An illustrative go or no-go report from a six-week AI pilot. Not a client project.",
+f"""<section class="sec legal report-page" aria-labelledby="page-title">
+  <div class="wrap">
+    <p class="eyebrow">Sample · illustrative, not a client project</p>
+    <h1 id="page-title">Pilot report: <em>support reply drafting.</em></h1>
+    <p class="lede">This is what you receive at the end of a pilot. The company and every number below are invented to show the format. Print it or save it as a PDF to share.</p>
+    <h2>1. Summary</h2>
+    <p><b>Decision: go.</b> Drafted replies cut the median time to first reply from 6 hours 10 minutes to 3 hours 50 minutes, beating the target of a third faster. Both guardrails held. We recommend extending drafting to two more ticket categories before scaling.</p>
+    <h2>2. What we agreed in week 1</h2>
+    <table class="rt"><tbody>
+      <tr><th>Main metric</th><td>Median time to first reply, working hours</td></tr>
+      <tr><th>Baseline</th><td>6 h 10 min, measured on 41,200 tickets from the last three months</td></tr>
+      <tr><th>Target</th><td>A third faster: 4 h 07 min or less</td></tr>
+      <tr><th>Guardrail 1</th><td>Customer satisfaction no lower than baseline (4.3 / 5)</td></tr>
+      <tr><th>Guardrail 2</th><td>Fewer than 2 in 100 sent replies need a correction</td></tr>
+    </tbody></table>
+    <h2>3. What we built</h2>
+    <p>Reply drafting inside the existing helpdesk for the five most common ticket types (order status, returns, delivery changes, refunds, address changes). Agents approve, edit or reject every draft; nothing is sent automatically. Runs in the client’s cloud account; no ticket data leaves it or is used for training.</p>
+    <h2>4. Results, weeks 5–6</h2>
+    <table class="rt"><thead><tr><th></th><th>Usual way (held-back)</th><th>With drafts</th></tr></thead><tbody>
+      <tr><th>Median time to first reply</th><td>6 h 05 min</td><td>3 h 50 min</td></tr>
+      <tr><th>Customer satisfaction</th><td>4.3 / 5</td><td>4.4 / 5</td></tr>
+      <tr><th>Replies needing correction</th><td>1.4 in 100</td><td>1.1 in 100</td></tr>
+      <tr><th>Drafts used as written / edited / rejected</th><td>–</td><td>58 / 31 / 11 in 100</td></tr>
+    </tbody></table>
+    <h2>5. What didn’t work</h2>
+    <p>Refund drafts were rejected 1 in 4 times because the refund policy has unwritten exceptions. We switched drafting off for refunds and listed the rules that need writing down first.</p>
+    <h2>6. Cost to run</h2>
+    <p>Model and hosting costs averaged a few cents per drafted ticket. The full breakdown is in the appendix of a real report.</p>
+    <h2>7. What you keep</h2>
+    <p>The code in your repository, the infrastructure as code, the test set of 600 labelled tickets, the automated checks, a runbook and this report.</p>
+    <h2>8. Next step</h2>
+    <p>Scale to all agents and add delivery-complaint tickets, with monthly reporting against the same metric and guardrails.</p>
+    <p class="back"><a class="btn btn-ink" href="index.html#contact">Plan a pilot like this</a></p>
+  </div>
+</section>""", home=False)
 
 # ---------- privacy ----------
 page("privacy.html", f"Privacy: {BRAND} Labs", f"How {BRAND} Labs handles the details you send us.",
