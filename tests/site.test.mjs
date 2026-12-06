@@ -82,12 +82,13 @@ describe("pages and links", () => {
     assert.match(rows[0][0], /<details class="svc" id="ai" open>/, "first service starts open");
     for (const [, id, row] of rows) {
       assert.equal(row.match(/<li><b>/g)?.length, 3, `${id}: three use cases`);
-      assert.match(row, /class="pv/, `${id}: preview`);
+      assert.equal(row.match(/<ul class="gets">[\s\S]*?<\/ul>/)?.[0].match(/<li>/g)?.length, 4, `${id}: four deliverables`);
       assert.match(row, /Impact we measure<\/span>[^<]{10,}/, `${id}: measured impact`);
       assert.match(row, new RegExp(`href="#contact" data-service="${id}" data-engagement="pilot"`), `${id}: pilot link`);
     }
     assert.ok(html.indexOf('id="services"') < html.indexOf('id="approach"'), "services come before approach");
     assert.doesNotMatch(html, /SalesBot/, "pure services: no products");
+    assert.doesNotMatch(html, /most clients|our clients|trusted by|#\d{4}/i, "no claims about clients we cannot show, no mock data");
     assert.doesNotMatch(html.replace(/<[^>]*>/g, " "), /\d+\s?%/, "no unproven percentage claims in visible text");
   });
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """One-off generator for the Teravon Labs static pages (output: public/*.html)."""
-import sys, os, re
+import sys, os, re, json
 OUT = sys.argv[1]
 
 SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -43,6 +43,9 @@ def photo(name, alt="", cls="", sizes="100vw", eager=False):
 
 
 BRAND = "Teravon"
+SITE_URL = "https://dhirajnikam.github.io/ferrova-labs/"  # change when the custom domain is live
+# ponytail: until there is a form backend, the static site hands submissions to the visitor's email app.
+CONTACT_EMAIL = ""  # e.g. "hello@teravonlabs.com"; empty = form shows the preview notice on github.io
 NAV = [("#services", "Services"), ("#approach", "Approach"), ("#engage", "Ways to work")]
 
 # Logo: a T whose orange top bar is the AI layer, standing on three blocks (software, cloud, data).
@@ -67,7 +70,7 @@ def header(home):
 
 def esc(t): return t.replace("&", "&amp;")
 def chip(text, tone=""): return f'<span class="chip {tone}">{text}</span>'
-def rows(*items): return '<div class="pv" aria-hidden="true">' + "".join(f'<div class="pv-row"><span><b>{k}</b> {t}</span>{chip(c, tone)}</div>' for k, t, c, tone in items) + "</div>"
+def gets(*items): return '<div class="pv"><p class="pv-ask">What you get</p><ul class="gets">' + "".join(f'<li>{ico("check", "ico ico-sm")}{t}</li>' for t in items) + "</ul></div>"
 
 # ---------- services: id, name, outcome, what it does, what we measure, use cases, preview ----------
 CAPS = [
@@ -77,44 +80,51 @@ CAPS = [
    [("AI agents", "Support, operations and back-office requests handled across your systems."),
     ("Document AI", "Invoices, contracts and forms turned into clean data."),
     ("Knowledge assistants", "Answers from your own documents, with sources linked.")],
-   rows(("#4821", "Where is my order?", "Resolved by AI", "ok"), ("#4822", "Change delivery address", "Draft · review", "warn"), ("#4823", "Item arrived damaged", "Sent to a person", ""))),
+   gets("A working agent connected to your own tools", "An evaluation on your real requests before launch", "Human review steps where mistakes would matter", "Monitoring, runbook and handover to your team")),
   ("ml", "Machine learning", "Better decisions, sooner",
    "Models trained on your history that forecast demand, score customers and flag risk before it costs you.",
    "Accuracy against your current method",
    [("Forecasting", "Demand, stock, cash flow and staffing."),
     ("Scoring", "Lead, churn and credit scores your team can act on."),
     ("Anomaly detection", "Fraud, faults and unusual activity flagged early.")],
-   """<div class="pv pv-chart" aria-hidden="true"><div class="pv-ask">Demand forecast · next 4 weeks</div><div class="pv-bars"><i style="height:42%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:63%"></i><i style="height:58%"></i><i class="f" style="height:70%"></i><i class="f" style="height:76%"></i><i class="f" style="height:66%"></i><i class="f" style="height:82%"></i></div></div>"""),
+   gets("A baseline of how well you forecast or score today", "A model tested against that baseline on held-out data", "Predictions delivered where your team already works", "Drift monitoring and a retraining schedule")),
   ("compliance", "AI governance & compliance", "AI you can defend",
    "Risk assessments, documentation and controls that get your AI ready for the EU AI Act, ISO/IEC 42001 and data-protection rules. We work alongside your legal team.",
    "Systems assessed · open risks closed before launch",
    [("AI risk assessment", "Classify each system and map what the rules require."),
     ("Model documentation", "Model cards, data sheets and decision logs auditors can read."),
     ("Bias & safety testing", "Test sets that check fairness, accuracy and misuse.")],
-   rows(("EU AI Act", "Risk classification", "Done", "ok"), ("Model card", "Support agent v3", "Approved", "ok"), ("Bias test", "Loan scoring model", "In review", "warn"))),
+   gets("An inventory of your AI systems and their risk level", "A gap analysis against the frameworks that apply to you", "Model cards, data sheets and decision logs", "Bias and safety tests you can rerun on every release")),
   ("data", "Data engineering", "Data you can trust",
    "Pipelines, warehouses and MLOps that keep data clean and current, so reports agree and models stay accurate.",
    "Data freshness · failed loads · time to answer",
    [("Pipelines & warehouses", "Reliable, current data from every system."),
     ("Analytics & BI", "Dashboards people actually use."),
     ("MLOps", "Model monitoring, drift checks and retraining.")],
-   rows(("06:00", "Nightly data load", "Healthy", "ok"), ("model v7", "Drift check", "Passed", "ok"), ("Sun", "Retrain on new data", "Scheduled", ""))),
+   gets("Pipelines with tests and alerts on every load", "One agreed definition for each key metric", "A warehouse your reports and models share", "Ownership and documentation for each dataset")),
   ("software", "Software development", "Products shipped, not stuck",
    "Web and mobile apps, APIs and modernised legacy systems, built with automated tests and released every sprint.",
    "Release frequency · defects reaching users",
    [("Web & mobile apps", "Customer products and internal tools."),
     ("APIs & integrations", "Your systems connected, and AI wired into them."),
     ("Legacy modernisation", "Old systems rebuilt without stopping the business.")],
-   rows(("v4.2", "Automated tests", "Passed", "ok"), ("v4.2", "Security scan", "Clean", "ok"), ("v4.2", "Production release", "Deployed", "ok"))),
+   gets("Software released in small, tested increments", "Automated tests and security scans in the pipeline", "Documentation your own engineers can pick up", "A support period after launch")),
   ("cloud", "Cloud & DevOps", "Lower bills, fewer outages",
    "Secure, observable infrastructure on AWS, Azure or Google Cloud, with the GPU capacity AI workloads need.",
    "Monthly cloud spend · uptime · time to recover",
    [("Cloud migration", "Workloads moved safely, with a rollback plan."),
     ("DevOps & CI/CD", "Automated builds, tests and releases."),
     ("Cost optimisation", "Spend you don’t need found and removed.")],
-   rows(("eu-west", "Autoscaling", "On", "ok"), ("nightly", "Backup restore test", "Verified", "ok"), ("monthly", "Spend review", "Due Fri", "warn"))),
+   gets("Infrastructure defined as code and reviewed", "Monitoring, alerts and tested backups", "A cost review with savings you can act on", "A migration plan with a rollback at every step")),
 ]
 SERVICE_NAMES = {c[0]: c[1] for c in CAPS}
+
+LD = '<script type="application/ld+json">' + json.dumps({
+    "@context": "https://schema.org", "@type": "ProfessionalService", "name": f"{BRAND} Labs", "url": SITE_URL,
+    "logo": SITE_URL + "favicon.svg",
+    "description": "AI services company: AI agents and generative AI, machine learning, AI governance and compliance, data engineering, software development, and cloud and DevOps.",
+    "knowsAbout": [c[1] for c in CAPS], **({"email": CONTACT_EMAIL} if CONTACT_EMAIL else {}),
+}) + "</script>"
 
 def page(file, title, desc, body, home=True):
     foot_p = "" if home else "index.html"
@@ -125,6 +135,15 @@ def page(file, title, desc, body, home=True):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="theme-color" content="#EEEBE4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{BRAND} Labs">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{SITE_URL}">
+<meta property="og:image" content="{SITE_URL}img/hero-dev-2000.webp">
+<meta name="twitter:card" content="summary_large_image">
+{LD if home else ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
@@ -212,7 +231,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <div class="sec-head">
         {kicker("02", "Foundations")}
         <h2 id="stack-title">AI on <em>solid foundations.</em></h2>
-        <p class="lede">Most AI projects fail on what’s underneath. We build the whole stack, so the system that impresses in a demo still works a year later. Governance runs through every layer.</p>
+        <p class="lede">AI projects often stall on what’s underneath. We build the whole stack, so the system that impresses in a demo still works a year later. Governance runs through every layer.</p>
       </div>
       <figure class="stack" aria-label="Diagram: AI built on software, cloud and data, with governance across every layer">
         <div class="layers">
@@ -261,7 +280,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <h2 id="engage-title">Start small. <em>Grow when it pays.</em></h2>
     </div>
     <div class="models">
-      <article class="model main"><p class="tag">Most clients start here</p><h3>Pilot</h3><p>A fixed-scope project that proves one AI use case on your own data, with a go or no-go at the end.</p>{to_contact("Plan a pilot")}</article>
+      <article class="model main"><p class="tag">Recommended first step</p><h3>Pilot</h3><p>A fixed-scope project that proves one AI use case on your own data, with a go or no-go at the end.</p>{to_contact("Plan a pilot")}</article>
       <article class="model"><p class="tag">Fixed milestones</p><h3>Project</h3><p>A system taken from specification to launch: AI, data platform, app or cloud migration.</p>{to_contact("Scope a project", engagement="project")}</article>
       <article class="model"><p class="tag">Month to month</p><h3>Dedicated team</h3><p>AI, data, cloud and software engineers working as part of your team.</p>{to_contact("Build a team", engagement="team")}</article>
     </div>
@@ -281,7 +300,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
         <li><b>You get a pilot proposal</b><span>The metric, the data we need, cost and timeline.</span></li>
       </ol>
     </div>
-    <form class="form" id="contact-form" action="/api/contact" method="post" novalidate>
+    <form class="form" id="contact-form" action="/api/contact" method="post" novalidate{f' data-email="{CONTACT_EMAIL}"' if CONTACT_EMAIL else ""}>
       <div class="field">
         <label for="f-name">Full name</label>
         <input id="f-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="e-name">
@@ -313,7 +332,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <div class="status" id="form-status" role="status" aria-live="polite"></div>
       <div class="form-foot">
         <button class="btn btn-accent" type="submit">Send request</button>
-        <small>{ico("shield", "ico ico-sm")}Used only to reply to you.</small>
+        <small>{ico("shield", "ico ico-sm")}We use these details only to reply to you. No mailing lists, never shared.</small>
       </div>
     </form>
   </div>
@@ -335,7 +354,7 @@ llms = f"""# {BRAND} Labs
 
 > {BRAND} Labs is an AI services company. We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as the EU AI Act. Every engagement is tied to a business metric agreed at the start.
 
-We sell services, not software products. Most clients start with a fixed-scope pilot on one workflow that ends in a go or no-go decision, then move to a project or a dedicated team.
+We sell services, not software products. We recommend starting with a fixed-scope pilot on one workflow that ends in a go or no-go decision, then move to a project or a dedicated team.
 
 ## Services
 

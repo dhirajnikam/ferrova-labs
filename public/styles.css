@@ -277,3 +277,9 @@ p { margin: 0; }
   .wrap { width: min(1200px, 100% - 40px); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* "What you get" list inside each service */
+.gets { list-style: none; margin: 0; padding: 0; }
+.gets li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 15px; line-height: 1.45; }
+.gets li:last-child { border-bottom: 0; padding-bottom: 0; }
+.gets .ico { color: var(--ok-ink); margin-top: 2px; }

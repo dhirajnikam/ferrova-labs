@@ -60,12 +60,20 @@ if (form) {
     statusEl.className = "status";
     submit.disabled = true;
     submit.innerHTML = `<svg class="ico spin" aria-hidden="true"><use href="#i-loader"/></svg>Sending…`;
-    // ponytail: GitHub Pages has no server, so the form only pretends there. Replace with a real endpoint before launch.
+    // ponytail: GitHub Pages has no server. With data-email set, hand the request to the visitor's email app; otherwise show a preview notice.
     if (location.hostname.endsWith("github.io")) {
-      await new Promise(r => setTimeout(r, 600));
-      form.reset();
-      required.forEach(el => el.removeAttribute("aria-invalid"));
-      show("ok", "Request received.", "Thank you — this is a preview site, so nothing was sent. Real submissions arrive once the site launches.");
+      await new Promise(r => setTimeout(r, 400));
+      const to = form.dataset.email;
+      if (to) {
+        const f = Object.fromEntries(new FormData(form)), opt = n => form.elements[n].selectedOptions[0].text;
+        const body = `Name: ${f.name}\nEmail: ${f.email}\nCompany: ${f.company}\nInterested in: ${opt("service")}\nStart with: ${opt("engagement")}\n\n${f.message}`;
+        location.href = `mailto:${to}?subject=${encodeURIComponent("Project enquiry: " + f.company)}&body=${encodeURIComponent(body)}`;
+        show("ok", "Almost done: send the email.", `Your email app should open with your request filled in. If it doesn’t, write to ${to}.`);
+      } else {
+        form.reset();
+        required.forEach(el => el.removeAttribute("aria-invalid"));
+        show("ok", "Request received.", "Thank you — this is a preview site, so nothing was sent. Real submissions arrive once the site launches.");
+      }
       submit.disabled = false;
       submit.textContent = label;
       return;

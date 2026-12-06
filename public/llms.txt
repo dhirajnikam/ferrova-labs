@@ -2,7 +2,7 @@
 
 > Teravon Labs is an AI services company. We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as the EU AI Act. Every engagement is tied to a business metric agreed at the start.
 
-We sell services, not software products. Most clients start with a fixed-scope pilot on one workflow that ends in a go or no-go decision, then move to a project or a dedicated team.
+We sell services, not software products. We recommend starting with a fixed-scope pilot on one workflow that ends in a go or no-go decision, then move to a project or a dedicated team.
 
 ## Services
 
