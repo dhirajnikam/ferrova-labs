@@ -64,7 +64,7 @@ describe("pages and links", () => {
   const SOLUTIONS = ["ai", "ml", "compliance", "data", "software", "cloud"];
 
   test("it is one page: navigation jumps to sections, and only the 404 page is separate", async () => {
-    assert.deepEqual([...PAGES].sort(), ["404.html", "index.html"]);
+    assert.deepEqual([...PAGES].sort(), ["404.html", "index.html", "privacy.html"]);
     const html = await (await fetch(`${base}/index.html`)).text();
     for (const cls of ["nav", "menu-panel"]) {
       const nav = html.match(new RegExp(`<nav class="${cls}"[^>]*>([\\s\\S]*?)<\\/nav>`))[1];

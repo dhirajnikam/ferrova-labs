@@ -46,6 +46,13 @@ BRAND = "Teravon"
 SITE_URL = "https://dhirajnikam.github.io/ferrova-labs/"  # change when the custom domain is live
 # ponytail: until there is a form backend, the static site hands submissions to the visitor's email app.
 CONTACT_EMAIL = ""  # e.g. "hello@teravonlabs.com"; empty = form shows the preview notice on github.io
+# Real company details. Fill in only what is true; anything left empty is simply not shown.
+LEGAL_NAME = ""      # e.g. "Teravon Labs Ltd"
+LEGAL_NUMBER = ""    # e.g. "Company no. 12345678" / "KvK 12345678"
+LEGAL_ADDRESS = ""   # e.g. "1 Example Street, London, United Kingdom"
+PHONE = ""           # e.g. "+44 20 0000 0000"
+PILOT_PRICE = ""     # e.g. "Most pilots cost between €15,000 and €30,000."
+TEAM = []            # e.g. [("Jane Doe", "Founder, lead engineer", "10 years building data platforms", "https://www.linkedin.com/in/...")]
 NAV = [("#services", "Services"), ("#example", "Example"), ("#engage", "Ways to work"), ("#faq", "FAQ")]
 
 # Logo: a T whose orange top bar is the AI layer, standing on three blocks (software, cloud, data).
@@ -160,7 +167,10 @@ def page(file, title, desc, body, home=True):
   <div class="wrap foot-row">
     <a class="brand" href="{foot_p or '#top'}" aria-label="{BRAND} Labs home">{MARK}{WORDMARK}</a>
     <nav aria-label="Footer">{"".join(f'<a href="{foot_p}{h}">{t}</a>' for h, t in NAV)}<a href="{foot_p}#contact">Contact</a></nav>
-    <p>© <span id="year">2026</span> {BRAND} Labs</p>
+    <p>© <span id="year">2026</span> {LEGAL_NAME or BRAND + " Labs"}</p>
+  </div>
+  <div class="wrap foot-legal">
+    {" · ".join(x for x in [LEGAL_NUMBER, LEGAL_ADDRESS, f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>' if CONTACT_EMAIL else "", f'<a href="tel:{PHONE.replace(" ", "")}">{PHONE}</a>' if PHONE else "", '<a href="privacy.html">Privacy</a>'] if x)}
   </div>
 </footer>
 <script src="site.js" defer></script>
@@ -185,6 +195,16 @@ svc_rows = "".join(
 
 svc_opts = "".join(f'<option value="{v}">{esc(t)}</option>' for v, t in [("unsure", "Not sure yet"), *SERVICE_NAMES.items()])
 eng_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in [("unsure", "Not sure yet"), ("pilot", "Pilot"), ("project", "Project"), ("team", "Dedicated team")])
+
+# Team section: rendered only when TEAM holds real people.
+team_section = "" if not TEAM else f"""<section class="sec" id="team" aria-labelledby="team-title">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="team-title">The people <em>you’ll work with.</em></h2></div>
+    <ul class="team">{"".join(f'<li><h3>{esc(n)}</h3><p class="tag">{esc(r)}</p><p>{esc(b)}</p>' + (f'<a class="link" href="{esc(u)}" rel="noopener">LinkedIn {ico("up", "ico ico-sm")}</a>' if u else "") + "</li>" for n, r, b, u in TEAM)}</ul>
+  </div>
+</section>
+
+"""
 
 page("index.html", f"{BRAND} Labs: AI, data, cloud and software engineering",
  f"{BRAND} Labs is an AI services company. We build AI agents, machine learning, data platforms, cloud and software, and get AI ready for compliance, each tied to a measurable business outcome.",
@@ -262,7 +282,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       </div>
     </div>
     <div class="frameworks tools">
-      <p>Tools we work with</p>
+      <p>Tools we work with <span class="for">For your technical team</span></p>
       <ul><li>Python</li><li>OpenAI · Anthropic · open models</li><li>Azure OpenAI · AWS Bedrock · Vertex AI</li><li>dbt · Airflow</li><li>Snowflake · BigQuery · Databricks</li><li>MLflow</li><li>Kubernetes · Terraform</li><li>AWS · Azure · Google Cloud</li></ul>
     </div>
   </div>
@@ -286,7 +306,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
   </div>
   <div class="wrap trust-head"><h3>How we handle your data</h3></div>
   <div class="wrap trust">
-    <div>{ico("shield")}<h3>In your environment</h3><p>Systems run in your own cloud account, in the region you choose, so data stays where your rules require.</p></div>
+    <div>{ico("shield")}<h3>In your environment</h3><p>Systems run in your own cloud account, in the region you choose (for example the EU, UK, UAE, Japan or Australia), so data stays where your rules require.</p></div>
     <div>{ico("file")}<h3>Paperwork first</h3><p>We sign an NDA and a data processing agreement before we see any of your data.</p></div>
     <div>{ico("check")}<h3>Never used for training</h3><p>Your data is not used to train models for anyone else. We pick model providers with you.</p></div>
     <div>{ico("users")}<h3>People stay in charge</h3><p>Approvals wherever a mistake would matter, and tests on your real cases before every release.</p></div>
@@ -321,6 +341,13 @@ f"""<section class="hero" aria-labelledby="hero-title">
         {to_contact("Plan a pilot like this", service="ai")}
       </aside>
     </div>
+    <div class="also">
+      <p>The same six weeks work for other jobs. Two more examples:</p>
+      <div>
+        <article><p class="tag">Freight &amp; logistics</p><h3>Delivery notes into invoices</h3><p>AI reads delivery notes and proofs of delivery and fills in the invoice lines. A person checks anything it isn’t sure about.</p><dl><div><dt>Measure</dt><dd>Minutes of typing per delivery</dd></div><div><dt>Guardrail</dt><dd>No more invoice errors than today</dd></div></dl></article>
+        <article><p class="tag">Finance</p><h3>Supplier invoices matched to orders</h3><p>AI matches each supplier invoice to its purchase order and flags the ones that don’t add up. Your team approves every payment.</p><dl><div><dt>Measure</dt><dd>Invoices processed per person per day</dd></div><div><dt>Guardrail</dt><dd>Every mismatch reviewed by a person</dd></div></dl></article>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -345,17 +372,18 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <h2 id="faq-title">Straight <em>answers.</em></h2>
     </div>
     <div class="faq-list">
-      <details class="faq" open><summary>Who will I work with?<span class="pm" aria-hidden="true"></span></summary><p>The engineers who build your system. The person who replies to your enquiry is one of them, not a salesperson.</p></details>
-      <details class="faq" open><summary>What does a pilot cost?<span class="pm" aria-hidden="true"></span></summary><p>It depends on the use case and how ready your data is, so we quote after a first call. You get a fixed price in writing before any work starts, and the first call costs nothing.</p></details>
-      <details class="faq"><summary>Where is our data, and who can see it?<span class="pm" aria-hidden="true"></span></summary><p>In your own cloud account, in the region you choose. We work under an NDA and a data processing agreement, only the people on your project get access, and your data is never used to train models.</p></details>
+      <details class="faq" open><summary>Who will I work with?<span class="pm" aria-hidden="true"></span></summary><p>The engineers who build your system. The person who replies to your enquiry is one of them, not a salesperson.{" You’ll find who we are just below." if TEAM else ""}</p></details>
+      <details class="faq" open><summary>What does a pilot cost?<span class="pm" aria-hidden="true"></span></summary><p>{PILOT_PRICE + " " if PILOT_PRICE else ""}The price depends on three things: how many systems we connect to, how clean your data is, and how much testing the risk calls for. We quote after a first call, and you get a fixed price in writing before any work starts. The first call costs nothing.</p></details>
+      <details class="faq" open><summary>Where is our data, and who can see it?<span class="pm" aria-hidden="true"></span></summary><p>In your own cloud account, in the region you choose, such as the EU, UK, UAE, Japan or Australia. We work under an NDA and a data processing agreement, only the people on your project get access, and your data is never used to train models.</p></details>
       <details class="faq"><summary>Do you hold certifications like ISO 27001?<span class="pm" aria-hidden="true"></span></summary><p>Not yet. We help clients prepare for ISO/IEC 27001, ISO/IEC 42001 and the EU AI Act, and we’ll list any certification we earn on this page.</p></details>
       <details class="faq"><summary>What if the pilot doesn’t work?<span class="pm" aria-hidden="true"></span></summary><p>You’ll hear it plainly in the week-six report, with the reasons and what would have to change. You keep everything built during the pilot and aren’t committed to anything more.</p></details>
+      <details class="faq"><summary>What happens to what I type in the form?<span class="pm" aria-hidden="true"></span></summary><p>We use it only to reply to you. It isn’t added to a mailing list or shared with anyone. Our <a href="privacy.html">privacy notice</a> has the details.</p></details>
       <details class="faq"><summary>Can you work with the tools we already have?<span class="pm" aria-hidden="true"></span></summary><p>Usually, yes. We build on your existing cloud, data and business tools rather than asking you to switch.</p></details>
     </div>
   </div>
 </section>
 
-<section class="sec dark contact" id="contact" aria-labelledby="contact-title">
+{team_section}<section class="sec dark contact" id="contact" aria-labelledby="contact-title">
   {photo("night-office", cls="contact-bg")}
   <div class="wrap contact-grid">
     <div>
@@ -400,11 +428,32 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <div class="status" id="form-status" role="status" aria-live="polite"></div>
       <div class="form-foot">
         <button class="btn btn-accent" type="submit">Send request</button>
-        <small>{ico("shield", "ico ico-sm")}We use these details only to reply to you. No mailing lists, never shared.</small>
+        <small>{ico("shield", "ico ico-sm")}We use these details only to reply to you. No mailing lists, never shared. <a href="privacy.html">Privacy notice</a>.</small>
       </div>
     </form>
   </div>
 </section>""")
+
+# ---------- privacy ----------
+page("privacy.html", f"Privacy: {BRAND} Labs", f"How {BRAND} Labs handles the details you send us.",
+f"""<section class="sec legal" aria-labelledby="page-title">
+  <div class="wrap">
+    <p class="eyebrow">Privacy notice</p>
+    <h1 id="page-title">Your details, <em>plainly.</em></h1>
+    <h2>Who we are</h2>
+    <p>{LEGAL_NAME or BRAND + " Labs"}{", " + LEGAL_ADDRESS if LEGAL_ADDRESS else ""}{" (" + LEGAL_NUMBER + ")" if LEGAL_NUMBER else ""}. {"Contact us about privacy at <a href='mailto:" + CONTACT_EMAIL + "'>" + CONTACT_EMAIL + "</a>." if CONTACT_EMAIL else "Contact us about privacy through the form on our homepage."}</p>
+    <h2>What we collect</h2>
+    <p>Only what you type into the contact form: your name, work email, company, what you’re interested in and your message.</p>
+    <h2>Why</h2>
+    <p>To reply to your enquiry and, if you ask us to, to prepare a proposal. We don’t add you to mailing lists, sell your details or share them with anyone else.</p>
+    <h2>Cookies and tracking</h2>
+    <p>This site sets no cookies and uses no analytics or advertising trackers. Fonts load from Google Fonts, so your browser sends your IP address to Google when the page loads. The site is hosted on GitHub Pages, which may log visits for security.</p>
+    <h2>How long we keep it</h2>
+    <p>If your enquiry doesn’t turn into work, we delete it within 12 months. You can ask us at any time to see, correct or delete what we hold about you.</p>
+    <h2>Client data</h2>
+    <p>Data you share with us during a project is covered by the NDA and data processing agreement we sign with you, not by this notice.</p>
+  </div>
+</section>""", home=False)
 
 # ---------- 404 ----------
 page("404.html", f"Page not found: {BRAND} Labs", "This page does not exist.",
