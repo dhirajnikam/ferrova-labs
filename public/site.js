@@ -13,27 +13,22 @@ if (menu) {
   });
 }
 
-// Solutions page: highlight the section in view
-const svcLinks = [...document.querySelectorAll(".svc-nav a")];
-svcLinks[0]?.classList.add("on"); // first section is in view on load
-if (svcLinks.length && "IntersectionObserver" in window) {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (en.isIntersecting) svcLinks.forEach(a => a.classList.toggle("on", a.hash === "#" + en.target.id));
-    });
-  }, { rootMargin: "-40% 0px -55% 0px" });
-  svcLinks.forEach(a => { const s = document.querySelector(a.hash); if (s) io.observe(s); });
-}
+// Services: opening a link to a service (#ai, #ml…) expands its row
+const openTarget = () => { const el = location.hash && document.getElementById(location.hash.slice(1)); if (el?.tagName === "DETAILS") el.open = true; };
+addEventListener("hashchange", openTarget);
+openTarget();
 
 // Contact form
 const form = document.getElementById("contact-form");
 if (form) {
-  // Prefill from links like contact.html?service=ai&engagement=pilot
+  // Prefill from ?service=ai&engagement=pilot, or from "#contact" links carrying data-service / data-engagement
+  const prefill = (name, v) => { const sel = form.elements[name]; if (v && [...sel.options].some(o => o.value === v)) sel.value = v; };
   const params = new URLSearchParams(location.search);
-  for (const name of ["service", "engagement"]) {
-    const v = params.get(name), sel = form.elements[name];
-    if (v && [...sel.options].some(o => o.value === v)) sel.value = v;
-  }
+  for (const name of ["service", "engagement"]) prefill(name, params.get(name));
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href="#contact"][data-engagement]');
+    if (a) { prefill("service", a.dataset.service || "unsure"); prefill("engagement", a.dataset.engagement); }
+  });
 
   const statusEl = document.getElementById("form-status");
   const submit = form.querySelector('button[type="submit"]');

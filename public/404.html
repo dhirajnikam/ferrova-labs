@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="This page does not exist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -27,37 +27,34 @@
   <symbol id="i-code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol>
   <symbol id="i-flow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
   <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M12 9a4.17 4.17 0 0 1-3 4"/><path d="M16 8V5a2 2 0 0 1 2-2"/><path d="M6 18a4 4 0 0 1-2-7.465"/><path d="M6.004 5.125a4 4 0 0 0-2.526 5.77"/><path d="M6.294 6.294A3 3 0 1 1 12 5v13a4 4 0 1 1-7.967-.518"/><circle cx="16" cy="13" r=".5" fill="currentColor"/><circle cx="18" cy="3" r=".5" fill="currentColor"/><circle cx="20" cy="21" r=".5" fill="currentColor"/><circle cx="20" cy="8" r=".5" fill="currentColor"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-row">
     <a class="brand" href="index.html" aria-label="Teravon Labs home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="11" rx="2" fill="#FF5A1F"/><rect x="15.5" y="18" width="17" height="7.5" rx="1.5" fill="currentColor"/><rect x="15.5" y="27.5" width="17" height="7.5" rx="1.5" fill="currentColor"/><rect x="15.5" y="37" width="17" height="7" rx="1.5" fill="currentColor"/></svg><span class="brand-name">Teravon<span> Labs</span></span></a>
-    <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services</a><a href="approach.html">Approach</a><a href="contact.html" class="btn">Start a project</a></nav>
+    <nav class="nav" aria-label="Main"><a href="index.html#services">Services</a><a href="index.html#approach">Approach</a><a href="index.html#engage">Ways to work</a><a href="index.html#contact" class="btn btn-ink">Start a project</a></nav>
     <details class="menu">
       <summary aria-label="Menu"><svg class="ico ico-lg i-open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="ico ico-lg i-close" aria-hidden="true"><use href="#i-x"/></svg></summary>
-      <nav class="menu-panel" aria-label="Mobile"><a href="index.html">Home</a><a href="services.html">Services</a><a href="approach.html">Approach</a><a href="contact.html" class="btn">Start a project</a></nav>
+      <nav class="menu-panel" aria-label="Mobile"><a href="index.html#services">Services</a><a href="index.html#approach">Approach</a><a href="index.html#engage">Ways to work</a><a href="index.html#contact" class="btn btn-ink">Start a project</a></nav>
     </details>
   </div>
 </header>
 <main id="main">
-<section class="lost" aria-labelledby="page-title">
+<section class="hero lost" aria-labelledby="page-title">
   <div class="wrap">
     <p class="eyebrow">Error 404</p>
-    <h1 id="page-title">Lost page.</h1>
-    <p class="lede" style="margin-top:28px">The page you’re looking for doesn’t exist or has moved.</p>
-    <div class="row"><a class="btn" href="index.html">Go to the homepage</a><a class="btn btn-ghost" href="services.html">See our services</a><a class="btn btn-ghost" href="contact.html">Start a project</a></div>
+    <h1 id="page-title">Lost <em>page.</em></h1>
+    <p class="lede">The page you’re looking for doesn’t exist or has moved. Everything now lives on one page.</p>
+    <div class="actions"><a class="btn btn-ink" href="index.html">Go to the homepage</a><a class="btn btn-line" href="index.html#contact">Start a project</a></div>
   </div>
 </section>
 </main>
-<footer class="foot night">
-  <div class="wrap">
-    <div class="foot-cols">
-      <div><p class="foot-brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="11" rx="2" fill="#FF5A1F"/><rect x="15.5" y="18" width="17" height="7.5" rx="1.5" fill="currentColor"/><rect x="15.5" y="27.5" width="17" height="7.5" rx="1.5" fill="currentColor"/><rect x="15.5" y="37" width="17" height="7" rx="1.5" fill="currentColor"/></svg><span class="brand-name">Teravon<span> Labs</span></span></p><p>AI, data, cloud and software engineering, measured by the impact on your business.</p></div>
-      <div><h4>Services</h4><ul><li><a href="services.html#ai">AI agents &amp; generative AI</a></li><li><a href="services.html#ml">Machine learning</a></li><li><a href="services.html#compliance">AI governance &amp; compliance</a></li><li><a href="services.html#data">Data engineering</a></li><li><a href="services.html#software">Software development</a></li><li><a href="services.html#cloud">Cloud &amp; DevOps</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="index.html">Home</a></li><li><a href="approach.html">Approach</a></li><li><a href="approach.html#engage">Ways to work</a></li></ul></div>
-      <div><h4>Start</h4><ul><li><a href="contact.html?engagement=pilot">Plan a pilot</a></li><li><a href="contact.html?engagement=project">Scope a project</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-    </div>
-    <div class="foot-base"><span>© <span id="year">2026</span> Teravon Labs</span><span>Photography via Unsplash</span></div>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="brand" href="index.html" aria-label="Teravon Labs home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="11" rx="2" fill="#FF5A1F"/><rect x="15.5" y="18" width="17" height="7.5" rx="1.5" fill="currentColor"/><rect x="15.5" y="27.5" width="17" height="7.5" rx="1.5" fill="currentColor"/><rect x="15.5" y="37" width="17" height="7" rx="1.5" fill="currentColor"/></svg><span class="brand-name">Teravon<span> Labs</span></span></a>
+    <nav aria-label="Footer"><a href="index.html#services">Services</a><a href="index.html#approach">Approach</a><a href="index.html#engage">Ways to work</a><a href="index.html#contact">Contact</a></nav>
+    <p>© <span id="year">2026</span> Teravon Labs · Photography via Unsplash</p>
   </div>
 </footer>
 <script src="site.js" defer></script>

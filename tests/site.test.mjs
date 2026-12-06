@@ -26,7 +26,6 @@ const VALID = { name: "Ada Lovelace", email: "ada@example.com", company: "Analyt
 
 describe("pages and links", () => {
   test("every page is served as HTML", async () => {
-    assert.ok(PAGES.length >= 5, `expected at least 5 pages, found ${PAGES}`);
     for (const p of PAGES.filter(p => p !== "404.html")) {
       const r = await fetch(`${base}/${p}`);
       assert.equal(r.status, 200, p);
@@ -64,36 +63,32 @@ describe("pages and links", () => {
 
   const SOLUTIONS = ["ai", "ml", "compliance", "data", "software", "cloud"];
 
-  test("every page's main navigation is Home, Services, Approach and one link to the contact page", async () => {
-    for (const p of PAGES) {
-      const html = await (await fetch(`${base}/${p}`)).text();
-      for (const cls of ["nav", "menu-panel"]) {
-        const nav = html.match(new RegExp(`<nav class="${cls}"[^>]*>([\\s\\S]*?)<\\/nav>`))[1];
-        assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["index.html", "services.html", "approach.html", "contact.html"], `${p} ${cls}`);
-      }
-    }
-  });
-
-  test("the homepage leads with impact: six services, AI first, each with the metric we measure", async () => {
+  test("it is one page: navigation jumps to sections, and only the 404 page is separate", async () => {
+    assert.deepEqual([...PAGES].sort(), ["404.html", "index.html"]);
     const html = await (await fetch(`${base}/index.html`)).text();
-    const cards = [...html.matchAll(/<a class="prod-card" href="services\.html#([\w-]+)">([\s\S]*?)<\/a>/g)];
-    assert.deepEqual(cards.map(m => m[1]), SOLUTIONS);
-    for (const [, id, card] of cards) assert.match(card, /We measure: [^<]{10,}/, `${id}: impact card needs a metric`);
-    assert.ok(html.indexOf('id="impact-title"') < html.indexOf('id="pilot-title"'), "impact comes first");
-    assert.doesNotMatch(html, /SalesBot|class="prod-grid"/, "pure services: no products");
-    assert.doesNotMatch(html.replace(/<[^>]*>/g, " "), /\d+\s?%/, "no unproven percentage claims in visible text");
+    for (const cls of ["nav", "menu-panel"]) {
+      const nav = html.match(new RegExp(`<nav class="${cls}"[^>]*>([\\s\\S]*?)<\\/nav>`))[1];
+      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["#services", "#approach", "#engage", "#contact"], cls);
+    }
+    for (const id of ["services", "foundations", "approach", "engage", "contact", "contact-form"]) assert.match(html, new RegExp(`id="${id}"`), id);
+    const lost = await (await fetch(`${base}/404.html`)).text();
+    assert.match(lost, /href="index\.html#contact"/, "404 links back into the page");
   });
 
-  test("every service has a section with use cases, a preview and the impact we measure", async () => {
-    const html = await (await fetch(`${base}/services.html`)).text();
-    for (const id of SOLUTIONS) {
-      const sec = html.match(new RegExp(`<section class="svc-sec" id="${id}"[\\s\\S]*?</section>`))?.[0];
-      assert.ok(sec, `${id}: missing section`);
-      assert.equal(sec.match(/class="svc-item"/g)?.length, 3, `${id}: three use cases`);
-      assert.match(sec, /class="pv pv-lg/, `${id}: preview`);
-      assert.match(sec, /Impact we measure<\/b>[^<]{10,}/, `${id}: measured impact`);
-      assert.match(sec, new RegExp(`contact\\.html\\?service=${id}&amp;engagement=pilot`), `${id}: pilot link`);
+  test("services lead with impact: six rows, AI first, each with use cases, a preview, a metric and a contact link", async () => {
+    const html = await (await fetch(`${base}/index.html`)).text();
+    const rows = [...html.matchAll(/<details class="svc" id="([\w-]+)"[^>]*>([\s\S]*?)<\/details>/g)];
+    assert.deepEqual(rows.map(m => m[1]), SOLUTIONS);
+    assert.match(rows[0][0], /<details class="svc" id="ai" open>/, "first service starts open");
+    for (const [, id, row] of rows) {
+      assert.equal(row.match(/<li><b>/g)?.length, 3, `${id}: three use cases`);
+      assert.match(row, /class="pv/, `${id}: preview`);
+      assert.match(row, /Impact we measure<\/span>[^<]{10,}/, `${id}: measured impact`);
+      assert.match(row, new RegExp(`href="#contact" data-service="${id}" data-engagement="pilot"`), `${id}: pilot link`);
     }
+    assert.ok(html.indexOf('id="services"') < html.indexOf('id="approach"'), "services come before approach");
+    assert.doesNotMatch(html, /SalesBot/, "pure services: no products");
+    assert.doesNotMatch(html.replace(/<[^>]*>/g, " "), /\d+\s?%/, "no unproven percentage claims in visible text");
   });
 
   test("every image exists, has alt text and a responsive srcset", async () => {
@@ -108,22 +103,13 @@ describe("pages and links", () => {
     }
   });
 
-  test("every page links to every main section of the site", async () => {
-    for (const p of PAGES) {
-      const html = await (await fetch(`${base}/${p}`)).text();
-      for (const target of ["index.html", "services.html", "approach.html", "contact.html"])
-        assert.ok(html.includes(`href="${target}`), `${p} is missing a link to ${target}`);
-    }
-  });
-
   test("llms.txt describes the company factually and links to every service and page", async () => {
     const r = await fetch(`${base}/llms.txt`);
     assert.equal(r.status, 200);
     assert.match(r.headers.get("content-type"), /text\/plain/);
     const txt = await r.text();
     assert.match(txt, /^# Teravon Labs\n\n> /, "llmstxt.org format: H1 then a summary blockquote");
-    for (const id of SOLUTIONS) assert.ok(txt.includes(`(services.html#${id})`), `llms.txt missing service ${id}`);
-    for (const pg of ["approach.html", "contact.html"]) assert.ok(txt.includes(`(${pg})`), `llms.txt missing ${pg}`);
+    for (const id of [...SOLUTIONS, "approach", "engage", "contact"]) assert.ok(txt.includes(`(index.html#${id})`), `llms.txt missing #${id}`);
     assert.doesNotMatch(txt, /most famous|world'?s best|#1|number one|leading|certified/i, "no unverifiable claims");
   });
 
@@ -134,7 +120,7 @@ describe("pages and links", () => {
   test("unknown URL returns the 404 page", async () => {
     const r = await fetch(base + "/does-not-exist");
     assert.equal(r.status, 404);
-    assert.match(await r.text(), /Lost page/);
+    assert.match(await r.text(), /Page not found/);
   });
 
   test("path traversal cannot read files outside public/", async () => {
@@ -196,7 +182,7 @@ describe("contact API", () => {
   });
 
   test("every option in the contact form is accepted by the server", async () => {
-    const html = await (await fetch(base + "/contact.html")).text();
+    const html = await (await fetch(base + "/index.html")).text();
     const opts = name => [...html.split(`name="${name}"`)[1].split("</select>")[0].matchAll(/value="([^"]+)"/g)].map(m => m[1]);
     assert.deepEqual(opts("service").sort(), [...SERVICES].sort());
     assert.deepEqual(opts("engagement").sort(), [...ENGAGEMENTS].sort());
@@ -214,7 +200,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
       await page.viewport(w, h);
       for (const p of PAGES) {
         await page.open(`${base}/${p}`);
-        const r = await page.js(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, font: document.fonts.check('800 16px "Archivo"'), h1: !!document.querySelector("h1"),
+        const r = await page.js(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, font: document.fonts.check('300 16px "Fraunces"'), h1: !!document.querySelector("h1"),
           // text that sits flush against the screen edge (lost page margin)
           edge: [...document.querySelectorAll("main h1, main h2, main h3, main p, main a, main li, footer a, footer p")].filter(el => {
             const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
@@ -268,19 +254,28 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     await page.open(`${base}/index.html`);
     await page.js(`document.querySelector(".menu summary").click()`);
     assert.equal(await page.js(`document.querySelector(".menu").open`), true);
-    await page.js(`document.querySelector('.menu-panel a[href="services.html"]').dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }))`);
+    await page.js(`document.querySelector('.menu-panel a[href="#services"]').dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }))`);
     assert.equal(await page.js(`document.querySelector(".menu").open`), false);
   });
 
   test("contact links prefill the form", async () => {
-    await page.open(`${base}/contact.html?service=ml&engagement=team`);
+    await page.open(`${base}/index.html?service=ml&engagement=team`);
     assert.deepEqual(await page.js(`[document.getElementById("f-service").value, document.getElementById("f-engagement").value]`), ["ml", "team"]);
-    await page.open(`${base}/contact.html?service=bogus`);
+    await page.open(`${base}/index.html?service=bogus`);
     assert.equal(await page.js(`document.getElementById("f-service").value`), "unsure", "ignores unknown values");
   });
 
+  test("a service's contact link prefills the form, and links to a service open its row", async () => {
+    await page.open(`${base}/index.html`);
+    await page.js(`document.querySelector('a[data-service="cloud"]').click(); true`);
+    assert.deepEqual(await page.js(`[document.getElementById("f-service").value, document.getElementById("f-engagement").value]`), ["cloud", "pilot"]);
+    await page.js(`document.querySelector('.index a[href="#ml"]').click(); true`);
+    await page.sleep(200);
+    assert.equal(await page.js(`document.getElementById("ml").open`), true);
+  });
+
   test("empty submit flags required fields; fixing them clears the errors", async () => {
-    await page.open(`${base}/contact.html`);
+    await page.open(`${base}/index.html`);
     await page.js(`document.getElementById("contact-form").requestSubmit()`);
     assert.deepEqual(await page.js(`[...document.querySelectorAll('[aria-invalid="true"]')].map(e => e.id)`), ["f-name", "f-email", "f-company"]);
     assert.equal(await page.js(`document.activeElement.id`), "f-name");
@@ -290,7 +285,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
 
   test("a real submission reaches the server and shows success", async () => {
     const before = (await stored()).length;
-    await page.open(`${base}/contact.html?engagement=project`);
+    await page.open(`${base}/index.html?engagement=project`);
     await page.js(`for (const [id, v] of [["f-name","Grace Hopper"],["f-email","grace@example.com"],["f-company","COBOL Ltd"],["f-msg","Modernise a legacy system."]]) document.getElementById(id).value = v; document.getElementById("contact-form").requestSubmit(); true`);
     await page.sleep(800);
     assert.match(await page.js(`document.getElementById("form-status").innerText`), /Request received/);
@@ -301,7 +296,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
   });
 
   test("server-side rejection marks the field and keeps the input", async () => {
-    await page.open(`${base}/contact.html`);
+    await page.open(`${base}/index.html`);
     await page.js(`const s = document.getElementById("f-service"); s.add(new Option("x", "tampered")); s.value = "tampered";
       for (const [id, v] of [["f-name","Ada"],["f-email","ada@example.com"],["f-company","AE"]]) document.getElementById(id).value = v;
       document.getElementById("contact-form").requestSubmit(); true`);
@@ -312,7 +307,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
   });
 
   test("network failure shows a recoverable error and keeps the input", async () => {
-    await page.open(`${base}/contact.html`);
+    await page.open(`${base}/index.html`);
     await page.js(`window.fetch = () => Promise.reject(new TypeError("offline"));
       for (const [id, v] of [["f-name","Ada"],["f-email","ada@example.com"],["f-company","AE"]]) document.getElementById(id).value = v;
       document.getElementById("contact-form").requestSubmit(); true`);
