@@ -16,7 +16,9 @@ We sell services, not software products. We recommend starting with a fixed-scop
 ## How we work
 
 - [Approach](index.html#approach): measured pilots (find, prove, scale), with safeguards for data, testing and human oversight.
+- [Worked example](index.html#example): an illustrative six-week support pilot and its go or no-go criteria.
 - [Ways to work](index.html#engage): pilot, project or dedicated team.
+- [Questions](index.html#faq): who you work with, pricing, data handling, certifications.
 
 ## Contact
 

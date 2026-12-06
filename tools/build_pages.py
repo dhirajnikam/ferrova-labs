@@ -46,7 +46,7 @@ BRAND = "Teravon"
 SITE_URL = "https://dhirajnikam.github.io/ferrova-labs/"  # change when the custom domain is live
 # ponytail: until there is a form backend, the static site hands submissions to the visitor's email app.
 CONTACT_EMAIL = ""  # e.g. "hello@teravonlabs.com"; empty = form shows the preview notice on github.io
-NAV = [("#services", "Services"), ("#approach", "Approach"), ("#engage", "Ways to work")]
+NAV = [("#services", "Services"), ("#example", "Example"), ("#engage", "Ways to work"), ("#faq", "FAQ")]
 
 # Logo: a T whose orange top bar is the AI layer, standing on three blocks (software, cloud, data).
 MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="11" rx="2" fill="#FF5A1F"/><rect x="15.5" y="18" width="17" height="7.5" rx="1.5" fill="currentColor"/><rect x="15.5" y="27.5" width="17" height="7.5" rx="1.5" fill="currentColor"/><rect x="15.5" y="37" width="17" height="7" rx="1.5" fill="currentColor"/></svg>'
@@ -293,10 +293,41 @@ f"""<section class="hero" aria-labelledby="hero-title">
   </div>
 </section>
 
+<section class="sec" id="example" aria-labelledby="example-title">
+  <div class="wrap">
+    <div class="sec-head">
+      {kicker("04", "Worked example")}
+      <h2 id="example-title">What a pilot <em>looks like.</em></h2>
+      <p class="lede">An illustrative six-week pilot for a customer support team, so you can see exactly what happens and what you get. It’s an example, not a client story.</p>
+    </div>
+    <div class="ex">
+      <ol class="weeks">
+        <li><span>Week 1</span><h3>Measure</h3><p>We take three months of past tickets and measure today’s numbers: time to first reply, handling time and cost per ticket. Together we agree the target.</p></li>
+        <li><span>Weeks 2–4</span><h3>Build</h3><p>AI drafts replies to your most common questions inside your helpdesk. Agents approve, edit or reject every draft. Nothing goes out without a person.</p></li>
+        <li><span>Week 5</span><h3>Score</h3><p>We compare tickets handled with drafts against a held-back set handled the usual way, and review a sample of answers for accuracy and tone.</p></li>
+        <li><span>Week 6</span><h3>Decide</h3><p>You get a written report with the numbers and a clear go or no-go against the target from week 1.</p></li>
+      </ol>
+      <aside class="report" aria-label="Example go or no-go criteria">
+        <p class="tag">Example · agreed in week 1</p>
+        <h3>Go or no-go criteria</h3>
+        <dl>
+          <div><dt>Main metric</dt><dd>Median time to first reply</dd></div>
+          <div><dt>Target</dt><dd>A third faster than in week 1</dd></div>
+          <div><dt>Guardrail</dt><dd>Customer satisfaction no lower than week 1</dd></div>
+          <div><dt>Guardrail</dt><dd>Fewer than 2 in 100 sent replies need a correction</dd></div>
+          <div><dt>Your data</dt><dd>Stays in your helpdesk and cloud account</dd></div>
+          <div><dt>You keep</dt><dd>The code, prompts, test set and report</dd></div>
+        </dl>
+        {to_contact("Plan a pilot like this", service="ai")}
+      </aside>
+    </div>
+  </div>
+</section>
+
 <section class="sec alt" id="engage" aria-labelledby="engage-title">
   <div class="wrap">
     <div class="sec-head">
-      {kicker("04", "Ways to work")}
+      {kicker("05", "Ways to work")}
       <h2 id="engage-title">Start small. <em>Grow when it pays.</em></h2>
     </div>
     <div class="models">
@@ -307,11 +338,28 @@ f"""<section class="hero" aria-labelledby="hero-title">
   </div>
 </section>
 
+<section class="sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="sec-head">
+      {kicker("06", "Questions")}
+      <h2 id="faq-title">Straight <em>answers.</em></h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq" open><summary>Who will I work with?<span class="pm" aria-hidden="true"></span></summary><p>The engineers who build your system. The person who replies to your enquiry is one of them, not a salesperson.</p></details>
+      <details class="faq" open><summary>What does a pilot cost?<span class="pm" aria-hidden="true"></span></summary><p>It depends on the use case and how ready your data is, so we quote after a first call. You get a fixed price in writing before any work starts, and the first call costs nothing.</p></details>
+      <details class="faq"><summary>Where is our data, and who can see it?<span class="pm" aria-hidden="true"></span></summary><p>In your own cloud account, in the region you choose. We work under an NDA and a data processing agreement, only the people on your project get access, and your data is never used to train models.</p></details>
+      <details class="faq"><summary>Do you hold certifications like ISO 27001?<span class="pm" aria-hidden="true"></span></summary><p>Not yet. We help clients prepare for ISO/IEC 27001, ISO/IEC 42001 and the EU AI Act, and we’ll list any certification we earn on this page.</p></details>
+      <details class="faq"><summary>What if the pilot doesn’t work?<span class="pm" aria-hidden="true"></span></summary><p>You’ll hear it plainly in the week-six report, with the reasons and what would have to change. You keep everything built during the pilot and aren’t committed to anything more.</p></details>
+      <details class="faq"><summary>Can you work with the tools we already have?<span class="pm" aria-hidden="true"></span></summary><p>Usually, yes. We build on your existing cloud, data and business tools rather than asking you to switch.</p></details>
+    </div>
+  </div>
+</section>
+
 <section class="sec dark contact" id="contact" aria-labelledby="contact-title">
   {photo("night-office", cls="contact-bg")}
   <div class="wrap contact-grid">
     <div>
-      {kicker("05", "Start a project")}
+      {kicker("07", "Start a project")}
       <h2 id="contact-title">Find your <em>first AI win.</em></h2>
       <p class="lede">Tell us the work you’d like AI to take on, or the number you want to move.</p>
       <ol class="next">
@@ -383,7 +431,9 @@ We sell services, not software products. We recommend starting with a fixed-scop
 ## How we work
 
 - [Approach](index.html#approach): measured pilots (find, prove, scale), with safeguards for data, testing and human oversight.
+- [Worked example](index.html#example): an illustrative six-week support pilot and its go or no-go criteria.
 - [Ways to work](index.html#engage): pilot, project or dedicated team.
+- [Questions](index.html#faq): who you work with, pricing, data handling, certifications.
 
 ## Contact
 
