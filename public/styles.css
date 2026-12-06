@@ -421,3 +421,11 @@ p { margin: 0; }
 #services .tech summary { color: var(--muted); }
 #services .tech summary::after, #services .tech summary:hover { color: var(--ink); }
 #services .tech { margin-top: 0; border-top: 0; }
+.also dl div:nth-child(n+3) dt { color: var(--accent-ink); }
+.also article .link { margin-top: 6px; justify-self: start; }
+.legal .fs { width: 100%; max-width: 860px; border-collapse: collapse; margin: 24px 0 32px; font-size: 16px; }
+.legal .fs th, .legal .fs td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-top: 1px solid var(--line); }
+.legal .fs th { width: 34%; font: 500 12px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.legal .fs td { color: var(--body); }
+@media print { .legal .fs { font-size: 12px; } .legal .fs th, .legal .fs td { padding: 6px 10px 6px 0; } }
+.legal .back { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }

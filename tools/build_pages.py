@@ -170,7 +170,7 @@ def page(file, title, desc, body, home=True):
     <p>© <span id="year">2026</span> {LEGAL_NAME or BRAND + " Labs"}</p>
   </div>
   <div class="wrap foot-legal">
-    {" · ".join(x for x in [LEGAL_NUMBER, LEGAL_ADDRESS, f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>' if CONTACT_EMAIL else "", f'<a href="tel:{PHONE.replace(" ", "")}">{PHONE}</a>' if PHONE else "", '<a href="security.html">Security</a>', '<a href="privacy.html">Privacy</a>'] if x)}
+    {" · ".join(x for x in [LEGAL_NUMBER, LEGAL_ADDRESS, f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>' if CONTACT_EMAIL else "", f'<a href="tel:{PHONE.replace(" ", "")}">{PHONE}</a>' if PHONE else "", '<a href="security.html">Security</a>', '<a href="factsheet.html">Fact sheet</a>', '<a href="privacy.html">Privacy</a>'] if x)}
   </div>
 </footer>
 <script src="site.js" defer></script>
@@ -185,6 +185,22 @@ def to_contact(label, service="", engagement="pilot", cls="link"):
     return f'<a class="{cls}" href="#contact"{data}>{label} {ico("arrow", "ico ico-sm")}</a>'
 
 # ---------- the one page ----------
+# Illustrative example pilots: (id, tag, title, text, measure, guardrail, you give us, by week 6, service)
+EXAMPLES = [
+    ("ex-freight", "Freight &amp; logistics", "Delivery notes into invoices", "AI reads delivery notes and proofs of delivery and fills in the invoice lines. A person checks anything it isn’t sure about. The same setup can send customers delivery updates by SMS or WhatsApp.", "Minutes of typing per delivery", "No more invoice errors than today", "A few hundred past dockets (photos or scans are fine) and the invoices made from them", "A working tool on your next real dockets, and the minutes saved, measured", "ai"),
+    ("ex-finance", "Finance", "Supplier invoices matched to orders", "AI matches each supplier invoice to its purchase order and flags the ones that don’t add up. Your team approves every payment.", "Invoices processed per person per day", "Every mismatch reviewed by a person", "Read-only access to invoices and purchase orders, or an export of the last few months", "Matching running alongside your team, with its accuracy on your own invoices", "ai"),
+    ("ex-fintech", "Fintech", "Payment disputes summarised", "AI reads the dispute, the transaction history and the merchant’s evidence, and drafts a one-page summary for the analyst who decides.", "Minutes per dispute case", "No wrong amounts or dates in a checked sample", "A sample of closed disputes with the analyst’s final decision", "Draft summaries on live cases, and an error check against your analysts", "ai"),
+    ("ex-retail", "Restaurants &amp; retail", "Next week’s stock and staff", "A forecast built from your own sales, weather and holidays tells each site how much to order and how many people to roster.", "Food waste and overtime hours", "Forecast beats your current method on held-back weeks", "A sales export from your till or POS for each site, a year or more if you have it", "A weekly forecast per site, and a comparison with how you order today", "ml"),
+    ("ex-clinics", "Clinics", "Booking changes and patient questions", "AI drafts replies to booking changes and common questions in your inbox. Staff approve each one, and patient data stays in your systems.", "Staff time per enquiry", "Nothing clinical answered without a person", "Access to the shared inbox, inside your systems, and your booking rules", "Drafted replies your staff approve, and the time saved per enquiry", "ai"),
+    ("ex-product", "Software products", "An AI feature inside your app", "We build a feature your users see, such as summaries, search or an assistant, behind a flag, with your engineers reviewing every merge.", "Feature use and task completion against a control group", "Quality score on a fixed test set before each release", "Repository access, a staging environment and one engineer from your side", "The feature live for a share of users, with the test set and the numbers", "ai"),
+    ("ex-marketing", "Marketing", "Which spend actually works", "A model of your marketing results across channels, checked against holdout tests, shows which spend drives sales and which only takes credit for it.", "Forecast error on held-out weeks", "Model agrees with your own holdout or lift tests", "Spend and results by channel and week, two years if you have it", "A channel-by-channel view of what each extra pound or dollar returns, and a budget plan to test", "ml"),
+    ("ex-knowledge", "Internal knowledge", "Answers from your own documents", "A search assistant answers staff questions from your documents, links its sources and respects who is allowed to see what.", "Share of answers rated correct on a test set", "Every answer cites a document the user can open", "Read access to the documents, and fifty real questions your staff ask", "An assistant your staff can try, scored on those questions", "ai"),
+]
+also_cards = "".join(
+    f'<article id="{i}"><p class="tag">{tag}</p><h3>{t}</h3><p>{d}</p><dl><div><dt>Measure</dt><dd>{m}</dd></div><div><dt>Guardrail</dt><dd>{g}</dd></div><div><dt>You give us</dt><dd>{give}</dd></div><div><dt>By week 6</dt><dd>{wk}</dd></div></dl>'
+    f'<a class="link" href="#contact" data-service="{svc}" data-engagement="pilot" data-msg="I’d like a pilot like your example: {t.replace("&amp;", "and")}.">Plan this pilot {ico("arrow", "ico ico-sm")}</a></article>'
+    for i, tag, t, d, m, g, give, wk, svc in EXAMPLES)
+
 svc_rows = "".join(
   f'<details class="svc" id="{cid}">'
   f'<summary><span class="n">{i + 1:02}</span><span class="t"><small>{esc(name)}</small><b>{outcome}</b></span>'
@@ -228,7 +244,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
 <section class="strip" aria-label="How to start">
   <div class="wrap strip-row">
     <p><b>Start with one six-week pilot.</b> One workflow, one number agreed up front, a fixed price in writing and a go or no-go at the end.</p>
-    <div class="strip-links"><a class="link" href="#example">See an example {ico("arrow", "ico ico-sm")}</a><a class="link" href="sample-report.html">Sample report {ico("file", "ico ico-sm")}</a></div>
+    <div class="strip-links"><a class="link" href="#example">See an example {ico("arrow", "ico ico-sm")}</a><a class="link" href="sample-report.html">Sample report {ico("file", "ico ico-sm")}</a><a class="link" href="factsheet.html">Vendor fact sheet {ico("file", "ico ico-sm")}</a></div>
   </div>
 </section>
 
@@ -323,13 +339,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
     <div class="also">
       <p>The same six weeks work for other jobs. More examples, all illustrative:</p>
       <div>
-        <article id="ex-freight"><p class="tag">Freight &amp; logistics</p><h3>Delivery notes into invoices</h3><p>AI reads delivery notes and proofs of delivery and fills in the invoice lines. A person checks anything it isn’t sure about. The same setup can send customers delivery updates by SMS or WhatsApp.</p><dl><div><dt>Measure</dt><dd>Minutes of typing per delivery</dd></div><div><dt>Guardrail</dt><dd>No more invoice errors than today</dd></div></dl></article>
-        <article id="ex-finance"><p class="tag">Finance</p><h3>Supplier invoices matched to orders</h3><p>AI matches each supplier invoice to its purchase order and flags the ones that don’t add up. Your team approves every payment.</p><dl><div><dt>Measure</dt><dd>Invoices processed per person per day</dd></div><div><dt>Guardrail</dt><dd>Every mismatch reviewed by a person</dd></div></dl></article>
-        <article id="ex-fintech"><p class="tag">Fintech</p><h3>Payment disputes summarised</h3><p>AI reads the dispute, the transaction history and the merchant’s evidence, and drafts a one-page summary for the analyst who decides.</p><dl><div><dt>Measure</dt><dd>Minutes per dispute case</dd></div><div><dt>Guardrail</dt><dd>No wrong amounts or dates in a checked sample</dd></div></dl></article>
-        <article id="ex-retail"><p class="tag">Restaurants &amp; retail</p><h3>Next week’s stock and staff</h3><p>A forecast built from your own sales, weather and holidays tells each site how much to order and how many people to roster.</p><dl><div><dt>Measure</dt><dd>Food waste and overtime hours</dd></div><div><dt>Guardrail</dt><dd>Forecast beats your current method on held-back weeks</dd></div></dl></article>
-        <article id="ex-clinics"><p class="tag">Clinics</p><h3>Booking changes and patient questions</h3><p>AI drafts replies to booking changes and common questions in your inbox. Staff approve each one, and patient data stays in your systems.</p><dl><div><dt>Measure</dt><dd>Staff time per enquiry</dd></div><div><dt>Guardrail</dt><dd>Nothing clinical answered without a person</dd></div></dl></article>
-        <article id="ex-product"><p class="tag">Software products</p><h3>An AI feature inside your app</h3><p>We build a feature your users see, such as summaries, search or an assistant, behind a flag, with your engineers reviewing every merge.</p><dl><div><dt>Measure</dt><dd>Feature use and task completion against a control group</dd></div><div><dt>Guardrail</dt><dd>Quality score on a fixed test set before each release</dd></div></dl></article>
-        <article id="ex-knowledge"><p class="tag">Internal knowledge</p><h3>Answers from your own documents</h3><p>A search assistant answers staff questions from your documents, links its sources and respects who is allowed to see what.</p><dl><div><dt>Measure</dt><dd>Share of answers rated correct on a test set</dd></div><div><dt>Guardrail</dt><dd>Every answer cites a document the user can open</dd></div></dl></article>
+        {also_cards}
       </div>
     </div>
   </div>
@@ -488,6 +498,34 @@ f"""<section class="sec legal" aria-labelledby="page-title">
     <h2>Paperwork</h2>
     <p>We sign your NDA, or ours, before any conversation about your data, and a data processing agreement before we touch it. Ask for our draft of either at any time.</p>
     <p class="back"><a class="btn btn-ink" href="index.html#contact">Ask us a security question</a></p>
+  </div>
+</section>""", home=False)
+
+# ---------- vendor fact sheet (one page, printable, for procurement) ----------
+_fs_rows = [
+    ("Company", LEGAL_NAME or BRAND + " Labs"),
+    ("Registration", LEGAL_NUMBER or "Not yet listed on this site"),
+    ("Registered address", LEGAL_ADDRESS or "Not yet listed on this site"),
+    ("Contact", f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>' if CONTACT_EMAIL else '<a href="index.html#contact">Form on our homepage</a>; an engineer replies within one business day'),
+    ("What we do", "AI agents and generative AI, machine learning, AI governance support, data engineering, cloud and DevOps, and custom software"),
+    ("How we start", "A 4 to 6 week pilot on one workflow: one number agreed up front, a fixed price in writing, and a go or no-go at the end"),
+    ("Pricing", PILOT_PRICE or "Fixed price per pilot, quoted in writing after a free first call"),
+    ("Contract types", "Pilot (fixed price) · project (fixed milestones) · dedicated team (month to month)"),
+    ("Data location", "Your own cloud account, in the region you choose"),
+    ("Data protection", "NDA and data processing agreement signed before we see data; your data is never used to train models"),
+    ("Certifications", "None yet. We help clients work towards ISO/IEC 27001, ISO/IEC 42001 and the EU AI Act; we list any we earn"),
+    ("References", "None yet: we are a new company. Our samples are labelled illustrative"),
+    ("What you keep", "All code, prompts, test sets, infrastructure-as-code, documentation and reports"),
+    ("Security detail", '<a href="security.html">security.html</a>'),
+]
+page("factsheet.html", f"Vendor fact sheet: {BRAND} Labs", f"One page with the facts procurement asks for about {BRAND} Labs: services, pilot terms, data handling, certifications and what you keep.",
+f"""<section class="sec legal" aria-labelledby="page-title">
+  <div class="wrap">
+    <p class="eyebrow">Vendor fact sheet · one page</p>
+    <h1 id="page-title">The facts, <em>for your shortlist.</em></h1>
+    <p>Everything a procurement checklist usually asks, in one place. Print it or save it as a PDF. Where we don’t have something yet, we say so.</p>
+    <table class="fs">{"".join(f"<tr><th scope='row'>{k}</th><td>{v}</td></tr>" for k, v in _fs_rows)}</table>
+    <p class="back"><button class="btn btn-ink" type="button" onclick="print()">Print or save as PDF</button> <a class="link" href="index.html#contact">Ask us a question</a></p>
   </div>
 </section>""", home=False)
 
