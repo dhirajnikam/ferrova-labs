@@ -89,7 +89,7 @@ CAPS = [
     ("Anomaly detection", "Fraud, faults and unusual activity flagged early.")],
    gets("A baseline of how well you forecast or score today", "A model tested against that baseline on held-out data", "Predictions delivered where your team already works", "Drift monitoring and a retraining schedule")),
   ("compliance", "AI governance & compliance", "AI you can defend",
-   "Risk assessments, documentation and controls that get your AI ready for the EU AI Act, ISO/IEC 42001 and data-protection rules. We work alongside your legal team.",
+   "We classify your AI systems by risk and prepare the documentation and tests the EU AI Act and ISO/IEC 42001 expect. We don’t give legal advice: your legal team signs off.",
    "Systems assessed · open risks closed before launch",
    [("AI risk assessment", "Classify each system and map what the rules require."),
     ("Model documentation", "Model cards, data sheets and decision logs auditors can read."),
@@ -160,7 +160,7 @@ def page(file, title, desc, body, home=True):
   <div class="wrap foot-row">
     <a class="brand" href="{foot_p or '#top'}" aria-label="{BRAND} Labs home">{MARK}{WORDMARK}</a>
     <nav aria-label="Footer">{"".join(f'<a href="{foot_p}{h}">{t}</a>' for h, t in NAV)}<a href="{foot_p}#contact">Contact</a></nav>
-    <p>© <span id="year">2026</span> {BRAND} Labs · Photography via Unsplash</p>
+    <p>© <span id="year">2026</span> {BRAND} Labs</p>
   </div>
 </footer>
 <script src="site.js" defer></script>
@@ -221,6 +221,17 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <h2 id="services-title">Six services. <em>One measure: impact.</em></h2>
       <p class="lede">AI first, with the data, cloud, software and compliance work that makes it last. Each one is tied to a number we track with you.</p>
     </div>
+    <div class="plain">
+      <p>In plain English, things like:</p>
+      <ul>
+        <li>Read supplier invoices and delivery notes so nobody retypes them</li>
+        <li>Draft replies to “where is my order?” emails, with a person approving</li>
+        <li>Forecast next month’s stock and staffing</li>
+        <li>Flag unusual payments before they go out</li>
+        <li>Connect AI to the tools you already use, like Zendesk, Freshdesk or Salesforce</li>
+        <li>Find cloud spend you don’t need</li>
+      </ul>
+    </div>
     <div class="svc-list">{svc_rows}</div>
   </div>
 </section>
@@ -244,20 +255,27 @@ f"""<section class="hero" aria-labelledby="hero-title">
       </figure>
     </div>
     <div class="frameworks">
-      <p>Frameworks we align to</p>
-      <ul><li>EU AI Act</li><li>ISO/IEC 42001</li><li>ISO/IEC 27001</li><li>NIST AI RMF</li><li>GDPR</li><li>OWASP Top 10 for LLMs</li></ul>
+      <p>Frameworks we work with</p>
+      <div>
+        <ul><li>EU AI Act</li><li>ISO/IEC 42001</li><li>ISO/IEC 27001</li><li>NIST AI RMF</li><li>GDPR</li><li>OWASP Top 10 for LLMs</li></ul>
+        <p class="note-d">We help you meet these standards. We don’t hold certifications against them ourselves yet, and we’ll list any we earn here.</p>
+      </div>
+    </div>
+    <div class="frameworks tools">
+      <p>Tools we work with</p>
+      <ul><li>Python</li><li>OpenAI · Anthropic · open models</li><li>Azure OpenAI · AWS Bedrock · Vertex AI</li><li>dbt · Airflow</li><li>Snowflake · BigQuery · Databricks</li><li>MLflow</li><li>Kubernetes · Terraform</li><li>AWS · Azure · Google Cloud</li></ul>
     </div>
   </div>
 </section>
 
 <section class="sec" id="approach" aria-labelledby="approach-title">
   <div class="wrap approach">
-    <figure class="tall">{photo("whiteboard", "Two people sketching a plan on a whiteboard", sizes="(max-width: 900px) 100vw, 40vw")}</figure>
+    <figure class="tall">{photo("ai-data", "Two data specialists reviewing model results on a laptop", sizes="(max-width: 900px) 100vw, 40vw")}</figure>
     <div>
       <div class="sec-head">
         {kicker("03", "Approach")}
         <h2 id="approach-title">Proof <em>before you scale.</em></h2>
-        <p class="lede">Every engagement starts small, on one workflow, with a number agreed up front.</p>
+        <p class="lede">Every engagement starts small, on one workflow, with a number agreed up front. Judge us on results, not on logos.</p>
       </div>
       <ol class="steps">
         <li><span>1</span><h3>Find</h3><p>We pick one workflow, measure how it performs today and agree the number it has to move.</p></li>
@@ -266,10 +284,12 @@ f"""<section class="hero" aria-labelledby="hero-title">
       </ol>
     </div>
   </div>
+  <div class="wrap trust-head"><h3>How we handle your data</h3></div>
   <div class="wrap trust">
-    <div>{ico("shield")}<h3>Your data stays yours</h3><p>Access controls, logging and hosting chosen with your security team.</p></div>
-    <div>{ico("check")}<h3>Tested before it ships</h3><p>Test sets built from your real cases, checked on every change.</p></div>
-    <div>{ico("users")}<h3>People stay in charge</h3><p>Approvals and hand-offs wherever a mistake would matter.</p></div>
+    <div>{ico("shield")}<h3>In your environment</h3><p>Systems run in your own cloud account, in the region you choose, so data stays where your rules require.</p></div>
+    <div>{ico("file")}<h3>Paperwork first</h3><p>We sign an NDA and a data processing agreement before we see any of your data.</p></div>
+    <div>{ico("check")}<h3>Never used for training</h3><p>Your data is not used to train models for anyone else. We pick model providers with you.</p></div>
+    <div>{ico("users")}<h3>People stay in charge</h3><p>Approvals wherever a mistake would matter, and tests on your real cases before every release.</p></div>
   </div>
 </section>
 
@@ -280,7 +300,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <h2 id="engage-title">Start small. <em>Grow when it pays.</em></h2>
     </div>
     <div class="models">
-      <article class="model main"><p class="tag">Recommended first step</p><h3>Pilot</h3><p>A fixed-scope project that proves one AI use case on your own data, with a go or no-go at the end.</p>{to_contact("Plan a pilot")}</article>
+      <article class="model main"><p class="tag">Recommended first step</p><h3>Pilot</h3><p>One AI use case proven on your own data, usually in 4 to 6 weeks. Fixed price, agreed in writing before we start, with a go or no-go at the end.</p>{to_contact("Plan a pilot")}</article>
       <article class="model"><p class="tag">Fixed milestones</p><h3>Project</h3><p>A system taken from specification to launch: AI, data platform, app or cloud migration.</p>{to_contact("Scope a project", engagement="project")}</article>
       <article class="model"><p class="tag">Month to month</p><h3>Dedicated team</h3><p>AI, data, cloud and software engineers working as part of your team.</p>{to_contact("Build a team", engagement="team")}</article>
     </div>

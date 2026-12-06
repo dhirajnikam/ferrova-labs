@@ -8,7 +8,7 @@ We sell services, not software products. We recommend starting with a fixed-scop
 
 - [AI agents & generative AI](index.html#ai): Agents and LLM tools that answer requests, read documents and draft the next step, with people approving what matters. Measured by: Cost per resolved request · hours of manual work saved.
 - [Machine learning](index.html#ml): Models trained on your history that forecast demand, score customers and flag risk before it costs you. Measured by: Accuracy against your current method.
-- [AI governance & compliance](index.html#compliance): Risk assessments, documentation and controls that get your AI ready for the EU AI Act, ISO/IEC 42001 and data-protection rules. We work alongside your legal team. Measured by: Systems assessed · open risks closed before launch.
+- [AI governance & compliance](index.html#compliance): We classify your AI systems by risk and prepare the documentation and tests the EU AI Act and ISO/IEC 42001 expect. We don’t give legal advice: your legal team signs off. Measured by: Systems assessed · open risks closed before launch.
 - [Data engineering](index.html#data): Pipelines, warehouses and MLOps that keep data clean and current, so reports agree and models stay accurate. Measured by: Data freshness · failed loads · time to answer.
 - [Software development](index.html#software): Web and mobile apps, APIs and modernised legacy systems, built with automated tests and released every sprint. Measured by: Release frequency · defects reaching users.
 - [Cloud & DevOps](index.html#cloud): Secure, observable infrastructure on AWS, Azure or Google Cloud, with the GPU capacity AI workloads need. Measured by: Monthly cloud spend · uptime · time to recover.
