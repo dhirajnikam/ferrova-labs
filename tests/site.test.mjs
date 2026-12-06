@@ -64,7 +64,7 @@ describe("pages and links", () => {
   const SOLUTIONS = ["ai", "ml", "compliance", "data", "software", "cloud"];
 
   test("it is one page: navigation jumps to sections, and only the 404 page is separate", async () => {
-    assert.deepEqual([...PAGES].sort(), ["404.html", "index.html", "privacy.html", "sample-report.html"]);
+    assert.deepEqual([...PAGES].sort(), ["404.html", "index.html", "privacy.html", "sample-report.html", "security.html"]);
     const html = await (await fetch(`${base}/index.html`)).text();
     for (const cls of ["nav", "menu-panel"]) {
       const nav = html.match(new RegExp(`<nav class="${cls}"[^>]*>([\\s\\S]*?)<\\/nav>`))[1];
@@ -79,7 +79,7 @@ describe("pages and links", () => {
     const html = await (await fetch(`${base}/index.html`)).text();
     const rows = [...html.matchAll(/<details class="svc" id="([\w-]+)"[^>]*>([\s\S]*?)<\/details>/g)];
     assert.deepEqual(rows.map(m => m[1]), SOLUTIONS);
-    assert.match(rows[0][0], /<details class="svc" id="ai" open>/, "first service starts open");
+    assert.match(rows[0][0], /<details class="svc" id="ai">/, "service rows start closed");
     for (const [, id, row] of rows) {
       assert.equal(row.match(/<li><b>/g)?.length, 3, `${id}: three use cases`);
       assert.equal(row.match(/<ul class="gets">[\s\S]*?<\/ul>/)?.[0].match(/<li>/g)?.length, 4, `${id}: four deliverables`);
@@ -270,7 +270,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     await page.open(`${base}/index.html`);
     await page.js(`document.querySelector('a[data-service="cloud"]').click(); true`);
     assert.deepEqual(await page.js(`[document.getElementById("f-service").value, document.getElementById("f-engagement").value]`), ["cloud", "pilot"]);
-    await page.js(`document.querySelector('.index a[href="#ml"]').click(); true`);
+    await page.js(`location.hash = "#ml"; true`);
     await page.sleep(200);
     assert.equal(await page.js(`document.getElementById("ml").open`), true);
   });

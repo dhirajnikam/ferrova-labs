@@ -170,7 +170,7 @@ def page(file, title, desc, body, home=True):
     <p>© <span id="year">2026</span> {LEGAL_NAME or BRAND + " Labs"}</p>
   </div>
   <div class="wrap foot-legal">
-    {" · ".join(x for x in [LEGAL_NUMBER, LEGAL_ADDRESS, f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>' if CONTACT_EMAIL else "", f'<a href="tel:{PHONE.replace(" ", "")}">{PHONE}</a>' if PHONE else "", '<a href="privacy.html">Privacy</a>'] if x)}
+    {" · ".join(x for x in [LEGAL_NUMBER, LEGAL_ADDRESS, f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>' if CONTACT_EMAIL else "", f'<a href="tel:{PHONE.replace(" ", "")}">{PHONE}</a>' if PHONE else "", '<a href="security.html">Security</a>', '<a href="privacy.html">Privacy</a>'] if x)}
   </div>
 </footer>
 <script src="site.js" defer></script>
@@ -186,7 +186,7 @@ def to_contact(label, service="", engagement="pilot", cls="link"):
 
 # ---------- the one page ----------
 svc_rows = "".join(
-  f'<details class="svc" id="{cid}"{" open" if i == 0 else ""}>'
+  f'<details class="svc" id="{cid}">'
   f'<summary><span class="n">{i + 1:02}</span><span class="t"><small>{esc(name)}</small><b>{outcome}</b></span>'
   f'<span class="d">{what}</span><span class="pm" aria-hidden="true"></span></summary>'
   f'<div class="svc-body"><div><ul class="uses">' + "".join(f'<li><b>{esc(t)}</b>{d}</li>' for t, d in uses) + '</ul>'
@@ -214,23 +214,14 @@ f"""<section class="hero" aria-labelledby="hero-title">
     <div class="hero-grid">
       <h1 id="hero-title">AI that moves <em>your numbers.</em></h1>
       <div class="hero-side">
-        <p class="lede">We build AI, and the data, cloud and software it runs on, then prove the impact on your own data. Every project starts with the metric it has to move.</p>
+        <p class="lede">We build AI that takes on real work, like reading invoices, drafting customer replies or forecasting stock. Then we prove it on your own data in a six-week pilot, before you commit to more.</p>
         <div class="actions">{to_contact("Plan a pilot", cls="btn btn-accent")}<a href="#services" class="btn btn-line">Our services</a></div>
       </div>
     </div>
-    <figure class="hero-fig">
-      {photo("hero-dev", cls="hero-ph", sizes="(max-width: 1240px) 100vw, 1200px", eager=True)}
-      <div class="score" aria-label="Illustrative pilot scorecard">
-        <p class="score-h"><b>Pilot scorecard</b><span>Example</span></p>
-        <ol>
-          <li class="done"><b>Metric</b><span>First-reply time on support</span><em>Wk 1</em></li>
-          <li class="done"><b>Baseline</b><span>Measured on your real tickets</span><em>Wk 1–2</em></li>
-          <li class="now"><b>Target</b><span>Agreed before we build</span><em>Wk 2</em></li>
-          <li><b>Decision</b><span>Go or no-go on the evidence</span><em>Wk 6</em></li>
-        </ol>
-      </div>
-    </figure>
-    <ul class="index" aria-label="Services">{"".join(f'<li><a href="#{cid}"><span>{i + 1:02}</span>{esc(name)}</a></li>' for i, (cid, name, *_r) in enumerate(CAPS))}</ul>
+    <nav class="pick" aria-label="What do you want to fix?">
+      <p class="pick-h">What do you want to fix? <span>Jump to a worked example</span></p>
+      <ul><li><a href="#ex-freight">Stop retyping delivery notes and invoices{ico("arrow", "ico ico-sm")}</a></li><li><a href="#example">Answer customer emails faster{ico("arrow", "ico ico-sm")}</a></li><li><a href="#ex-finance">Match supplier invoices to orders{ico("arrow", "ico ico-sm")}</a></li><li><a href="#ex-retail">Forecast stock and staffing{ico("arrow", "ico ico-sm")}</a></li><li><a href="#ex-clinics">Handle booking changes and patient questions{ico("arrow", "ico ico-sm")}</a></li><li><a href="#ex-fintech">Summarise disputes and case files{ico("arrow", "ico ico-sm")}</a></li><li><a href="#ex-knowledge">Find answers in your own documents{ico("arrow", "ico ico-sm")}</a></li><li><a href="#contact">Something else? Tell us{ico("arrow", "ico ico-sm")}</a></li></ul>
+    </nav>
   </div>
 </section>
 
@@ -247,17 +238,6 @@ f"""<section class="hero" aria-labelledby="hero-title">
       {kicker("01", "Services")}
       <h2 id="services-title">Six services. <em>One measure: impact.</em></h2>
       <p class="lede">AI first, with the data, cloud, software and compliance work that makes it last. Each one is tied to a number we track with you.</p>
-    </div>
-    <div class="plain">
-      <p>In plain English, things like:</p>
-      <ul>
-        <li>Read supplier invoices and delivery notes so nobody retypes them</li>
-        <li>Draft replies to “where is my order?” emails, with a person approving</li>
-        <li>Forecast next month’s stock and staffing</li>
-        <li>Flag unusual payments before they go out</li>
-        <li>Connect AI to the tools you already use, like Zendesk, Freshdesk or Salesforce</li>
-        <li>Find cloud spend you don’t need</li>
-      </ul>
     </div>
     <div class="svc-list">{svc_rows}</div>
   </div>
@@ -323,7 +303,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       </ol>
     </div>
   </div>
-  <div class="wrap trust-head"><h3>How we handle your data</h3></div>
+  <div class="wrap trust-head"><h3>How we handle your data</h3><a class="link" href="security.html">Security, regulated work and handover in detail {ico("arrow", "ico ico-sm")}</a></div>
   <div class="wrap trust">
     <div>{ico("shield")}<h3>In your environment</h3><p>Systems run in your own cloud account, in the region you choose: the EU, UK, US, Canada, UAE, India, Singapore, Australia or elsewhere, so data stays where your rules require.</p></div>
     <div>{ico("file")}<h3>Paperwork first</h3><p>We sign an NDA and a data processing agreement before we see any of your data.</p></div>
@@ -364,12 +344,12 @@ f"""<section class="hero" aria-labelledby="hero-title">
     <div class="also">
       <p>The same six weeks work for other jobs. More examples, all illustrative:</p>
       <div>
-        <article><p class="tag">Freight &amp; logistics</p><h3>Delivery notes into invoices</h3><p>AI reads delivery notes and proofs of delivery and fills in the invoice lines. A person checks anything it isn’t sure about.</p><dl><div><dt>Measure</dt><dd>Minutes of typing per delivery</dd></div><div><dt>Guardrail</dt><dd>No more invoice errors than today</dd></div></dl></article>
-        <article><p class="tag">Finance</p><h3>Supplier invoices matched to orders</h3><p>AI matches each supplier invoice to its purchase order and flags the ones that don’t add up. Your team approves every payment.</p><dl><div><dt>Measure</dt><dd>Invoices processed per person per day</dd></div><div><dt>Guardrail</dt><dd>Every mismatch reviewed by a person</dd></div></dl></article>
-        <article><p class="tag">Fintech</p><h3>Payment disputes summarised</h3><p>AI reads the dispute, the transaction history and the merchant’s evidence, and drafts a one-page summary for the analyst who decides.</p><dl><div><dt>Measure</dt><dd>Minutes per dispute case</dd></div><div><dt>Guardrail</dt><dd>No wrong amounts or dates in a checked sample</dd></div></dl></article>
-        <article><p class="tag">Restaurants &amp; retail</p><h3>Next week’s stock and staff</h3><p>A forecast built from your own sales, weather and holidays tells each site how much to order and how many people to roster.</p><dl><div><dt>Measure</dt><dd>Food waste and overtime hours</dd></div><div><dt>Guardrail</dt><dd>Forecast beats your current method on held-back weeks</dd></div></dl></article>
-        <article><p class="tag">Clinics</p><h3>Booking changes and patient questions</h3><p>AI drafts replies to booking changes and common questions in your inbox. Staff approve each one, and patient data stays in your systems.</p><dl><div><dt>Measure</dt><dd>Staff time per enquiry</dd></div><div><dt>Guardrail</dt><dd>Nothing clinical answered without a person</dd></div></dl></article>
-        <article><p class="tag">Internal knowledge</p><h3>Answers from your own documents</h3><p>A search assistant answers staff questions from your documents, links its sources and respects who is allowed to see what.</p><dl><div><dt>Measure</dt><dd>Share of answers rated correct on a test set</dd></div><div><dt>Guardrail</dt><dd>Every answer cites a document the user can open</dd></div></dl></article>
+        <article id="ex-freight"><p class="tag">Freight &amp; logistics</p><h3>Delivery notes into invoices</h3><p>AI reads delivery notes and proofs of delivery and fills in the invoice lines. A person checks anything it isn’t sure about.</p><dl><div><dt>Measure</dt><dd>Minutes of typing per delivery</dd></div><div><dt>Guardrail</dt><dd>No more invoice errors than today</dd></div></dl></article>
+        <article id="ex-finance"><p class="tag">Finance</p><h3>Supplier invoices matched to orders</h3><p>AI matches each supplier invoice to its purchase order and flags the ones that don’t add up. Your team approves every payment.</p><dl><div><dt>Measure</dt><dd>Invoices processed per person per day</dd></div><div><dt>Guardrail</dt><dd>Every mismatch reviewed by a person</dd></div></dl></article>
+        <article id="ex-fintech"><p class="tag">Fintech</p><h3>Payment disputes summarised</h3><p>AI reads the dispute, the transaction history and the merchant’s evidence, and drafts a one-page summary for the analyst who decides.</p><dl><div><dt>Measure</dt><dd>Minutes per dispute case</dd></div><div><dt>Guardrail</dt><dd>No wrong amounts or dates in a checked sample</dd></div></dl></article>
+        <article id="ex-retail"><p class="tag">Restaurants &amp; retail</p><h3>Next week’s stock and staff</h3><p>A forecast built from your own sales, weather and holidays tells each site how much to order and how many people to roster.</p><dl><div><dt>Measure</dt><dd>Food waste and overtime hours</dd></div><div><dt>Guardrail</dt><dd>Forecast beats your current method on held-back weeks</dd></div></dl></article>
+        <article id="ex-clinics"><p class="tag">Clinics</p><h3>Booking changes and patient questions</h3><p>AI drafts replies to booking changes and common questions in your inbox. Staff approve each one, and patient data stays in your systems.</p><dl><div><dt>Measure</dt><dd>Staff time per enquiry</dd></div><div><dt>Guardrail</dt><dd>Nothing clinical answered without a person</dd></div></dl></article>
+        <article id="ex-knowledge"><p class="tag">Internal knowledge</p><h3>Answers from your own documents</h3><p>A search assistant answers staff questions from your documents, links its sources and respects who is allowed to see what.</p><dl><div><dt>Measure</dt><dd>Share of answers rated correct on a test set</dd></div><div><dt>Guardrail</dt><dd>Every answer cites a document the user can open</dd></div></dl></article>
       </div>
     </div>
   </div>
@@ -399,7 +379,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <details class="faq" open><summary>Who will I work with?<span class="pm" aria-hidden="true"></span></summary><p>The engineers who build your system. The person who replies to your enquiry is one of them, not a salesperson.{" You’ll find who we are just below." if TEAM else ""}</p></details>
       <details class="faq" open><summary>What does a pilot cost?<span class="pm" aria-hidden="true"></span></summary><p>{PILOT_PRICE + " " if PILOT_PRICE else ""}The price depends on three things: how many systems we connect to, how clean your data is, and how much testing the risk calls for. We quote after a first call, and you get a fixed price in writing before any work starts. The first call costs nothing.</p></details>
       <details class="faq" open><summary>Where is our data, and who can see it?<span class="pm" aria-hidden="true"></span></summary><p>In your own cloud account, in any region your cloud provider offers: for example the US, Canada, the EU, the UK, the UAE, South Africa, India, Singapore, Japan or Australia. We work under an NDA and a data processing agreement, only the people on your project get access, and your data is never used to train models.</p></details>
-      <details class="faq"><summary>Do you hold certifications like ISO 27001?<span class="pm" aria-hidden="true"></span></summary><p>Not yet. We help clients prepare for ISO/IEC 27001, ISO/IEC 42001 and the EU AI Act, and we’ll list any certification we earn on this page.</p></details>
+      <details class="faq"><summary>Do you hold certifications like ISO 27001?<span class="pm" aria-hidden="true"></span></summary><p>Not yet. We help clients prepare for ISO/IEC 27001, ISO/IEC 42001 and the EU AI Act, and we’ll list any certification we earn on this page. Meanwhile, our <a href="security.html">security page</a> describes exactly how we work.</p></details>
       <details class="faq"><summary>What if the pilot doesn’t work?<span class="pm" aria-hidden="true"></span></summary><p>You’ll hear it plainly in the week-six report, with the reasons and what would have to change. You keep everything built during the pilot and aren’t committed to anything more.</p></details>
       <details class="faq"><summary>What do we get at the end?<span class="pm" aria-hidden="true"></span></summary><p>Everything, in your own accounts: the code in your repository from day one, the infrastructure defined as code, the test set and the automated checks that run on every change, a runbook, and a walkthrough with your team. No lock-in.</p></details>
       <details class="faq"><summary>What happens to what I type in the form?<span class="pm" aria-hidden="true"></span></summary><p>We use it only to reply to you. It isn’t added to a mailing list or shared with anyone. Our <a href="privacy.html">privacy notice</a> has the details.</p></details>
@@ -494,6 +474,31 @@ f"""<section class="sec legal report-page" aria-labelledby="page-title">
     <h2>8. Next step</h2>
     <p>Scale to all agents and add delivery-complaint tickets, with monthly reporting against the same metric and guardrails.</p>
     <p class="back"><a class="btn btn-ink" href="index.html#contact">Plan a pilot like this</a></p>
+  </div>
+</section>""", home=False)
+
+# ---------- security & regulated work ----------
+page("security.html", f"Security and regulated work: {BRAND} Labs", "How we access your systems, protect data, test AI and hand everything over. What we do and don't do in regulated sectors.",
+f"""<section class="sec legal" aria-labelledby="page-title">
+  <div class="wrap">
+    <p class="eyebrow">Security · regulated work · handover</p>
+    <h1 id="page-title">How we work, <em>in detail.</em></h1>
+    <p class="lede">The practices below apply to every pilot and project. We don’t hold certifications such as ISO/IEC 27001 yet; this page is what we commit to instead, and it goes into our contract with you.</p>
+    <h2>Where it runs</h2>
+    <p>In your own cloud account (AWS, Azure or Google Cloud), in the region you choose. Your data does not leave that account, and it is never used to train models. When a hosted model is needed, we use providers and regions you approve and their no-training, no-retention options where they offer them.</p>
+    <h2>How we get access</h2>
+    <p>Named people only, through your single sign-on, with the least access the work needs and multi-factor authentication. Access is time-limited, logged in your account, and removed at the end of the engagement. We never copy production data to our own laptops or systems.</p>
+    <h2>Secrets and logging</h2>
+    <p>Keys and passwords live in your cloud’s secret manager, never in code. Prompts, model outputs and decisions are logged in your account, so you can audit what the system did and why.</p>
+    <h2>How we test AI before it goes live</h2>
+    <p>We build a test set from your real cases and score every release against it, including a held-back comparison with how the work is done today. We test for wrong answers, bias where it matters, prompt injection and data leaking between users, using the OWASP Top 10 for LLM applications as a checklist. Search assistants only show users documents they are already allowed to see, and cite their sources.</p>
+    <h2>Regulated sectors: what we do and don’t do</h2>
+    <p>Health, financial services and the public sector come with their own rules, such as UK and EU GDPR special-category data, the UAE PDPL, HIPAA, FCA and MAS expectations, and public procurement and accessibility law. We design systems to the rules you tell us apply, keep people approving every decision that matters, and produce the documentation your compliance team and auditors ask for. We don’t give legal advice, we don’t claim compliance on your behalf, and we tell you plainly when a requirement is outside what we can deliver.</p>
+    <h2>Handover and no lock-in</h2>
+    <p>The code lives in your repository from the first day, the infrastructure is defined as code, and the tests run automatically on every change. You get a runbook and a walkthrough with your team. Everything we build is yours.</p>
+    <h2>Paperwork</h2>
+    <p>We sign your NDA, or ours, before any conversation about your data, and a data processing agreement before we touch it. Ask for our draft of either at any time.</p>
+    <p class="back"><a class="btn btn-ink" href="index.html#contact">Ask us a security question</a></p>
   </div>
 </section>""", home=False)
 
