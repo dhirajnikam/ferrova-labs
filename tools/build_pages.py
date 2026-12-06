@@ -220,7 +220,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
     </div>
     <nav class="pick" aria-label="What do you want to fix?">
       <p class="pick-h">What do you want to fix? <span>Jump to a worked example</span></p>
-      <ul><li><a href="#ex-freight">Stop retyping delivery notes and invoices{ico("arrow", "ico ico-sm")}</a></li><li><a href="#example">Answer customer emails faster{ico("arrow", "ico ico-sm")}</a></li><li><a href="#ex-finance">Match supplier invoices to orders{ico("arrow", "ico ico-sm")}</a></li><li><a href="#ex-retail">Forecast stock and staffing{ico("arrow", "ico ico-sm")}</a></li><li><a href="#ex-clinics">Handle booking changes and patient questions{ico("arrow", "ico ico-sm")}</a></li><li><a href="#ex-fintech">Summarise disputes and case files{ico("arrow", "ico ico-sm")}</a></li><li><a href="#ex-knowledge">Find answers in your own documents{ico("arrow", "ico ico-sm")}</a></li><li><a href="#contact">Something else? Tell us{ico("arrow", "ico ico-sm")}</a></li></ul>
+      <ul><li><a href="#ex-freight">Stop retyping delivery notes and invoices{ico("arrow", "ico ico-sm")}</a></li><li><a href="#example">Answer customer emails faster{ico("arrow", "ico ico-sm")}</a></li><li><a href="#ex-finance">Match supplier invoices to orders{ico("arrow", "ico ico-sm")}</a></li><li><a href="#ex-retail">Forecast stock and staffing{ico("arrow", "ico ico-sm")}</a></li><li><a href="#ex-clinics">Handle booking changes and patient questions{ico("arrow", "ico ico-sm")}</a></li><li><a href="#ex-fintech">Summarise disputes and case files{ico("arrow", "ico ico-sm")}</a></li><li><a href="#ex-product">Add an AI feature to your own product{ico("arrow", "ico ico-sm")}</a></li><li><a href="#ex-knowledge">Find answers in your own documents{ico("arrow", "ico ico-sm")}</a></li><li><a href="#contact">Something else? Tell us{ico("arrow", "ico ico-sm")}</a></li></ul>
     </nav>
   </div>
 </section>
@@ -236,31 +236,10 @@ f"""<section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
     <div class="sec-head">
       {kicker("01", "Services")}
-      <h2 id="services-title">Six services. <em>One measure: impact.</em></h2>
-      <p class="lede">AI first, with the data, cloud, software and compliance work that makes it last. Each one is tied to a number we track with you.</p>
+      <h2 id="services-title">What we <em>build.</em></h2>
+      <p class="lede">Mostly AI, plus the data, cloud and software work it needs to keep running. Open a row for plain detail; the technical list is at the bottom.</p>
     </div>
     <div class="svc-list">{svc_rows}</div>
-  </div>
-</section>
-
-<section class="sec dark" id="foundations" aria-labelledby="stack-title">
-  <div class="wrap">
-    <div class="stack-grid">
-      <div class="sec-head">
-        {kicker("02", "Foundations")}
-        <h2 id="stack-title">AI on <em>solid foundations.</em></h2>
-        <p class="lede">AI projects often stall on what’s underneath. We build the whole stack, so the system that impresses in a demo still works a year later. Governance runs through every layer.</p>
-      </div>
-      <figure class="stack" aria-label="Diagram: AI built on software, cloud and data, with governance across every layer">
-        <div class="layers">
-          <div class="layer ai"><span>01</span><b>AI</b><i>Agents · generative AI · machine learning</i></div>
-          <div class="layer"><span>02</span><b>Software</b><i>Apps · APIs · integrations</i></div>
-          <div class="layer"><span>03</span><b>Cloud</b><i>Infrastructure · DevOps · GPUs</i></div>
-          <div class="layer"><span>04</span><b>Data</b><i>Pipelines · warehouses · MLOps</i></div>
-        </div>
-        <div class="rail"><span>Governance &amp; compliance</span></div>
-      </figure>
-    </div>
     <details class="tech">
     <summary>For your technical team: the standards and tools we work with</summary>
     <div class="frameworks">
@@ -292,9 +271,9 @@ f"""<section class="hero" aria-labelledby="hero-title">
     </a>
     <div>
       <div class="sec-head">
-        {kicker("03", "Approach")}
+        {kicker("02", "Approach")}
         <h2 id="approach-title">Proof <em>before you scale.</em></h2>
-        <p class="lede">Every engagement starts small, on one workflow, with a number agreed up front. Judge us on results, not on logos.</p>
+        <p class="lede">Every engagement starts small, on one workflow, with a number agreed up front. We’re new, so there are no client logos here. Instead, here is exactly what you get at the end.</p>
       </div>
       <ol class="steps">
         <li><span>1</span><h3>Find</h3><p>We pick one workflow, measure how it performs today and agree the number it has to move.</p></li>
@@ -305,7 +284,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
   </div>
   <div class="wrap trust-head"><h3>How we handle your data</h3><a class="link" href="security.html">Security, regulated work and handover in detail {ico("arrow", "ico ico-sm")}</a></div>
   <div class="wrap trust">
-    <div>{ico("shield")}<h3>In your environment</h3><p>Systems run in your own cloud account, in the region you choose: the EU, UK, US, Canada, UAE, India, Singapore, Australia or elsewhere, so data stays where your rules require.</p></div>
+    <div>{ico("shield")}<h3>In your environment</h3><p>Systems run in your own cloud account, in the region you choose: the EU, UK, US, Canada, UAE, South Africa, India, Singapore, Japan, Australia or elsewhere, so data stays where your rules require.</p></div>
     <div>{ico("file")}<h3>Paperwork first</h3><p>We sign an NDA and a data processing agreement before we see any of your data.</p></div>
     <div>{ico("check")}<h3>Never used for training</h3><p>Your data is not used to train models for anyone else. We pick model providers with you.</p></div>
     <div>{ico("users")}<h3>People stay in charge</h3><p>Approvals wherever a mistake would matter, and tests on your real cases before every release.</p></div>
@@ -315,7 +294,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
 <section class="sec" id="example" aria-labelledby="example-title">
   <div class="wrap">
     <div class="sec-head">
-      {kicker("04", "Worked example")}
+      {kicker("03", "Worked example")}
       <h2 id="example-title">What a pilot <em>looks like.</em></h2>
       <p class="lede">An illustrative six-week pilot for a customer support team, so you can see exactly what happens and what you get. It’s an example, not a client story.</p>
     </div>
@@ -344,11 +323,12 @@ f"""<section class="hero" aria-labelledby="hero-title">
     <div class="also">
       <p>The same six weeks work for other jobs. More examples, all illustrative:</p>
       <div>
-        <article id="ex-freight"><p class="tag">Freight &amp; logistics</p><h3>Delivery notes into invoices</h3><p>AI reads delivery notes and proofs of delivery and fills in the invoice lines. A person checks anything it isn’t sure about.</p><dl><div><dt>Measure</dt><dd>Minutes of typing per delivery</dd></div><div><dt>Guardrail</dt><dd>No more invoice errors than today</dd></div></dl></article>
+        <article id="ex-freight"><p class="tag">Freight &amp; logistics</p><h3>Delivery notes into invoices</h3><p>AI reads delivery notes and proofs of delivery and fills in the invoice lines. A person checks anything it isn’t sure about. The same setup can send customers delivery updates by SMS or WhatsApp.</p><dl><div><dt>Measure</dt><dd>Minutes of typing per delivery</dd></div><div><dt>Guardrail</dt><dd>No more invoice errors than today</dd></div></dl></article>
         <article id="ex-finance"><p class="tag">Finance</p><h3>Supplier invoices matched to orders</h3><p>AI matches each supplier invoice to its purchase order and flags the ones that don’t add up. Your team approves every payment.</p><dl><div><dt>Measure</dt><dd>Invoices processed per person per day</dd></div><div><dt>Guardrail</dt><dd>Every mismatch reviewed by a person</dd></div></dl></article>
         <article id="ex-fintech"><p class="tag">Fintech</p><h3>Payment disputes summarised</h3><p>AI reads the dispute, the transaction history and the merchant’s evidence, and drafts a one-page summary for the analyst who decides.</p><dl><div><dt>Measure</dt><dd>Minutes per dispute case</dd></div><div><dt>Guardrail</dt><dd>No wrong amounts or dates in a checked sample</dd></div></dl></article>
         <article id="ex-retail"><p class="tag">Restaurants &amp; retail</p><h3>Next week’s stock and staff</h3><p>A forecast built from your own sales, weather and holidays tells each site how much to order and how many people to roster.</p><dl><div><dt>Measure</dt><dd>Food waste and overtime hours</dd></div><div><dt>Guardrail</dt><dd>Forecast beats your current method on held-back weeks</dd></div></dl></article>
         <article id="ex-clinics"><p class="tag">Clinics</p><h3>Booking changes and patient questions</h3><p>AI drafts replies to booking changes and common questions in your inbox. Staff approve each one, and patient data stays in your systems.</p><dl><div><dt>Measure</dt><dd>Staff time per enquiry</dd></div><div><dt>Guardrail</dt><dd>Nothing clinical answered without a person</dd></div></dl></article>
+        <article id="ex-product"><p class="tag">Software products</p><h3>An AI feature inside your app</h3><p>We build a feature your users see, such as summaries, search or an assistant, behind a flag, with your engineers reviewing every merge.</p><dl><div><dt>Measure</dt><dd>Feature use and task completion against a control group</dd></div><div><dt>Guardrail</dt><dd>Quality score on a fixed test set before each release</dd></div></dl></article>
         <article id="ex-knowledge"><p class="tag">Internal knowledge</p><h3>Answers from your own documents</h3><p>A search assistant answers staff questions from your documents, links its sources and respects who is allowed to see what.</p><dl><div><dt>Measure</dt><dd>Share of answers rated correct on a test set</dd></div><div><dt>Guardrail</dt><dd>Every answer cites a document the user can open</dd></div></dl></article>
       </div>
     </div>
@@ -358,7 +338,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
 <section class="sec alt" id="engage" aria-labelledby="engage-title">
   <div class="wrap">
     <div class="sec-head">
-      {kicker("05", "Ways to work")}
+      {kicker("04", "Ways to work")}
       <h2 id="engage-title">Start small. <em>Grow when it pays.</em></h2>
     </div>
     <div class="models">
@@ -372,7 +352,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
 <section class="sec" id="faq" aria-labelledby="faq-title">
   <div class="wrap faq-grid">
     <div class="sec-head">
-      {kicker("06", "Questions")}
+      {kicker("05", "Questions")}
       <h2 id="faq-title">Straight <em>answers.</em></h2>
     </div>
     <div class="faq-list">
@@ -392,7 +372,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
   {photo("night-office", cls="contact-bg")}
   <div class="wrap contact-grid">
     <div>
-      {kicker("07", "Start a project")}
+      {kicker("06", "Start a project")}
       <h2 id="contact-title">Find your <em>first AI win.</em></h2>
       <p class="lede">Tell us the work you’d like AI to take on, or the number you want to move.</p>
       <ol class="next">
@@ -433,7 +413,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <div class="status" id="form-status" role="status" aria-live="polite"></div>
       <div class="form-foot">
         <button class="btn btn-accent" type="submit">Send request</button>
-        <small>{ico("shield", "ico ico-sm")}We use these details only to reply to you. No mailing lists, never shared. <a href="privacy.html">Privacy notice</a>.</small>
+        <small>{ico("shield", "ico ico-sm")}We use these details only to reply to you. No mailing lists, never shared. Details in our <a href="privacy.html">privacy notice</a></small>
       </div>
     </form>
   </div>
@@ -494,6 +474,15 @@ f"""<section class="sec legal" aria-labelledby="page-title">
     <p>We build a test set from your real cases and score every release against it, including a held-back comparison with how the work is done today. We test for wrong answers, bias where it matters, prompt injection and data leaking between users, using the OWASP Top 10 for LLM applications as a checklist. Search assistants only show users documents they are already allowed to see, and cite their sources.</p>
     <h2>Regulated sectors: what we do and don’t do</h2>
     <p>Health, financial services and the public sector come with their own rules, such as UK and EU GDPR special-category data, the UAE PDPL, HIPAA, FCA and MAS expectations, and public procurement and accessibility law. We design systems to the rules you tell us apply, keep people approving every decision that matters, and produce the documentation your compliance team and auditors ask for. We don’t give legal advice, we don’t claim compliance on your behalf, and we tell you plainly when a requirement is outside what we can deliver.</p>
+    <p>Examples of what we raise in the first call, so the pilot is designed around them from day one:</p>
+    <ul class="rules">
+      <li><b>UK lenders and fintechs:</b> FCA Consumer Duty, UK GDPR rules on automated decisions, and model documentation your auditors can follow.</li>
+      <li><b>US banks and credit unions:</b> GLBA safeguards, NCUA or bank-regulator expectations, and explainable reasons for any credit decision.</li>
+      <li><b>UAE healthcare:</b> the UAE PDPL, health-data rules that generally keep patient data in the country, and DHA requirements in Dubai.</li>
+      <li><b>UK clinics:</b> health data as special-category data under UK GDPR, and the NHS Data Security and Protection Toolkit if you do NHS work.</li>
+      <li><b>Japan:</b> the APPI, including rules on sending personal data abroad.</li>
+      <li><b>Public sector in the EU:</b> public procurement rules, accessibility law (WCAG), public access to records, and EU-only hosting.</li>
+    </ul>
     <h2>Handover and no lock-in</h2>
     <p>The code lives in your repository from the first day, the infrastructure is defined as code, and the tests run automatically on every change. You get a runbook and a walkthrough with your team. Everything we build is yours.</p>
     <h2>Paperwork</h2>

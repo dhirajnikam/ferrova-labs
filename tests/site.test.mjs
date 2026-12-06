@@ -70,7 +70,7 @@ describe("pages and links", () => {
       const nav = html.match(new RegExp(`<nav class="${cls}"[^>]*>([\\s\\S]*?)<\\/nav>`))[1];
       assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["#services", "#example", "#engage", "#faq", "#contact"], cls);
     }
-    for (const id of ["services", "foundations", "approach", "example", "engage", "faq", "contact", "contact-form"]) assert.match(html, new RegExp(`id="${id}"`), id);
+    for (const id of ["services", "approach", "example", "engage", "faq", "contact", "contact-form"]) assert.match(html, new RegExp(`id="${id}"`), id);
     const lost = await (await fetch(`${base}/404.html`)).text();
     assert.match(lost, /href="index\.html#contact"/, "404 links back into the page");
   });

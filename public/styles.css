@@ -1,7 +1,7 @@
 /* Teravon Labs: one-page site. Editorial look: warm stone paper, slate ink, logo orange as the only accent. */
 :root {
   --stone: #EEEBE4; --stone-2: #E5E1D8; --card: #F8F6F1;
-  --ink: #182024; --body: #2E363A; --muted: #575E62;
+  --ink: #182024; --body: #2E363A; --muted: #4B5256;
   --line: rgba(24, 32, 36, 0.14); --line-strong: rgba(24, 32, 36, 0.32);
   --dark: #12181B; --dark-2: #1B2327; --on-dark: #EEEBE4; --on-dark-muted: #A7AEB0; --line-d: rgba(238, 235, 228, 0.14);
   --accent: #FF5A1F; --accent-ink: #B33A0E; --accent-d: #FF8152;
@@ -409,3 +409,15 @@ p { margin: 0; }
 .also article { scroll-margin-top: 110px; }
 .trust-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 @media (max-width: 760px) { .pick { padding: 20px; } .pick ul { grid-template-columns: 1fr; } .pick li:nth-last-child(2) a { border-bottom: 1px solid var(--line); } .pick-h { font-size: 22px; } }
+
+/* round 7: sector rules list on security page */
+.legal .rules { display: grid; gap: 10px; margin: 8px 0 28px; padding-left: 20px; max-width: 70ch; }
+.legal .rules li { color: var(--body); }
+#services .frameworks { border-top-color: var(--line); margin-top: 32px; }
+#services .frameworks li, #services .frameworks.tools li { color: var(--ink); border-color: var(--line); }
+#services .note-d { color: var(--muted); }
+#services .tech { margin-top: 48px; }
+#services .tech { border-top-color: var(--line); }
+#services .tech summary { color: var(--muted); }
+#services .tech summary::after, #services .tech summary:hover { color: var(--ink); }
+#services .tech { margin-top: 0; border-top: 0; }
