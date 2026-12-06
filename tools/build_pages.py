@@ -121,7 +121,7 @@ SERVICE_NAMES = {c[0]: c[1] for c in CAPS}
 
 LD = '<script type="application/ld+json">' + json.dumps({
     "@context": "https://schema.org", "@type": "ProfessionalService", "name": f"{BRAND} Labs", "url": SITE_URL,
-    "logo": SITE_URL + "favicon.svg",
+    "logo": SITE_URL + "icon-512.png", "image": SITE_URL + "og.png",
     "description": "AI services company: AI agents and generative AI, machine learning, AI governance and compliance, data engineering, software development, and cloud and DevOps.",
     "knowsAbout": [c[1] for c in CAPS], **({"email": CONTACT_EMAIL} if CONTACT_EMAIL else {}),
 }) + "</script>"
@@ -141,13 +141,21 @@ def page(file, title, desc, body, home=True):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE_URL}">
-<meta property="og:image" content="{SITE_URL}img/hero-dev-2000.webp">
+<meta property="og:image" content="{SITE_URL}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{BRAND} Labs: AI that moves your numbers.">
 <meta name="twitter:card" content="summary_large_image">
 {LD if home else ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+{f'<link rel="canonical" href="{SITE_URL}">' if home else '<meta name="robots" content="noindex">'}
+<link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text summary for AI assistants">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -350,25 +358,53 @@ f"""<section class="hero lost" aria-labelledby="page-title">
 </section>""", home=False)
 
 # ---------- llms.txt (llmstxt.org format: a plain summary for AI assistants and crawlers) ----------
+U = SITE_URL + "index.html"
+def bullets(items): return "\n".join(f"- {t}" for t in items)
 llms = f"""# {BRAND} Labs
 
 > {BRAND} Labs is an AI services company. We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as the EU AI Act. Every engagement is tied to a business metric agreed at the start.
 
-We sell services, not software products. We recommend starting with a fixed-scope pilot on one workflow that ends in a go or no-go decision, then move to a project or a dedicated team.
+Key facts:
+
+- We sell services (consulting and engineering), not software products or licences.
+- The recommended first step is a fixed-scope pilot on one workflow, scored on the client's real data, ending in a go or no-go decision.
+- After a pilot, clients continue with a fixed-milestone project or a dedicated team billed month to month.
+- We work on AWS, Azure and Google Cloud, and align to the EU AI Act, ISO/IEC 42001, ISO/IEC 27001, NIST AI RMF, GDPR and the OWASP Top 10 for LLM applications. Aligning to a framework is not a certification.
+- Contact is through the form on the website; an engineer replies within one business day.
 
 ## Services
 
-""" + "\n".join(f"- [{name}](index.html#{cid}): {what} Measured by: {measure}." for cid, name, _, what, measure, _u, _p in CAPS) + f"""
+""" + "\n".join(f"- [{name}]({U}#{cid}): {what} Typical work: {'; '.join(t for t, _d in uses)}. Measured by: {measure}." for cid, name, _, what, measure, uses, _p in CAPS) + f"""
 
 ## How we work
 
-- [Approach](index.html#approach): measured pilots (find, prove, scale), with safeguards for data, testing and human oversight.
-- [Ways to work](index.html#engage): pilot, project or dedicated team.
+- [Approach]({U}#approach): three steps. Find: pick one workflow, measure it today and agree the number it has to move. Prove: a working system on real data, scored against that number, ending in go or no-go. Scale: production on solid data and cloud foundations, with impact reported monthly.
+- [Safeguards]({U}#approach): access controls, logging and hosting chosen with the client's security team; test sets built from real cases and run on every change; human approvals wherever a mistake would matter.
+- [Foundations]({U}#foundations): AI is built on software, cloud and data layers, with governance across all of them.
+
+## Ways to work
+
+- [Pilot]({U}#engage): fixed scope, proves one AI use case on the client's own data, ends in go or no-go. Recommended first step.
+- [Project]({U}#engage): a system taken from specification to launch on fixed milestones (AI, data platform, app or cloud migration).
+- [Dedicated team]({U}#engage): AI, data, cloud and software engineers working inside the client's team, month to month.
 
 ## Contact
 
-- [Start a project](index.html#contact): describe the work you want AI to take on; an engineer replies within one business day.
+- [Start a project]({U}#contact): describe the work you want AI to take on, or the number you want to move. An engineer, not a salesperson, replies within one business day with questions and, if it fits, a pilot proposal (metric, data needed, cost and timeline).
+
+## Optional
+
+- [Home page]({SITE_URL}): the full website; everything lives on one page.
 """
 with open(os.path.join(OUT, "llms.txt"), "w") as f:
     f.write(llms)
+
+# ---------- crawler and install files ----------
+with open(os.path.join(OUT, "robots.txt"), "w") as f:
+    f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
+with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
+    f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE_URL}</loc></url>\n</urlset>\n')
+with open(os.path.join(OUT, "site.webmanifest"), "w") as f:
+    json.dump({"name": f"{BRAND} Labs", "short_name": BRAND, "start_url": ".", "display": "browser", "background_color": "#EEEBE4", "theme_color": "#EEEBE4",
+               "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, f, indent=2)
 print("ok")

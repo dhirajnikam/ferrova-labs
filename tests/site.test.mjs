@@ -110,8 +110,22 @@ describe("pages and links", () => {
     assert.match(r.headers.get("content-type"), /text\/plain/);
     const txt = await r.text();
     assert.match(txt, /^# Teravon Labs\n\n> /, "llmstxt.org format: H1 then a summary blockquote");
-    for (const id of [...SOLUTIONS, "approach", "engage", "contact"]) assert.ok(txt.includes(`(index.html#${id})`), `llms.txt missing #${id}`);
+    for (const id of [...SOLUTIONS, "approach", "engage", "contact"]) assert.ok(txt.includes(`index.html#${id})`), `llms.txt missing #${id}`);
     assert.doesNotMatch(txt, /most famous|world'?s best|#1|number one|leading|certified/i, "no unverifiable claims");
+  });
+
+  test("icons, social card and crawler files exist and every page links them", async () => {
+    for (const [f, type] of [["favicon.ico", /icon/], ["favicon.svg", /svg/], ["apple-touch-icon.png", /png/], ["icon-192.png", /png/], ["icon-512.png", /png/], ["og.png", /png/], ["robots.txt", /text\/plain/], ["sitemap.xml", /xml/], ["site.webmanifest", /manifest/]]) {
+      const r = await fetch(`${base}/${f}`);
+      assert.equal(r.status, 200, f);
+      assert.match(r.headers.get("content-type"), type, f);
+    }
+    for (const p of PAGES) {
+      const html = await (await fetch(`${base}/${p}`)).text();
+      for (const href of ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest"]) assert.ok(html.includes(`href="${href}"`), `${p} missing ${href}`);
+      assert.match(html, /og:image" content="https:\/\/[^"]+\/og\.png"/, p);
+    }
+    for (const icon of JSON.parse(await (await fetch(`${base}/site.webmanifest`)).text()).icons) assert.equal((await fetch(`${base}/${icon.src}`)).status, 200, icon.src);
   });
 
   test("the old name and product pages are gone", async () => {
