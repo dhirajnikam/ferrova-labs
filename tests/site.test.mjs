@@ -122,7 +122,7 @@ describe("pages and links", () => {
     }
     for (const p of PAGES) {
       const html = await (await fetch(`${base}/${p}`)).text();
-      for (const href of ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest"]) assert.ok(html.includes(`href="${href}"`), `${p} missing ${href}`);
+      for (const href of ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest"]) assert.ok(html.includes(`href="${href}?v=2"`), `${p} missing ${href}`);
       assert.match(html, /og:image" content="https:\/\/[^"]+\/og\.png"/, p);
     }
     for (const icon of JSON.parse(await (await fetch(`${base}/site.webmanifest`)).text()).icons) assert.equal((await fetch(`${base}/${icon.src}`)).status, 200, icon.src);
