@@ -27,7 +27,7 @@ if (form) {
   for (const name of ["service", "engagement"]) prefill(name, params.get(name));
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href="#contact"][data-engagement]');
-    if (a) { prefill("service", a.dataset.service || "unsure"); prefill("engagement", a.dataset.engagement); if (a.dataset.msg && !form.elements.message.value) form.elements.message.value = a.dataset.msg; }
+    if (a) { prefill("service", a.dataset.service || "unsure"); prefill("engagement", a.dataset.engagement); }
   });
 
   const statusEl = document.getElementById("form-status");

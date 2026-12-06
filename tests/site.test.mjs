@@ -64,13 +64,13 @@ describe("pages and links", () => {
   const SOLUTIONS = ["ai", "ml", "compliance", "data", "software", "cloud"];
 
   test("it is one page: navigation jumps to sections, and only the 404 page is separate", async () => {
-    assert.deepEqual([...PAGES].sort(), ["404.html", "factsheet.html", "index.html", "privacy.html", "sample-report.html", "security.html"]);
+    assert.deepEqual([...PAGES].sort(), ["404.html", "index.html"]);
     const html = await (await fetch(`${base}/index.html`)).text();
     for (const cls of ["nav", "menu-panel"]) {
       const nav = html.match(new RegExp(`<nav class="${cls}"[^>]*>([\\s\\S]*?)<\\/nav>`))[1];
-      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["#services", "#example", "#engage", "#faq", "#contact"], cls);
+      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["#services", "#approach", "#engage", "#contact"], cls);
     }
-    for (const id of ["services", "approach", "example", "engage", "faq", "contact", "contact-form"]) assert.match(html, new RegExp(`id="${id}"`), id);
+    for (const id of ["services", "foundations", "approach", "engage", "contact", "contact-form"]) assert.match(html, new RegExp(`id="${id}"`), id);
     const lost = await (await fetch(`${base}/404.html`)).text();
     assert.match(lost, /href="index\.html#contact"/, "404 links back into the page");
   });
@@ -79,7 +79,7 @@ describe("pages and links", () => {
     const html = await (await fetch(`${base}/index.html`)).text();
     const rows = [...html.matchAll(/<details class="svc" id="([\w-]+)"[^>]*>([\s\S]*?)<\/details>/g)];
     assert.deepEqual(rows.map(m => m[1]), SOLUTIONS);
-    assert.match(rows[0][0], /<details class="svc" id="ai">/, "service rows start closed");
+    assert.match(rows[0][0], /<details class="svc" id="ai" open>/, "first service starts open");
     for (const [, id, row] of rows) {
       assert.equal(row.match(/<li><b>/g)?.length, 3, `${id}: three use cases`);
       assert.equal(row.match(/<ul class="gets">[\s\S]*?<\/ul>/)?.[0].match(/<li>/g)?.length, 4, `${id}: four deliverables`);
@@ -270,7 +270,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     await page.open(`${base}/index.html`);
     await page.js(`document.querySelector('a[data-service="cloud"]').click(); true`);
     assert.deepEqual(await page.js(`[document.getElementById("f-service").value, document.getElementById("f-engagement").value]`), ["cloud", "pilot"]);
-    await page.js(`location.hash = "#ml"; true`);
+    await page.js(`document.querySelector('.index a[href="#ml"]').click(); true`);
     await page.sleep(200);
     assert.equal(await page.js(`document.getElementById("ml").open`), true);
   });
