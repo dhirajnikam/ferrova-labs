@@ -307,3 +307,67 @@ p { margin: 0; }
   .senses div { grid-template-columns: 1fr; gap: 2px; }
   #about .trust { margin-top: 56px; }
 }
+
+/* hero trust line */
+.proof { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; font-size: 14px; color: var(--muted); }
+.proof li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.4; }
+.proof .ico { color: var(--ok-ink); margin-top: 1px; }
+
+/* industries */
+.inds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@supports not (grid-template-rows: subgrid) { .ind { grid-row: auto; grid-template-rows: auto auto 1fr auto; } }
+.ind { display: grid; grid-row: span 4; grid-template-rows: subgrid; gap: 14px; padding: 32px 28px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-surface); transition: border-color .15s, transform .15s; }
+.ind:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.ind .tag { font: 400 12px var(--mono); color: var(--accent-ink); }
+.ind h3 { font: 300 28px/1.1 var(--serif); letter-spacing: -0.02em; }
+.ind ul { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 10px; align-content: start; }
+.ind li { padding-left: 16px; border-left: 2px solid var(--accent); font-size: 15px; line-height: 1.45; color: var(--muted); }
+.ind .link { justify-self: start; }
+
+/* what a pilot includes */
+.includes { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; margin-top: 20px; padding: 40px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-surface); }
+.includes > div { display: grid; gap: 16px; align-content: start; justify-items: start; }
+.includes h3 { font: 300 36px/1.05 var(--serif); letter-spacing: -0.02em; }
+.includes p { color: var(--muted); }
+.includes .gets { columns: 2; column-gap: 32px; }
+.includes .gets li { break-inside: avoid; }
+.includes .gets li:last-child { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+
+/* FAQ */
+.faq-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; align-items: start; }
+.faq-grid .sec-head { position: sticky; top: 104px; margin: 0; }
+.faq { border-top: 1px solid var(--line-strong); }
+.qa { border-bottom: 1px solid var(--line-strong); }
+.qa summary { list-style: none; display: grid; grid-template-columns: 1fr 40px; gap: 24px; align-items: center; padding: 22px 0; cursor: pointer; font: 400 22px/1.3 var(--serif); color: var(--ink); }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary:hover { color: var(--accent-ink); }
+.qa .pm { margin-top: 0; }
+.qa p { padding: 0 64px 24px 0; color: var(--muted); max-width: 64ch; animation: open .3s ease; }
+.svc .pm, .qa .pm { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-strong); transition: background .2s, border-color .2s; }
+.qa .pm::before, .qa .pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); transition: transform .2s; }
+.qa .pm::after { transform: translate(-50%, -50%) rotate(90deg); }
+.qa[open] .pm { background: var(--ink); border-color: var(--ink); }
+.qa[open] .pm::before, .qa[open] .pm::after { background: var(--stone); }
+.qa[open] .pm::after { transform: translate(-50%, -50%) rotate(0); }
+
+/* mobile call-to-action bar */
+.mcta { display: none; }
+@media (max-width: 760px) {
+  .mcta { display: flex; position: fixed; left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 30; box-shadow: 0 12px 30px -8px rgba(20, 24, 56, .55); transition: transform .25s, opacity .25s; }
+  .mcta.away { transform: translateY(150%); opacity: 0; pointer-events: none; }
+  .foot { padding-bottom: 104px; }
+}
+
+@media (max-width: 1060px) {
+  .inds { grid-template-columns: 1fr 1fr; }
+  .includes, .faq-grid { grid-template-columns: 1fr; gap: 32px; }
+  .faq-grid .sec-head { position: static; }
+}
+@media (max-width: 760px) {
+  .proof { grid-template-columns: 1fr; }
+  .inds { grid-template-columns: 1fr; }
+  .includes { padding: 28px 24px; }
+  .includes .gets { columns: 1; }
+  .qa summary { font-size: 19px; gap: 16px; }
+  .qa p { padding-right: 0; }
+}

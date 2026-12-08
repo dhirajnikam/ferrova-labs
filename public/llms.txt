@@ -28,11 +28,31 @@ Key facts:
 - [Safeguards](https://samadhanai.in/index.html#approach): access controls, logging and hosting chosen with the client's security team; test sets built from real cases and run on every change; human approvals wherever a mistake would matter.
 - [Foundations](https://samadhanai.in/index.html#foundations): AI is built on software, cloud and data layers, with governance across all of them.
 
+## Industries
+
+- [Banking, NBFC & insurance](https://samadhanai.in/index.html#industries): KYC and loan documents read and checked; Fraud and unusual activity flagged early; AI controls mapped to RBI’s FREE-AI framework.
+- [Manufacturing](https://samadhanai.in/index.html#industries): Demand and inventory forecasts by plant and SKU; Maintenance predicted from machine data; Quality checks from line-camera images.
+- [Retail & D2C](https://samadhanai.in/index.html#industries): Support agents on chat, email and WhatsApp, in Indian languages; Store and SKU demand forecasting; Product listings written and checked at scale.
+- [Healthcare & diagnostics](https://samadhanai.in/index.html#industries): Claims and TPA paperwork turned into clean data; Patient questions answered from approved content; Health data handled under the DPDP Act.
+- [Logistics & supply chain](https://samadhanai.in/index.html#industries): Invoices, e-way bills and delivery proofs read into your ERP; Arrival-time and volume forecasts; Exceptions flagged before customers call.
+- [SaaS & startups](https://samadhanai.in/index.html#industries): LLM features built into your product; Evaluations and guardrails before launch; Cloud and GPU spend kept in check.
+
 ## Ways to work
 
 - [Pilot](https://samadhanai.in/index.html#engage): fixed scope, proves one AI use case on the client's own data, ends in go or no-go. Recommended first step.
 - [Project](https://samadhanai.in/index.html#engage): a system taken from specification to launch on fixed milestones (AI, data platform, app or cloud migration).
 - [Dedicated team](https://samadhanai.in/index.html#engage): AI, data, cloud and software engineers working inside the client's team, month to month.
+
+## Frequently asked questions
+
+- [How much does a pilot cost?](https://samadhanai.in/index.html#faq) It depends on the workflow and the data involved, so we don’t publish a rate card. Your proposal states a fixed scope, cost and timeline before any work starts, and nothing beyond it is billed without your approval.
+- [How long does it take?](https://samadhanai.in/index.html#faq) A pilot covers one workflow, so it is measured in weeks, not quarters. The example scorecard above reaches a decision in week six; your proposal fixes the exact dates.
+- [Do we need clean data, or a lot of it?](https://samadhanai.in/index.html#faq) No. We start with the data you have and measure its quality in the first weeks. If it isn’t good enough, you learn that early, along with what it would take to fix.
+- [Where does our data go?](https://samadhanai.in/index.html#faq) Where your security team agrees. We can work in your own cloud account or in Indian regions such as Mumbai or Hyderabad, and only the people on the project get access. We sign your NDA before you share any data.
+- [Who owns what you build?](https://samadhanai.in/index.html#faq) You do. The code, models trained on your data, prompts and documentation are handed over to your team at the end of the engagement.
+- [What if the pilot misses the number?](https://samadhanai.in/index.html#faq) Then you get a clear no-go, with the reasons and what would have to change, before you spend on a full build. That is why we start small.
+- [Do you work with startups and smaller teams?](https://samadhanai.in/index.html#faq) Yes. A pilot on one workflow suits a ten-person startup as well as an enterprise team.
+- [Which languages can the AI work in?](https://samadhanai.in/index.html#faq) English, Hindi, Marathi, Tamil and other Indian languages, for chat, documents and search.
 
 ## Contact
 

@@ -68,9 +68,9 @@ describe("pages and links", () => {
     const html = await (await fetch(`${base}/index.html`)).text();
     for (const cls of ["nav", "menu-panel"]) {
       const nav = html.match(new RegExp(`<nav class="${cls}"[^>]*>([\\s\\S]*?)<\\/nav>`))[1];
-      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["#about", "#services", "#approach", "#engage", "#contact"], cls);
+      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["#services", "#industries", "#approach", "#engage", "#faq", "#contact"], cls);
     }
-    for (const id of ["services", "foundations", "approach", "engage", "contact", "contact-form"]) assert.match(html, new RegExp(`id="${id}"`), id);
+    for (const id of ["services", "industries", "foundations", "approach", "engage", "faq", "about", "contact", "contact-form"]) assert.match(html, new RegExp(`id="${id}"`), id);
     const lost = await (await fetch(`${base}/404.html`)).text();
     assert.match(lost, /href="index\.html#contact"/, "404 links back into the page");
   });
@@ -90,6 +90,23 @@ describe("pages and links", () => {
     assert.doesNotMatch(html, /SalesBot/, "pure services: no products");
     assert.doesNotMatch(html, /most clients|our clients|trusted by|#\d{4}/i, "no claims about clients we cannot show, no mock data");
     assert.doesNotMatch(html.replace(/<[^>]*>/g, " "), /\d+\s?%/, "no unproven percentage claims in visible text");
+  });
+
+  test("buyers see industries, pilot contents and answers before the form, and the name story sits last", async () => {
+    const html = await (await fetch(`${base}/index.html`)).text();
+    const at = id => html.indexOf(`id="${id}"`);
+    assert.ok(at("services") < at("industries") && at("engage") < at("faq") && at("faq") < at("about") && at("about") < at("contact"), "section order");
+    const cards = [...html.matchAll(/<article class="ind">([\s\S]*?)<\/article>/g)];
+    assert.equal(cards.length, 6, "six industries");
+    for (const [card] of cards) {
+      assert.equal(card.match(/<li>/g)?.length, 3, "three starting points per industry");
+      assert.match(card, /href="#contact" data-service="(ai|ml|compliance|data|software|cloud)" data-engagement="pilot"/, "industry links prefill a real service");
+    }
+    assert.equal(html.match(/<details class="qa"/g)?.length, html.match(/"@type": "Question"/g)?.length, "every FAQ is in the FAQPage data");
+    const faq = JSON.parse(html.match(/<script type="application\/ld\+json">(\{"@context": "https:\/\/schema.org", "@type": "FAQPage"[\s\S]*?)<\/script>/)[1]);
+    assert.ok(faq.mainEntity.length >= 6 && faq.mainEntity.every(q => q.name.endsWith("?") && q.acceptedAnswer.text.length > 40));
+    assert.match(html, /class="includes"[\s\S]*?<ul class="gets">(\s*<li>[\s\S]*?<\/li>){6}/, "pilot contents listed");
+    assert.match(html, /<ul class="proof"/, "hero trust line");
   });
 
   test("every image exists, has alt text and a responsive srcset", async () => {
@@ -271,6 +288,20 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.equal(await page.js(`document.querySelector(".menu").open`), true);
     await page.js(`document.querySelector('.menu-panel a[href="#services"]').dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }))`);
     assert.equal(await page.js(`document.querySelector(".menu").open`), false);
+  });
+
+  test("on phones the call-to-action bar hides over the hero buttons and the form, shows in between, and prefills a pilot", async () => {
+    await page.viewport(390, 844);
+    await page.open(`${base}/index.html`);
+    const away = async y => { await page.js(`scrollTo({ top: ${y}, behavior: "instant" }); true`); await page.sleep(300); return page.js(`document.querySelector(".mcta").classList.contains("away")`); };
+    assert.equal(await away(0), true, "hidden while hero buttons show");
+    assert.equal(await away(`document.getElementById("industries").getBoundingClientRect().top + scrollY`), false, "shown mid-page");
+    assert.equal(await away(`document.getElementById("contact-form").getBoundingClientRect().top + scrollY`), true, "hidden over the form");
+    await page.js(`document.getElementById("f-engagement").value = "team"; document.querySelector(".mcta").click(); true`);
+    assert.equal(await page.js(`document.getElementById("f-engagement").value`), "pilot");
+    await page.viewport(1440, 900);
+    await page.open(`${base}/index.html`);
+    assert.equal(await page.js(`getComputedStyle(document.querySelector(".mcta")).display`), "none", "no bar on desktop");
   });
 
   test("contact links prefill the form", async () => {

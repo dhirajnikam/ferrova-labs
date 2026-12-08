@@ -47,7 +47,11 @@ BRAND = "Samadhan"
 SITE_URL = "https://samadhanai.in/"
 # ponytail: until there is a form backend, the static site hands submissions to the visitor's email app.
 CONTACT_EMAIL = "info@samadhanai.in"  # empty = form shows the preview notice on static hosting
-NAV = [("#about", "About"), ("#services", "Services"), ("#approach", "Approach"), ("#engage", "Ways to work")]
+# ponytail: static hosting has no server. Set a form service URL that accepts JSON POSTs (Formspree, Getform, a serverless function)
+# and enquiries arrive directly; empty = the form opens the visitor's email app, which loses webmail and phone users.
+FORM_ENDPOINT = ""
+NAV = [("#services", "Services"), ("#industries", "Industries"), ("#approach", "Approach"), ("#engage", "Ways to work"), ("#faq", "FAQ")]
+CTA = "Get your pilot plan"
 
 # Logo: a rounded S for Samadhan ("solution"), completed by a saffron dot: the bindu, the point where the problem resolves.
 MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 10H17a6 6 0 0 0-6 6v2a6 6 0 0 0 6 6h14a6 6 0 0 1 6 6v2a6 6 0 0 1-6 6H11" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38.5" cy="10" r="4" fill="#F28C1E"/></svg>'
@@ -127,6 +131,35 @@ LD = '<script type="application/ld+json">' + json.dumps({
     "knowsAbout": [c[1] for c in CAPS], **({"email": CONTACT_EMAIL} if CONTACT_EMAIL else {}), "areaServed": "IN", "address": {"@type": "PostalAddress", "addressCountry": "IN"},
 }) + "</script>"
 
+# Hero trust line: every item restates a commitment already made elsewhere on the page.
+PROOF = ["Fixed scope, agreed before we start", "Go or no-go on your own numbers", "Data hosted in India when it must stay here", "An engineer replies within one business day"]
+
+# ---------- industries: name, service to prefill, starting points (capabilities, not client claims) ----------
+INDUSTRIES = [
+  ("Banking, NBFC & insurance", "ai", ["KYC and loan documents read and checked", "Fraud and unusual activity flagged early", "AI controls mapped to RBI’s FREE-AI framework"]),
+  ("Manufacturing", "ml", ["Demand and inventory forecasts by plant and SKU", "Maintenance predicted from machine data", "Quality checks from line-camera images"]),
+  ("Retail & D2C", "ai", ["Support agents on chat, email and WhatsApp, in Indian languages", "Store and SKU demand forecasting", "Product listings written and checked at scale"]),
+  ("Healthcare & diagnostics", "ai", ["Claims and TPA paperwork turned into clean data", "Patient questions answered from approved content", "Health data handled under the DPDP Act"]),
+  ("Logistics & supply chain", "ml", ["Invoices, e-way bills and delivery proofs read into your ERP", "Arrival-time and volume forecasts", "Exceptions flagged before customers call"]),
+  ("SaaS & startups", "software", ["LLM features built into your product", "Evaluations and guardrails before launch", "Cloud and GPU spend kept in check"]),
+]
+
+# ---------- FAQ: the questions a buyer asks before sending the form ----------
+FAQ = [
+  ("How much does a pilot cost?", "It depends on the workflow and the data involved, so we don’t publish a rate card. Your proposal states a fixed scope, cost and timeline before any work starts, and nothing beyond it is billed without your approval."),
+  ("How long does it take?", "A pilot covers one workflow, so it is measured in weeks, not quarters. The example scorecard above reaches a decision in week six; your proposal fixes the exact dates."),
+  ("Do we need clean data, or a lot of it?", "No. We start with the data you have and measure its quality in the first weeks. If it isn’t good enough, you learn that early, along with what it would take to fix."),
+  # OWNER: confirm the NDA sentence before this goes live.
+  ("Where does our data go?", "Where your security team agrees. We can work in your own cloud account or in Indian regions such as Mumbai or Hyderabad, and only the people on the project get access. We sign your NDA before you share any data."),
+  # OWNER: confirm the ownership terms before this goes live.
+  ("Who owns what you build?", "You do. The code, models trained on your data, prompts and documentation are handed over to your team at the end of the engagement."),
+  ("What if the pilot misses the number?", "Then you get a clear no-go, with the reasons and what would have to change, before you spend on a full build. That is why we start small."),
+  ("Do you work with startups and smaller teams?", "Yes. A pilot on one workflow suits a ten-person startup as well as an enterprise team."),
+  ("Which languages can the AI work in?", "English, Hindi, Marathi, Tamil and other Indian languages, for chat, documents and search."),
+]
+FAQ_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}) + "</script>"
+
 def page(file, title, desc, body, home=True):
     foot_p = "" if home else "index.html"
     html = f"""<!DOCTYPE html>
@@ -147,7 +180,7 @@ def page(file, title, desc, body, home=True):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{BRAND} AI, an AI services agency from India: Your problem. Our samadhan.">
 <meta name="twitter:card" content="summary_large_image">
-{LD if home else ""}
+{LD + FAQ_LD if home else ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
@@ -169,10 +202,11 @@ def page(file, title, desc, body, home=True):
 <footer class="foot">
   <div class="wrap foot-row">
     <a class="brand" href="{foot_p or '#top'}" aria-label="{BRAND} AI home">{MARK}{WORDMARK}</a>
-    <nav aria-label="Footer">{"".join(f'<a href="{foot_p}{h}">{t}</a>' for h, t in NAV)}<a href="{foot_p}#contact">Contact</a></nav>
+    <nav aria-label="Footer">{"".join(f'<a href="{foot_p}{h}">{t}</a>' for h, t in NAV)}<a href="{foot_p}#about">About</a><a href="{foot_p}#contact">Contact</a></nav>
     <p><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> · © <span id="year">2026</span> {BRAND} AI, India · <span lang="hi">समाधान</span> means solution · Photography via Unsplash</p>
   </div>
 </footer>
+{f'<a class="mcta btn btn-accent" href="#contact" data-engagement="pilot">{CTA} {ico("arrow", "ico ico-sm")}</a>' if home else ""}
 <script src="site.js" defer></script>
 </body>
 </html>"""
@@ -205,7 +239,8 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Your problem. <em>Our samadhan.</em></h1>
       <div class="hero-side">
         <p class="lede"><b>Samadhan</b> means solution. We are an AI services agency that builds AI that moves your numbers: agents, machine learning, and the data, cloud and software they run on, proven on your own data before you scale.</p>
-        <div class="actions">{to_contact("Plan a pilot", cls="btn btn-accent")}<a href="#services" class="btn btn-line">Our services</a></div>
+        <div class="actions">{to_contact(CTA, cls="btn btn-accent")}<a href="#industries" class="btn btn-line">See it in your industry</a></div>
+        <ul class="proof" aria-label="How we work">{"".join(f'<li>{ico("check", "ico ico-sm")}{t}</li>' for t in PROOF)}</ul>
       </div>
     </div>
     <figure class="hero-fig">
@@ -224,39 +259,25 @@ f"""<section class="hero" aria-labelledby="hero-title">
   </div>
 </section>
 
-<section class="sec alt" id="about" aria-labelledby="about-title">
-  <div class="wrap">
-    <div class="name-grid">
-      <div>
-        {kicker("01", "The name")}
-        <p class="deva" lang="hi">समाधान</p>
-        <p class="say">sa·maa·dhaan · noun</p>
-      </div>
-      <div>
-        <h2 id="about-title">Named for <em>the answer.</em></h2>
-        <dl class="senses">
-          <div><dt>Hindi</dt><dd>A solution: the answer that settles a problem.</dd></div>
-          <div><dt>Marathi</dt><dd>Also contentment: the calm that comes when something is properly resolved.</dd></div>
-          <div><dt>Sanskrit root</dt><dd><i>sam + ā + dhā</i>, to put together: every piece placed where it belongs.</dd></div>
-        </dl>
-      </div>
-    </div>
-    <div class="trust">
-      <div>{ico("flow")}<h3>Problem first</h3><p>We start from your workflow and the number it has to move, not from a model we want to sell.</p></div>
-      <div>{ico("check")}<h3>Solved means running</h3><p>A demo is not a samadhan. Done means live on your data, measured, and handed over.</p></div>
-      <div>{ico("users")}<h3>Settled, not just shipped</h3><p>Documentation, training and support after launch, until your team runs it with confidence.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <div class="sec-head">
-      {kicker("02", "Services")}
+      {kicker("01", "Services")}
       <h2 id="services-title">Six services. <em>One measure: impact.</em></h2>
       <p class="lede">AI first, with the data, cloud, software and compliance work that makes it last. Each one is tied to a number we track with you.</p>
     </div>
     <div class="svc-list">{svc_rows}</div>
+  </div>
+</section>
+
+<section class="sec alt" id="industries" aria-labelledby="ind-title">
+  <div class="wrap">
+    <div class="sec-head">
+      {kicker("02", "Industries")}
+      <h2 id="ind-title">Where AI pays off <em>in your business.</em></h2>
+      <p class="lede">Common starting points we build for. Each one can become a pilot, with the number it has to move agreed up front.</p>
+    </div>
+    <div class="inds">{"".join(f'<article class="ind"><p class="tag">{i + 1:02}</p><h3>{esc(name)}</h3><ul>' + "".join(f"<li>{t}</li>" for t in items) + f'</ul>{to_contact("Discuss your use case", sid)}</article>' for i, (name, sid, items) in enumerate(INDUSTRIES))}</div>
   </div>
 </section>
 
@@ -319,6 +340,46 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <article class="model"><p class="tag">Fixed milestones</p><h3>Project</h3><p>A system taken from specification to launch: AI, data platform, app or cloud migration.</p>{to_contact("Scope a project", engagement="project")}</article>
       <article class="model"><p class="tag">Month to month</p><h3>Dedicated team</h3><p>AI, data, cloud and software engineers working as part of your team.</p>{to_contact("Build a team", engagement="team")}</article>
     </div>
+    <div class="includes">
+      <div><h3>Every pilot includes</h3><p>One workflow, one agreed number, and a decision you can defend at the end.</p>{to_contact(CTA, cls="btn btn-accent")}</div>
+      <ul class="gets">{"".join(f'<li>{ico("check", "ico ico-sm")}{t}</li>' for t in ["A workflow chosen with you, and the number it has to move", "A baseline measured on your real data", "A working system on your data, not a slide deck", "A scorecard against the agreed number", "A go or no-go report, with the cost to scale", "Code, documentation and findings handed to your team"])}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="sec-head">
+      {kicker("06", "Questions")}
+      <h2 id="faq-title">Before you <em>get in touch.</em></h2>
+      <p class="lede">Straight answers to what buyers ask us first. Anything else, ask in the form.</p>
+    </div>
+    <div class="faq">{"".join(f'<details class="qa"{" open" if i == 0 else ""}><summary>{q}<span class="pm" aria-hidden="true"></span></summary><p>{a}</p></details>' for i, (q, a) in enumerate(FAQ))}</div>
+  </div>
+</section>
+
+<section class="sec alt" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="name-grid">
+      <div>
+        {kicker("07", "The name")}
+        <p class="deva" lang="hi">समाधान</p>
+        <p class="say">sa·maa·dhaan · noun</p>
+      </div>
+      <div>
+        <h2 id="about-title">Named for <em>the answer.</em></h2>
+        <dl class="senses">
+          <div><dt>Hindi</dt><dd>A solution: the answer that settles a problem.</dd></div>
+          <div><dt>Marathi</dt><dd>Also contentment: the calm that comes when something is properly resolved.</dd></div>
+          <div><dt>Sanskrit root</dt><dd><i>sam + ā + dhā</i>, to put together: every piece placed where it belongs.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="trust">
+      <div>{ico("flow")}<h3>Problem first</h3><p>We start from your workflow and the number it has to move, not from a model we want to sell.</p></div>
+      <div>{ico("check")}<h3>Solved means running</h3><p>A demo is not a samadhan. Done means live on your data, measured, and handed over.</p></div>
+      <div>{ico("users")}<h3>Settled, not just shipped</h3><p>Documentation, training and support after launch, until your team runs it with confidence.</p></div>
+    </div>
   </div>
 </section>
 
@@ -326,7 +387,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
   {photo("night-office", cls="contact-bg")}
   <div class="wrap contact-grid">
     <div>
-      {kicker("06", "Start a project")}
+      {kicker("08", "Start a project")}
       <h2 id="contact-title">Find your <em>first AI win.</em></h2>
       <p class="lede">Tell us the work you’d like AI to take on, or the number you want to move.</p>
       <ol class="next">
@@ -336,7 +397,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       </ol>
       <p class="alt-contact">{ico("mail")}<span>Prefer email? <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></span></p>
     </div>
-    <form class="form" id="contact-form" action="/api/contact" method="post" novalidate{f' data-email="{CONTACT_EMAIL}"' if CONTACT_EMAIL else ""}>
+    <form class="form" id="contact-form" action="{FORM_ENDPOINT or "/api/contact"}" method="post" novalidate{f' data-endpoint' if FORM_ENDPOINT else ""}{f' data-email="{CONTACT_EMAIL}"' if CONTACT_EMAIL else ""}>
       <div class="field">
         <label for="f-name">Full name</label>
         <input id="f-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="e-name">
@@ -367,7 +428,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="status" id="form-status" role="status" aria-live="polite"></div>
       <div class="form-foot">
-        <button class="btn btn-accent" type="submit">Send request</button>
+        <button class="btn btn-accent" type="submit">Send my request</button>
         <small>{ico("shield", "ico ico-sm")}We use these details only to reply to you. No mailing lists, never shared.</small>
       </div>
     </form>
@@ -413,11 +474,19 @@ Key facts:
 - [Safeguards]({U}#approach): access controls, logging and hosting chosen with the client's security team; test sets built from real cases and run on every change; human approvals wherever a mistake would matter.
 - [Foundations]({U}#foundations): AI is built on software, cloud and data layers, with governance across all of them.
 
+## Industries
+
+""" + "\n".join(f"- [{name}]({U}#industries): {'; '.join(items)}." for name, _s, items in INDUSTRIES) + f"""
+
 ## Ways to work
 
 - [Pilot]({U}#engage): fixed scope, proves one AI use case on the client's own data, ends in go or no-go. Recommended first step.
 - [Project]({U}#engage): a system taken from specification to launch on fixed milestones (AI, data platform, app or cloud migration).
 - [Dedicated team]({U}#engage): AI, data, cloud and software engineers working inside the client's team, month to month.
+
+## Frequently asked questions
+
+""" + "\n".join(f"- [{q}]({U}#faq) {a}" for q, a in FAQ) + f"""
 
 ## Contact
 

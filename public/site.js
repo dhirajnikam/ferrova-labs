@@ -60,8 +60,8 @@ if (form) {
     statusEl.className = "status";
     submit.disabled = true;
     submit.innerHTML = `<svg class="ico spin" aria-hidden="true"><use href="#i-loader"/></svg>Sending…`;
-    // ponytail: GitHub Pages (github.io or samadhanai.in) has no server. With data-email set, hand the request to the visitor's email app; otherwise show a preview notice.
-    if (/(^|\.)(github\.io|samadhanai\.in)$/.test(location.hostname)) {
+    // ponytail: GitHub Pages (github.io or samadhanai.in) has no server unless the build sets a form endpoint (data-endpoint). With data-email set, hand the request to the visitor's email app; otherwise show a preview notice.
+    if (!form.dataset.endpoint && /(^|\.)(github\.io|samadhanai\.in)$/.test(location.hostname)) {
       await new Promise(r => setTimeout(r, 400));
       const to = form.dataset.email;
       if (to) {
@@ -101,4 +101,15 @@ if (form) {
       submit.textContent = label;
     }
   });
+}
+
+// Mobile call-to-action bar: out of the way while the hero buttons or the contact section are on screen
+const mcta = document.querySelector(".mcta");
+if (mcta && "IntersectionObserver" in window) {
+  const seen = new Set();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+    mcta.classList.toggle("away", seen.size > 0);
+  });
+  document.querySelectorAll(".hero .actions, #contact").forEach(el => io.observe(el));
 }
