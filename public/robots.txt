@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dhirajnikam.github.io/ferrova-labs/sitemap.xml
+Sitemap: https://samadhanai.in/sitemap.xml

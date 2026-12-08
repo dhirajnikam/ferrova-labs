@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off generator for the Teravon Labs static pages (output: public/*.html)."""
+"""One-off generator for the Samadhan AI static pages (output: public/*.html)."""
 import sys, os, re, json
 OUT = sys.argv[1]
 
@@ -11,6 +11,7 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
   <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.3 16.3 15 18"/></symbol>
   <symbol id="i-loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
@@ -42,15 +43,15 @@ def photo(name, alt="", cls="", sizes="100vw", eager=False):
             f'sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" {load} decoding="async">')
 
 
-BRAND = "Teravon"
-SITE_URL = "https://dhirajnikam.github.io/ferrova-labs/"  # change when the custom domain is live
+BRAND = "Samadhan"
+SITE_URL = "https://samadhanai.in/"
 # ponytail: until there is a form backend, the static site hands submissions to the visitor's email app.
-CONTACT_EMAIL = ""  # e.g. "hello@teravonlabs.com"; empty = form shows the preview notice on github.io
+CONTACT_EMAIL = "info@samadhanai.in"  # empty = form shows the preview notice on static hosting
 NAV = [("#services", "Services"), ("#approach", "Approach"), ("#engage", "Ways to work")]
 
-# Logo: a T whose orange top bar is the AI layer, standing on three blocks (software, cloud, data).
-MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="11" rx="2" fill="#FF5A1F"/><rect x="15.5" y="18" width="17" height="7.5" rx="1.5" fill="currentColor"/><rect x="15.5" y="27.5" width="17" height="7.5" rx="1.5" fill="currentColor"/><rect x="15.5" y="37" width="17" height="7" rx="1.5" fill="currentColor"/></svg>'
-WORDMARK = f'<span class="brand-name">{BRAND}<span> Labs</span></span>'
+# Logo: a saffron top bar is the AI layer, standing on three blocks (software, cloud, data).
+MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="11" rx="2" fill="#F28C1E"/><rect x="15.5" y="18" width="17" height="7.5" rx="1.5" fill="currentColor"/><rect x="15.5" y="27.5" width="17" height="7.5" rx="1.5" fill="currentColor"/><rect x="15.5" y="37" width="17" height="7" rx="1.5" fill="currentColor"/></svg>'
+WORDMARK = f'<span class="brand-name">{BRAND}<span> AI</span></span>'
 
 def header(home):
     p = "" if home else "index.html"  # the 404 page links back into the one page
@@ -59,7 +60,7 @@ def header(home):
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="brand" href="{p or '#top'}" aria-label="{BRAND} Labs home">{MARK}{WORDMARK}</a>
+    <a class="brand" href="{p or '#top'}" aria-label="{BRAND} AI home">{MARK}{WORDMARK}</a>
     <nav class="nav" aria-label="Main">{links}{cta}</nav>
     <details class="menu">
       <summary aria-label="Menu">{ico("menu", "ico ico-lg i-open")}{ico("x", "ico ico-lg i-close")}</summary>
@@ -78,8 +79,8 @@ CAPS = [
    "Agents and LLM tools that answer requests, read documents and draft the next step, with people approving what matters.",
    "Cost per resolved request · hours of manual work saved",
    [("AI agents", "Support, operations and back-office requests handled across your systems."),
-    ("Document AI", "Invoices, contracts and forms turned into clean data."),
-    ("Knowledge assistants", "Answers from your own documents, with sources linked.")],
+    ("Document AI", "Invoices, GST bills, KYC documents and contracts turned into clean data."),
+    ("Knowledge assistants", "Answers from your own documents, with sources linked, in English, Hindi, Marathi, Tamil and other Indian languages.")],
    gets("A working agent connected to your own tools", "An evaluation on your real requests before launch", "Human review steps where mistakes would matter", "Monitoring, runbook and handover to your team")),
   ("ml", "Machine learning", "Better decisions, sooner",
    "Models trained on your history that forecast demand, score customers and flag risk before it costs you.",
@@ -89,12 +90,12 @@ CAPS = [
     ("Anomaly detection", "Fraud, faults and unusual activity flagged early.")],
    gets("A baseline of how well you forecast or score today", "A model tested against that baseline on held-out data", "Predictions delivered where your team already works", "Drift monitoring and a retraining schedule")),
   ("compliance", "AI governance & compliance", "AI you can defend",
-   "Risk assessments, documentation and controls that get your AI ready for the EU AI Act, ISO/IEC 42001 and data-protection rules. We work alongside your legal team.",
+   "Risk assessments, documentation and controls that get your AI ready for India’s DPDP Act and Rules, MeitY’s AI governance guidelines and sector rules such as RBI’s FREE-AI framework, plus the EU AI Act for clients abroad. We work alongside your legal team.",
    "Systems assessed · open risks closed before launch",
-   [("AI risk assessment", "Classify each system and map what the rules require."),
+   [("DPDP readiness", "Data mapping, consent notices and breach response, in place before the main DPDP Rules apply in May 2027."),
     ("Model documentation", "Model cards, data sheets and decision logs auditors can read."),
     ("Bias & safety testing", "Test sets that check fairness, accuracy and misuse.")],
-   gets("An inventory of your AI systems and their risk level", "A gap analysis against the frameworks that apply to you", "Model cards, data sheets and decision logs", "Bias and safety tests you can rerun on every release")),
+   gets("An inventory of your AI systems and their risk level", "A gap analysis against DPDP, MeitY and your sector regulator’s rules", "Model cards, data sheets and decision logs", "Bias and safety tests you can rerun on every release")),
   ("data", "Data engineering", "Data you can trust",
    "Pipelines, warehouses and MLOps that keep data clean and current, so reports agree and models stay accurate.",
    "Data freshness · failed loads · time to answer",
@@ -110,41 +111,41 @@ CAPS = [
     ("Legacy modernisation", "Old systems rebuilt without stopping the business.")],
    gets("Software released in small, tested increments", "Automated tests and security scans in the pipeline", "Documentation your own engineers can pick up", "A support period after launch")),
   ("cloud", "Cloud & DevOps", "Lower bills, fewer outages",
-   "Secure, observable infrastructure on AWS, Azure or Google Cloud, with the GPU capacity AI workloads need.",
+   "Secure, observable infrastructure on AWS, Azure or Google Cloud, hosted in Indian regions such as Mumbai, Hyderabad or Delhi when data must stay in India, with the GPU capacity AI workloads need.",
    "Monthly cloud spend · uptime · time to recover",
    [("Cloud migration", "Workloads moved safely, with a rollback plan."),
     ("DevOps & CI/CD", "Automated builds, tests and releases."),
     ("Cost optimisation", "Spend you don’t need found and removed.")],
-   gets("Infrastructure defined as code and reviewed", "Monitoring, alerts and tested backups", "A cost review with savings you can act on", "A migration plan with a rollback at every step")),
+   gets("Infrastructure defined as code and reviewed", "Monitoring, tested backups, and logs kept in India for 180 days as CERT-In requires", "A cost review with savings you can act on", "A migration plan with a rollback at every step")),
 ]
 SERVICE_NAMES = {c[0]: c[1] for c in CAPS}
 
 LD = '<script type="application/ld+json">' + json.dumps({
-    "@context": "https://schema.org", "@type": "ProfessionalService", "name": f"{BRAND} Labs", "url": SITE_URL,
+    "@context": "https://schema.org", "@type": "ProfessionalService", "name": f"{BRAND} AI", "url": SITE_URL,
     "logo": SITE_URL + "icon-512.png", "image": SITE_URL + "og.png",
     "description": "AI services company: AI agents and generative AI, machine learning, AI governance and compliance, data engineering, software development, and cloud and DevOps.",
-    "knowsAbout": [c[1] for c in CAPS], **({"email": CONTACT_EMAIL} if CONTACT_EMAIL else {}),
+    "knowsAbout": [c[1] for c in CAPS], **({"email": CONTACT_EMAIL} if CONTACT_EMAIL else {}), "areaServed": "IN", "address": {"@type": "PostalAddress", "addressCountry": "IN"},
 }) + "</script>"
 
 def page(file, title, desc, body, home=True):
     foot_p = "" if home else "index.html"
     html = f"""<!DOCTYPE html>
-<html lang="en" id="top">
+<html lang="en-IN" id="top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#EEEBE4">
+<meta name="theme-color" content="#F7F1E6">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="{BRAND} Labs">
+<meta property="og:site_name" content="{BRAND} AI">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE_URL}">
 <meta property="og:image" content="{SITE_URL}og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{BRAND} Labs: AI that moves your numbers.">
+<meta property="og:image:alt" content="{BRAND} AI: AI that moves your numbers.">
 <meta name="twitter:card" content="summary_large_image">
 {LD if home else ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -166,9 +167,9 @@ def page(file, title, desc, body, home=True):
 </main>
 <footer class="foot">
   <div class="wrap foot-row">
-    <a class="brand" href="{foot_p or '#top'}" aria-label="{BRAND} Labs home">{MARK}{WORDMARK}</a>
+    <a class="brand" href="{foot_p or '#top'}" aria-label="{BRAND} AI home">{MARK}{WORDMARK}</a>
     <nav aria-label="Footer">{"".join(f'<a href="{foot_p}{h}">{t}</a>' for h, t in NAV)}<a href="{foot_p}#contact">Contact</a></nav>
-    <p>© <span id="year">2026</span> {BRAND} Labs · Photography via Unsplash</p>
+    <p><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> · © <span id="year">2026</span> {BRAND} AI, India · <span lang="hi">समाधान</span> means solution · Photography via Unsplash</p>
   </div>
 </footer>
 <script src="site.js" defer></script>
@@ -194,8 +195,8 @@ svc_rows = "".join(
 svc_opts = "".join(f'<option value="{v}">{esc(t)}</option>' for v, t in [("unsure", "Not sure yet"), *SERVICE_NAMES.items()])
 eng_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in [("unsure", "Not sure yet"), ("pilot", "Pilot"), ("project", "Project"), ("team", "Dedicated team")])
 
-page("index.html", f"{BRAND} Labs: AI, data, cloud and software engineering",
- f"{BRAND} Labs is an AI services company. We build AI agents, machine learning, data platforms, cloud and software, and get AI ready for compliance, each tied to a measurable business outcome.",
+page("index.html", f"{BRAND} AI: AI, data, cloud and software engineering",
+ f"{BRAND} AI is an AI services company. We build AI agents, machine learning, data platforms, cloud and software, and get AI ready for compliance, each tied to a measurable business outcome.",
 f"""<section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
     <p class="eyebrow">AI services · Data · Cloud · Software</p>
@@ -253,7 +254,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
     </div>
     <div class="frameworks">
       <p>Frameworks we align to</p>
-      <ul><li>EU AI Act</li><li>ISO/IEC 42001</li><li>ISO/IEC 27001</li><li>NIST AI RMF</li><li>GDPR</li><li>OWASP Top 10 for LLMs</li></ul>
+      <ul><li>DPDP Act &amp; Rules 2025</li><li>India AI Governance Guidelines</li><li>RBI FREE-AI</li><li>CERT-In directions</li><li>ISO/IEC 42001</li><li>ISO/IEC 27001</li><li>EU AI Act</li><li>GDPR</li><li>OWASP Top 10 for LLMs</li></ul>
     </div>
   </div>
 </section>
@@ -304,9 +305,10 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <p class="lede">Tell us the work you’d like AI to take on, or the number you want to move.</p>
       <ol class="next">
         <li><b>An engineer reads it</b><span>Someone who builds these systems, not a salesperson.</span></li>
-        <li><b>We reply within one business day</b><span>With questions, and a time to talk if it’s a fit.</span></li>
+        <li><b>We reply within one business day (IST)</b><span>With questions, and a time to talk if it’s a fit.</span></li>
         <li><b>You get a pilot proposal</b><span>The metric, the data we need, cost and timeline.</span></li>
       </ol>
+      <p class="alt-contact">{ico("mail")}<span>Prefer email? <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></span></p>
     </div>
     <form class="form" id="contact-form" action="/api/contact" method="post" novalidate{f' data-email="{CONTACT_EMAIL}"' if CONTACT_EMAIL else ""}>
       <div class="field">
@@ -347,7 +349,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
 </section>""")
 
 # ---------- 404 ----------
-page("404.html", f"Page not found: {BRAND} Labs", "This page does not exist.",
+page("404.html", f"Page not found: {BRAND} AI", "This page does not exist.",
 f"""<section class="hero lost" aria-labelledby="page-title">
   <div class="wrap">
     <p class="eyebrow">Error 404</p>
@@ -360,17 +362,18 @@ f"""<section class="hero lost" aria-labelledby="page-title">
 # ---------- llms.txt (llmstxt.org format: a plain summary for AI assistants and crawlers) ----------
 U = SITE_URL + "index.html"
 def bullets(items): return "\n".join(f"- {t}" for t in items)
-llms = f"""# {BRAND} Labs
+llms = f"""# {BRAND} AI
 
-> {BRAND} Labs is an AI services company. We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as the EU AI Act. Every engagement is tied to a business metric agreed at the start.
+> {BRAND} AI is an AI services company. We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as India's DPDP Act and the EU AI Act. We are based in India and work with clients in India and abroad. Every engagement is tied to a business metric agreed at the start.
 
 Key facts:
 
 - We sell services (consulting and engineering), not software products or licences.
+- We build AI that works in English and Indian languages, for documents such as GST invoices and KYC records.
 - The recommended first step is a fixed-scope pilot on one workflow, scored on the client's real data, ending in a go or no-go decision.
 - After a pilot, clients continue with a fixed-milestone project or a dedicated team billed month to month.
-- We work on AWS, Azure and Google Cloud, and align to the EU AI Act, ISO/IEC 42001, ISO/IEC 27001, NIST AI RMF, GDPR and the OWASP Top 10 for LLM applications. Aligning to a framework is not a certification.
-- Contact is through the form on the website; an engineer replies within one business day.
+- We work on AWS, Azure and Google Cloud, including Indian regions (Mumbai, Hyderabad, Delhi) for data residency, and align to India's DPDP Act 2023 and DPDP Rules 2025, MeitY's India AI Governance Guidelines (November 2025), RBI's FREE-AI framework (August 2025), CERT-In's incident-reporting directions, ISO/IEC 42001, ISO/IEC 27001, the EU AI Act, GDPR and the OWASP Top 10 for LLM applications. Aligning to a framework is not a certification.
+- Contact is through the form on the website or by email at {CONTACT_EMAIL}; an engineer replies within one business day (IST).
 
 ## Services
 
@@ -405,6 +408,6 @@ with open(os.path.join(OUT, "robots.txt"), "w") as f:
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE_URL}</loc></url>\n</urlset>\n')
 with open(os.path.join(OUT, "site.webmanifest"), "w") as f:
-    json.dump({"name": f"{BRAND} Labs", "short_name": BRAND, "start_url": ".", "display": "browser", "background_color": "#EEEBE4", "theme_color": "#EEEBE4",
+    json.dump({"name": f"{BRAND} AI", "short_name": BRAND, "start_url": ".", "display": "browser", "background_color": "#F7F1E6", "theme_color": "#F7F1E6",
                "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, f, indent=2)
 print("ok")

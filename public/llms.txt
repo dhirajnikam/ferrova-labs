@@ -1,40 +1,41 @@
-# Teravon Labs
+# Samadhan AI
 
-> Teravon Labs is an AI services company. We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as the EU AI Act. Every engagement is tied to a business metric agreed at the start.
+> Samadhan AI is an AI services company. We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as India's DPDP Act and the EU AI Act. We are based in India and work with clients in India and abroad. Every engagement is tied to a business metric agreed at the start.
 
 Key facts:
 
 - We sell services (consulting and engineering), not software products or licences.
+- We build AI that works in English and Indian languages, for documents such as GST invoices and KYC records.
 - The recommended first step is a fixed-scope pilot on one workflow, scored on the client's real data, ending in a go or no-go decision.
 - After a pilot, clients continue with a fixed-milestone project or a dedicated team billed month to month.
-- We work on AWS, Azure and Google Cloud, and align to the EU AI Act, ISO/IEC 42001, ISO/IEC 27001, NIST AI RMF, GDPR and the OWASP Top 10 for LLM applications. Aligning to a framework is not a certification.
-- Contact is through the form on the website; an engineer replies within one business day.
+- We work on AWS, Azure and Google Cloud, including Indian regions (Mumbai, Hyderabad, Delhi) for data residency, and align to India's DPDP Act 2023 and DPDP Rules 2025, MeitY's India AI Governance Guidelines (November 2025), RBI's FREE-AI framework (August 2025), CERT-In's incident-reporting directions, ISO/IEC 42001, ISO/IEC 27001, the EU AI Act, GDPR and the OWASP Top 10 for LLM applications. Aligning to a framework is not a certification.
+- Contact is through the form on the website or by email at info@samadhanai.in; an engineer replies within one business day (IST).
 
 ## Services
 
-- [AI agents & generative AI](https://dhirajnikam.github.io/ferrova-labs/index.html#ai): Agents and LLM tools that answer requests, read documents and draft the next step, with people approving what matters. Typical work: AI agents; Document AI; Knowledge assistants. Measured by: Cost per resolved request · hours of manual work saved.
-- [Machine learning](https://dhirajnikam.github.io/ferrova-labs/index.html#ml): Models trained on your history that forecast demand, score customers and flag risk before it costs you. Typical work: Forecasting; Scoring; Anomaly detection. Measured by: Accuracy against your current method.
-- [AI governance & compliance](https://dhirajnikam.github.io/ferrova-labs/index.html#compliance): Risk assessments, documentation and controls that get your AI ready for the EU AI Act, ISO/IEC 42001 and data-protection rules. We work alongside your legal team. Typical work: AI risk assessment; Model documentation; Bias & safety testing. Measured by: Systems assessed · open risks closed before launch.
-- [Data engineering](https://dhirajnikam.github.io/ferrova-labs/index.html#data): Pipelines, warehouses and MLOps that keep data clean and current, so reports agree and models stay accurate. Typical work: Pipelines & warehouses; Analytics & BI; MLOps. Measured by: Data freshness · failed loads · time to answer.
-- [Software development](https://dhirajnikam.github.io/ferrova-labs/index.html#software): Web and mobile apps, APIs and modernised legacy systems, built with automated tests and released every sprint. Typical work: Web & mobile apps; APIs & integrations; Legacy modernisation. Measured by: Release frequency · defects reaching users.
-- [Cloud & DevOps](https://dhirajnikam.github.io/ferrova-labs/index.html#cloud): Secure, observable infrastructure on AWS, Azure or Google Cloud, with the GPU capacity AI workloads need. Typical work: Cloud migration; DevOps & CI/CD; Cost optimisation. Measured by: Monthly cloud spend · uptime · time to recover.
+- [AI agents & generative AI](https://samadhanai.in/index.html#ai): Agents and LLM tools that answer requests, read documents and draft the next step, with people approving what matters. Typical work: AI agents; Document AI; Knowledge assistants. Measured by: Cost per resolved request · hours of manual work saved.
+- [Machine learning](https://samadhanai.in/index.html#ml): Models trained on your history that forecast demand, score customers and flag risk before it costs you. Typical work: Forecasting; Scoring; Anomaly detection. Measured by: Accuracy against your current method.
+- [AI governance & compliance](https://samadhanai.in/index.html#compliance): Risk assessments, documentation and controls that get your AI ready for India’s DPDP Act and Rules, MeitY’s AI governance guidelines and sector rules such as RBI’s FREE-AI framework, plus the EU AI Act for clients abroad. We work alongside your legal team. Typical work: DPDP readiness; Model documentation; Bias & safety testing. Measured by: Systems assessed · open risks closed before launch.
+- [Data engineering](https://samadhanai.in/index.html#data): Pipelines, warehouses and MLOps that keep data clean and current, so reports agree and models stay accurate. Typical work: Pipelines & warehouses; Analytics & BI; MLOps. Measured by: Data freshness · failed loads · time to answer.
+- [Software development](https://samadhanai.in/index.html#software): Web and mobile apps, APIs and modernised legacy systems, built with automated tests and released every sprint. Typical work: Web & mobile apps; APIs & integrations; Legacy modernisation. Measured by: Release frequency · defects reaching users.
+- [Cloud & DevOps](https://samadhanai.in/index.html#cloud): Secure, observable infrastructure on AWS, Azure or Google Cloud, hosted in Indian regions such as Mumbai, Hyderabad or Delhi when data must stay in India, with the GPU capacity AI workloads need. Typical work: Cloud migration; DevOps & CI/CD; Cost optimisation. Measured by: Monthly cloud spend · uptime · time to recover.
 
 ## How we work
 
-- [Approach](https://dhirajnikam.github.io/ferrova-labs/index.html#approach): three steps. Find: pick one workflow, measure it today and agree the number it has to move. Prove: a working system on real data, scored against that number, ending in go or no-go. Scale: production on solid data and cloud foundations, with impact reported monthly.
-- [Safeguards](https://dhirajnikam.github.io/ferrova-labs/index.html#approach): access controls, logging and hosting chosen with the client's security team; test sets built from real cases and run on every change; human approvals wherever a mistake would matter.
-- [Foundations](https://dhirajnikam.github.io/ferrova-labs/index.html#foundations): AI is built on software, cloud and data layers, with governance across all of them.
+- [Approach](https://samadhanai.in/index.html#approach): three steps. Find: pick one workflow, measure it today and agree the number it has to move. Prove: a working system on real data, scored against that number, ending in go or no-go. Scale: production on solid data and cloud foundations, with impact reported monthly.
+- [Safeguards](https://samadhanai.in/index.html#approach): access controls, logging and hosting chosen with the client's security team; test sets built from real cases and run on every change; human approvals wherever a mistake would matter.
+- [Foundations](https://samadhanai.in/index.html#foundations): AI is built on software, cloud and data layers, with governance across all of them.
 
 ## Ways to work
 
-- [Pilot](https://dhirajnikam.github.io/ferrova-labs/index.html#engage): fixed scope, proves one AI use case on the client's own data, ends in go or no-go. Recommended first step.
-- [Project](https://dhirajnikam.github.io/ferrova-labs/index.html#engage): a system taken from specification to launch on fixed milestones (AI, data platform, app or cloud migration).
-- [Dedicated team](https://dhirajnikam.github.io/ferrova-labs/index.html#engage): AI, data, cloud and software engineers working inside the client's team, month to month.
+- [Pilot](https://samadhanai.in/index.html#engage): fixed scope, proves one AI use case on the client's own data, ends in go or no-go. Recommended first step.
+- [Project](https://samadhanai.in/index.html#engage): a system taken from specification to launch on fixed milestones (AI, data platform, app or cloud migration).
+- [Dedicated team](https://samadhanai.in/index.html#engage): AI, data, cloud and software engineers working inside the client's team, month to month.
 
 ## Contact
 
-- [Start a project](https://dhirajnikam.github.io/ferrova-labs/index.html#contact): describe the work you want AI to take on, or the number you want to move. An engineer, not a salesperson, replies within one business day with questions and, if it fits, a pilot proposal (metric, data needed, cost and timeline).
+- [Start a project](https://samadhanai.in/index.html#contact): describe the work you want AI to take on, or the number you want to move. An engineer, not a salesperson, replies within one business day with questions and, if it fits, a pilot proposal (metric, data needed, cost and timeline).
 
 ## Optional
 
-- [Home page](https://dhirajnikam.github.io/ferrova-labs/): the full website; everything lives on one page.
+- [Home page](https://samadhanai.in/): the full website; everything lives on one page.

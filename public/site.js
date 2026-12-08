@@ -1,4 +1,4 @@
-// Teravon Labs — shared behaviour for every page.
+// Samadhan AI — shared behaviour for every page.
 
 // Footer year
 const yearEl = document.getElementById("year");
@@ -60,8 +60,8 @@ if (form) {
     statusEl.className = "status";
     submit.disabled = true;
     submit.innerHTML = `<svg class="ico spin" aria-hidden="true"><use href="#i-loader"/></svg>Sending…`;
-    // ponytail: GitHub Pages has no server. With data-email set, hand the request to the visitor's email app; otherwise show a preview notice.
-    if (location.hostname.endsWith("github.io")) {
+    // ponytail: GitHub Pages (github.io or samadhanai.in) has no server. With data-email set, hand the request to the visitor's email app; otherwise show a preview notice.
+    if (/(^|\.)(github\.io|samadhanai\.in)$/.test(location.hostname)) {
       await new Promise(r => setTimeout(r, 400));
       const to = form.dataset.email;
       if (to) {

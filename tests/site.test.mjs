@@ -109,7 +109,7 @@ describe("pages and links", () => {
     assert.equal(r.status, 200);
     assert.match(r.headers.get("content-type"), /text\/plain/);
     const txt = await r.text();
-    assert.match(txt, /^# Teravon Labs\n\n> /, "llmstxt.org format: H1 then a summary blockquote");
+    assert.match(txt, /^# Samadhan AI\n\n> /, "llmstxt.org format: H1 then a summary blockquote");
     for (const id of [...SOLUTIONS, "approach", "engage", "contact"]) assert.ok(txt.includes(`index.html#${id})`), `llms.txt missing #${id}`);
     assert.doesNotMatch(txt, /most famous|world'?s best|#1|number one|leading|certified/i, "no unverifiable claims");
   });
@@ -129,7 +129,7 @@ describe("pages and links", () => {
   });
 
   test("the old name and product pages are gone", async () => {
-    for (const p of PAGES) assert.doesNotMatch(await (await fetch(`${base}/${p}`)).text(), /Ferrova|SalesBot/, p);
+    for (const p of PAGES) assert.doesNotMatch(await (await fetch(`${base}/${p}`)).text(), /Ferrova|Teravon|SalesBot/, p);
   });
 
   test("unknown URL returns the 404 page", async () => {
