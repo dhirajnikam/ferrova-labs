@@ -47,6 +47,20 @@ BRAND = "Samadhan"
 SITE_URL = "https://samadhanai.in/"
 # ponytail: until there is a form backend, the static site hands submissions to the visitor's email app.
 CONTACT_EMAIL = "info@samadhanai.in"  # empty = form shows the preview notice on static hosting
+# Social profiles, in display order. Paste the full URL; an empty one is left off the page.
+# WhatsApp: https://wa.me/91XXXXXXXXXX (country code, no + or spaces).
+SOCIAL = [
+  ("LinkedIn", ""),
+  ("GitHub", ""),
+  ("X", ""),
+  ("YouTube", ""),
+  ("WhatsApp", ""),
+]
+SOCIAL = [(name, url) for name, url in SOCIAL if url]
+def social_links(cls):
+    if not SOCIAL: return ""
+    return f'<ul class="{cls}" aria-label="{BRAND} AI elsewhere">' + "".join(
+        f'<li><a href="{url}" rel="noopener me" target="_blank">{name}<svg class="ico ico-sm" aria-hidden="true"><use href="#i-up"/></svg><span class="sr"> (opens in a new tab)</span></a></li>' for name, url in SOCIAL) + "</ul>"
 # ponytail: static hosting has no server. Set a form service URL that accepts JSON POSTs (Formspree, Getform, a serverless function)
 # and enquiries arrive directly; empty = the form opens the visitor's email app, which loses webmail and phone users.
 FORM_ENDPOINT = ""
@@ -128,7 +142,7 @@ LD = '<script type="application/ld+json">' + json.dumps({
     "@context": "https://schema.org", "@type": "ProfessionalService", "name": f"{BRAND} AI", "url": SITE_URL,
     "logo": SITE_URL + "icon-512.png", "image": SITE_URL + "og.png",
     "slogan": "Your problem. Our samadhan.", "description": "AI services agency from India: AI agents and generative AI, machine learning, AI governance and compliance, data engineering, software development, and cloud and DevOps.",
-    "knowsAbout": [c[1] for c in CAPS], **({"email": CONTACT_EMAIL} if CONTACT_EMAIL else {}), "areaServed": "IN", "address": {"@type": "PostalAddress", "addressCountry": "IN"},
+    "knowsAbout": [c[1] for c in CAPS], **({"email": CONTACT_EMAIL} if CONTACT_EMAIL else {}), **({"sameAs": [u for _n, u in SOCIAL]} if SOCIAL else {}), "areaServed": "IN", "address": {"@type": "PostalAddress", "addressCountry": "IN"},
 }) + "</script>"
 
 # Hero trust line: every item restates a commitment already made elsewhere on the page.
@@ -203,6 +217,7 @@ def page(file, title, desc, body, home=True):
   <div class="wrap foot-row">
     <a class="brand" href="{foot_p or '#top'}" aria-label="{BRAND} AI home">{MARK}{WORDMARK}</a>
     <nav aria-label="Footer">{"".join(f'<a href="{foot_p}{h}">{t}</a>' for h, t in NAV)}<a href="{foot_p}#about">About</a><a href="{foot_p}#contact">Contact</a></nav>
+    {social_links("social")}
     <p><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> · © <span id="year">2026</span> {BRAND} AI, India · <span lang="hi">समाधान</span> means solution · Photography via Unsplash</p>
   </div>
 </footer>
@@ -396,6 +411,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
         <li><b>You get a pilot proposal</b><span>The metric, the data we need, cost and timeline.</span></li>
       </ol>
       <p class="alt-contact">{ico("mail")}<span>Prefer email? <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></span></p>
+      {social_links("social social-contact")}
     </div>
     <form class="form" id="contact-form" action="{FORM_ENDPOINT or "/api/contact"}" method="post" novalidate{f' data-endpoint' if FORM_ENDPOINT else ""}{f' data-email="{CONTACT_EMAIL}"' if CONTACT_EMAIL else ""}>
       <div class="field">
@@ -462,7 +478,7 @@ Key facts:
 - The recommended first step is a fixed-scope pilot on one workflow, scored on the client's real data, ending in a go or no-go decision.
 - After a pilot, clients continue with a fixed-milestone project or a dedicated team billed month to month.
 - We work on AWS, Azure and Google Cloud, including Indian regions (Mumbai, Hyderabad, Delhi) for data residency, and align to India's DPDP Act 2023 and DPDP Rules 2025, MeitY's India AI Governance Guidelines (November 2025), RBI's FREE-AI framework (August 2025), CERT-In's incident-reporting directions, ISO/IEC 42001, ISO/IEC 27001, the EU AI Act, GDPR and the OWASP Top 10 for LLM applications. Aligning to a framework is not a certification.
-- Contact is through the form on the website or by email at {CONTACT_EMAIL}; an engineer replies within one business day (IST).
+- Contact is through the form on the website or by email at {CONTACT_EMAIL}{"".join(f", {n}: {u}" for n, u in SOCIAL)}; an engineer replies within one business day (IST).
 
 ## Services
 

@@ -372,3 +372,12 @@ p { margin: 0; }
   .qa p { padding-right: 0; }
 }
 .frameworks p small { display: block; margin-top: 6px; font-size: 11px; letter-spacing: .04em; text-transform: none; color: var(--on-dark-muted); opacity: .8; }
+
+/* social profiles (footer and beside the form) */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.social a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 1px solid var(--line-d); border-radius: var(--r-round); color: var(--on-dark); font-size: 14px; font-weight: 600; text-decoration: none; transition: border-color .15s, color .15s; }
+.social a:hover { border-color: var(--accent-d); }
+.social a .ico { color: var(--accent-d); }
+.social-contact { margin-top: 16px; }
+.foot .social { flex-basis: 100%; order: 3; }
