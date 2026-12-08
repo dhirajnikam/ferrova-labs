@@ -290,3 +290,20 @@ p { margin: 0; }
 .alt-contact:hover { border-color: var(--accent-d); }
 .alt-contact .ico { color: var(--accent-d); }
 .alt-contact a { color: var(--on-dark); font-weight: 600; text-decoration-color: var(--accent-d); text-underline-offset: 4px; }
+
+/* the name: समाधान */
+.name-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 72px; align-items: start; }
+.name-grid h2 { font-size: clamp(42px, 5.4vw, 80px); }
+.name-grid h2 em { display: block; }
+.deva { font: 400 clamp(88px, 12vw, 176px)/1.15 "Tiro Devanagari Hindi", var(--serif); color: var(--ink); }
+.say { font: 500 13px var(--mono); letter-spacing: .08em; color: var(--accent-ink); margin-top: 8px; }
+.senses { margin: 40px 0 0; }
+.senses div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line-strong); }
+.senses dt { font: 500 12px/1.9 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.senses dd { margin: 0; color: var(--ink); }
+#about .trust { margin-top: 88px; }
+@media (max-width: 1060px) {
+  .name-grid { grid-template-columns: 1fr; gap: 24px; }
+  .senses div { grid-template-columns: 1fr; gap: 2px; }
+  #about .trust { margin-top: 56px; }
+}

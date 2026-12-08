@@ -47,10 +47,10 @@ BRAND = "Samadhan"
 SITE_URL = "https://samadhanai.in/"
 # ponytail: until there is a form backend, the static site hands submissions to the visitor's email app.
 CONTACT_EMAIL = "info@samadhanai.in"  # empty = form shows the preview notice on static hosting
-NAV = [("#services", "Services"), ("#approach", "Approach"), ("#engage", "Ways to work")]
+NAV = [("#about", "About"), ("#services", "Services"), ("#approach", "Approach"), ("#engage", "Ways to work")]
 
-# Logo: a saffron top bar is the AI layer, standing on three blocks (software, cloud, data).
-MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="11" rx="2" fill="#F28C1E"/><rect x="15.5" y="18" width="17" height="7.5" rx="1.5" fill="currentColor"/><rect x="15.5" y="27.5" width="17" height="7.5" rx="1.5" fill="currentColor"/><rect x="15.5" y="37" width="17" height="7" rx="1.5" fill="currentColor"/></svg>'
+# Logo: a rounded S for Samadhan ("solution"), completed by a saffron dot: the bindu, the point where the problem resolves.
+MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 10H17a6 6 0 0 0-6 6v2a6 6 0 0 0 6 6h14a6 6 0 0 1 6 6v2a6 6 0 0 1-6 6H11" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38.5" cy="10" r="4" fill="#F28C1E"/></svg>'
 WORDMARK = f'<span class="brand-name">{BRAND}<span> AI</span></span>'
 
 def header(home):
@@ -123,7 +123,7 @@ SERVICE_NAMES = {c[0]: c[1] for c in CAPS}
 LD = '<script type="application/ld+json">' + json.dumps({
     "@context": "https://schema.org", "@type": "ProfessionalService", "name": f"{BRAND} AI", "url": SITE_URL,
     "logo": SITE_URL + "icon-512.png", "image": SITE_URL + "og.png",
-    "description": "AI services company: AI agents and generative AI, machine learning, AI governance and compliance, data engineering, software development, and cloud and DevOps.",
+    "slogan": "Your problem. Our samadhan.", "description": "AI services agency from India: AI agents and generative AI, machine learning, AI governance and compliance, data engineering, software development, and cloud and DevOps.",
     "knowsAbout": [c[1] for c in CAPS], **({"email": CONTACT_EMAIL} if CONTACT_EMAIL else {}), "areaServed": "IN", "address": {"@type": "PostalAddress", "addressCountry": "IN"},
 }) + "</script>"
 
@@ -145,17 +145,18 @@ def page(file, title, desc, body, home=True):
 <meta property="og:image" content="{SITE_URL}og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{BRAND} AI: AI that moves your numbers.">
+<meta property="og:image:alt" content="{BRAND} AI, an AI services agency from India: Your problem. Our samadhan.">
 <meta name="twitter:card" content="summary_large_image">
 {LD if home else ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&amp;text=%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%A7%E0%A4%BE%E0%A4%A8&amp;display=swap" rel="stylesheet">
 {f'<link rel="canonical" href="{SITE_URL}">' if home else '<meta name="robots" content="noindex">'}
-<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<link rel="manifest" href="site.webmanifest?v=2">
+<link rel="icon" href="favicon.ico?v=3" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="manifest" href="site.webmanifest?v=3">
 <link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text summary for AI assistants">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -195,15 +196,15 @@ svc_rows = "".join(
 svc_opts = "".join(f'<option value="{v}">{esc(t)}</option>' for v, t in [("unsure", "Not sure yet"), *SERVICE_NAMES.items()])
 eng_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in [("unsure", "Not sure yet"), ("pilot", "Pilot"), ("project", "Project"), ("team", "Dedicated team")])
 
-page("index.html", f"{BRAND} AI: AI, data, cloud and software engineering",
- f"{BRAND} AI is an AI services company. We build AI agents, machine learning, data platforms, cloud and software, and get AI ready for compliance, each tied to a measurable business outcome.",
+page("index.html", f"{BRAND} AI: AI services agency from India",
+ f"{BRAND} AI is an AI services agency from India. Samadhan means solution: we build AI agents, machine learning, data platforms, cloud and software, and get AI ready for compliance, each tied to a measurable business outcome.",
 f"""<section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
-    <p class="eyebrow">AI services · Data · Cloud · Software</p>
+    <p class="eyebrow">AI services agency · Built in India</p>
     <div class="hero-grid">
-      <h1 id="hero-title">AI that moves <em>your numbers.</em></h1>
+      <h1 id="hero-title">Your problem. <em>Our samadhan.</em></h1>
       <div class="hero-side">
-        <p class="lede">We build AI, and the data, cloud and software it runs on, then prove the impact on your own data. Every project starts with the metric it has to move.</p>
+        <p class="lede"><b>Samadhan</b> means solution. We are an AI services agency that builds AI that moves your numbers: agents, machine learning, and the data, cloud and software they run on, proven on your own data before you scale.</p>
         <div class="actions">{to_contact("Plan a pilot", cls="btn btn-accent")}<a href="#services" class="btn btn-line">Our services</a></div>
       </div>
     </div>
@@ -223,10 +224,35 @@ f"""<section class="hero" aria-labelledby="hero-title">
   </div>
 </section>
 
+<section class="sec alt" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="name-grid">
+      <div>
+        {kicker("01", "The name")}
+        <p class="deva" lang="hi">समाधान</p>
+        <p class="say">sa·maa·dhaan · noun</p>
+      </div>
+      <div>
+        <h2 id="about-title">Named for <em>the answer.</em></h2>
+        <dl class="senses">
+          <div><dt>Hindi</dt><dd>A solution: the answer that settles a problem.</dd></div>
+          <div><dt>Marathi</dt><dd>Also contentment: the calm that comes when something is properly resolved.</dd></div>
+          <div><dt>Sanskrit root</dt><dd><i>sam + ā + dhā</i>, to put together: every piece placed where it belongs.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="trust">
+      <div>{ico("flow")}<h3>Problem first</h3><p>We start from your workflow and the number it has to move, not from a model we want to sell.</p></div>
+      <div>{ico("check")}<h3>Solved means running</h3><p>A demo is not a samadhan. Done means live on your data, measured, and handed over.</p></div>
+      <div>{ico("users")}<h3>Settled, not just shipped</h3><p>Documentation, training and support after launch, until your team runs it with confidence.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <div class="sec-head">
-      {kicker("01", "Services")}
+      {kicker("02", "Services")}
       <h2 id="services-title">Six services. <em>One measure: impact.</em></h2>
       <p class="lede">AI first, with the data, cloud, software and compliance work that makes it last. Each one is tied to a number we track with you.</p>
     </div>
@@ -238,7 +264,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
     <div class="stack-grid">
       <div class="sec-head">
-        {kicker("02", "Foundations")}
+        {kicker("03", "Foundations")}
         <h2 id="stack-title">AI on <em>solid foundations.</em></h2>
         <p class="lede">AI projects often stall on what’s underneath. We build the whole stack, so the system that impresses in a demo still works a year later. Governance runs through every layer.</p>
       </div>
@@ -264,7 +290,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
     <figure class="tall">{photo("whiteboard", "Two people sketching a plan on a whiteboard", sizes="(max-width: 900px) 100vw, 40vw")}</figure>
     <div>
       <div class="sec-head">
-        {kicker("03", "Approach")}
+        {kicker("04", "Approach")}
         <h2 id="approach-title">Proof <em>before you scale.</em></h2>
         <p class="lede">Every engagement starts small, on one workflow, with a number agreed up front.</p>
       </div>
@@ -285,7 +311,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
 <section class="sec alt" id="engage" aria-labelledby="engage-title">
   <div class="wrap">
     <div class="sec-head">
-      {kicker("04", "Ways to work")}
+      {kicker("05", "Ways to work")}
       <h2 id="engage-title">Start small. <em>Grow when it pays.</em></h2>
     </div>
     <div class="models">
@@ -300,7 +326,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
   {photo("night-office", cls="contact-bg")}
   <div class="wrap contact-grid">
     <div>
-      {kicker("05", "Start a project")}
+      {kicker("06", "Start a project")}
       <h2 id="contact-title">Find your <em>first AI win.</em></h2>
       <p class="lede">Tell us the work you’d like AI to take on, or the number you want to move.</p>
       <ol class="next">
@@ -364,9 +390,11 @@ U = SITE_URL + "index.html"
 def bullets(items): return "\n".join(f"- {t}" for t in items)
 llms = f"""# {BRAND} AI
 
-> {BRAND} AI is an AI services company. We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as India's DPDP Act and the EU AI Act. We are based in India and work with clients in India and abroad. Every engagement is tied to a business metric agreed at the start.
+> {BRAND} AI is an AI services agency based in India. The name comes from samadhan (समाधान), Hindi and Marathi for "solution". We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as India's DPDP Act and the EU AI Act. We are based in India and work with clients in India and abroad. Every engagement is tied to a business metric agreed at the start.
 
 Key facts:
+
+- The name: samadhan means a solution in Hindi; in Marathi it also means contentment, the calm when something is properly resolved; its Sanskrit root (sam + ā + dhā) means to put together. Our principles follow from it: problem first, solved means running in production, settled not just shipped.
 
 - We sell services (consulting and engineering), not software products or licences.
 - We build AI that works in English and Indian languages, for documents such as GST invoices and KYC records.

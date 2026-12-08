@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#F7F1E6"/>
-  <g transform="translate(96 96) scale(2.5)"><rect x="4" y="4" width="40" height="11" rx="2" fill="#F28C1E"/><rect x="15.5" y="18" width="17" height="7.5" rx="1.5" fill="#1A1F4B"/><rect x="15.5" y="27.5" width="17" height="7.5" rx="1.5" fill="#1A1F4B"/><rect x="15.5" y="37" width="17" height="7" rx="1.5" fill="#1A1F4B"/></g>
+  <g transform="translate(96 96) scale(2.5)"><path d="M30 10H17a6 6 0 0 0-6 6v2a6 6 0 0 0 6 6h14a6 6 0 0 1 6 6v2a6 6 0 0 1-6 6H11" fill="none" stroke="#1A1F4B" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38.5" cy="10" r="4" fill="#F28C1E"/></g>
   <text x="236" y="186" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="52" font-weight="600" fill="#1A1F4B" letter-spacing="-1">Samadhan <tspan font-weight="400" fill="#A84B00">AI</tspan></text>
-  <text x="96" y="380" font-family="Georgia, serif" font-size="80" fill="#1A1F4B" letter-spacing="-2">AI that moves <tspan font-style="italic" fill="#A84B00">your numbers.</tspan></text>
-  <text x="96" y="470" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" fill="#2E3354">AI agents · Machine learning · Data · Cloud · Software</text>
+  <text x="96" y="380" font-family="Georgia, serif" font-size="80" fill="#1A1F4B" letter-spacing="-2">Your problem. <tspan font-style="italic" fill="#A84B00">Our samadhan.</tspan></text>
+  <text x="96" y="470" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" fill="#2E3354">AI services agency from India · Agents · ML · Data · Cloud</text>
   <rect x="96" y="534" width="336" height="6" fill="#FF9933"/><rect x="432" y="534" width="336" height="6" fill="#FFFFFF"/><rect x="768" y="534" width="336" height="6" fill="#138808"/>
   <text x="1104" y="590" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" fill="#2E3354">samadhanai.in</text>
 </svg>

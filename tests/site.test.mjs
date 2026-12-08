@@ -68,7 +68,7 @@ describe("pages and links", () => {
     const html = await (await fetch(`${base}/index.html`)).text();
     for (const cls of ["nav", "menu-panel"]) {
       const nav = html.match(new RegExp(`<nav class="${cls}"[^>]*>([\\s\\S]*?)<\\/nav>`))[1];
-      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["#services", "#approach", "#engage", "#contact"], cls);
+      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["#about", "#services", "#approach", "#engage", "#contact"], cls);
     }
     for (const id of ["services", "foundations", "approach", "engage", "contact", "contact-form"]) assert.match(html, new RegExp(`id="${id}"`), id);
     const lost = await (await fetch(`${base}/404.html`)).text();
@@ -122,7 +122,7 @@ describe("pages and links", () => {
     }
     for (const p of PAGES) {
       const html = await (await fetch(`${base}/${p}`)).text();
-      for (const href of ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest"]) assert.ok(html.includes(`href="${href}?v=2"`), `${p} missing ${href}`);
+      for (const href of ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest"]) assert.ok(html.includes(`href="${href}?v=3"`), `${p} missing ${href}`);
       assert.match(html, /og:image" content="https:\/\/[^"]+\/og\.png"/, p);
     }
     for (const icon of JSON.parse(await (await fetch(`${base}/site.webmanifest`)).text()).icons) assert.equal((await fetch(`${base}/${icon.src}`)).status, 200, icon.src);

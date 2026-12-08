@@ -1,8 +1,10 @@
 # Samadhan AI
 
-> Samadhan AI is an AI services company. We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as India's DPDP Act and the EU AI Act. We are based in India and work with clients in India and abroad. Every engagement is tied to a business metric agreed at the start.
+> Samadhan AI is an AI services agency based in India. The name comes from samadhan (समाधान), Hindi and Marathi for "solution". We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as India's DPDP Act and the EU AI Act. We are based in India and work with clients in India and abroad. Every engagement is tied to a business metric agreed at the start.
 
 Key facts:
+
+- The name: samadhan means a solution in Hindi; in Marathi it also means contentment, the calm when something is properly resolved; its Sanskrit root (sam + ā + dhā) means to put together. Our principles follow from it: problem first, solved means running in production, settled not just shipped.
 
 - We sell services (consulting and engineering), not software products or licences.
 - We build AI that works in English and Indian languages, for documents such as GST invoices and KYC records.
