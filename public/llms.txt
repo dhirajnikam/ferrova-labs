@@ -46,7 +46,7 @@ Key facts:
 ## Frequently asked questions
 
 - [How much does a pilot cost?](https://samadhanai.in/index.html#faq) It depends on the workflow and the data involved, so we don’t publish a rate card. Your proposal states a fixed scope, cost and timeline before any work starts, and nothing beyond it is billed without your approval.
-- [How long does it take?](https://samadhanai.in/index.html#faq) A pilot covers one workflow, so it is measured in weeks, not quarters. The example scorecard above reaches a decision in week six; your proposal fixes the exact dates.
+- [How long does it take?](https://samadhanai.in/index.html#faq) A pilot covers one workflow, so it is measured in weeks, not quarters. Your proposal fixes the exact dates before work starts.
 - [Do we need clean data, or a lot of it?](https://samadhanai.in/index.html#faq) No. We start with the data you have and measure its quality in the first weeks. If it isn’t good enough, you learn that early, along with what it would take to fix.
 - [Where does our data go?](https://samadhanai.in/index.html#faq) Where your security team agrees. We can work in your own cloud account or in Indian regions such as Mumbai or Hyderabad, and only the people on the project get access. We sign your NDA before you share any data.
 - [Who owns what you build?](https://samadhanai.in/index.html#faq) You do. The code, models trained on your data, prompts and documentation are handed over to your team at the end of the engagement.

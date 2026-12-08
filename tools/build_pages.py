@@ -51,7 +51,7 @@ CONTACT_EMAIL = "info@samadhanai.in"  # empty = form shows the preview notice on
 # and enquiries arrive directly; empty = the form opens the visitor's email app, which loses webmail and phone users.
 FORM_ENDPOINT = ""
 NAV = [("#services", "Services"), ("#industries", "Industries"), ("#approach", "Approach"), ("#engage", "Ways to work"), ("#faq", "FAQ")]
-CTA = "Get your pilot plan"
+CTA = "Get a pilot proposal"
 
 # Logo: a rounded S for Samadhan ("solution"), completed by a saffron dot: the bindu, the point where the problem resolves.
 MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 10H17a6 6 0 0 0-6 6v2a6 6 0 0 0 6 6h14a6 6 0 0 1 6 6v2a6 6 0 0 1-6 6H11" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38.5" cy="10" r="4" fill="#F28C1E"/></svg>'
@@ -60,7 +60,7 @@ WORDMARK = f'<span class="brand-name">{BRAND}<span> AI</span></span>'
 def header(home):
     p = "" if home else "index.html"  # the 404 page links back into the one page
     links = "".join(f'<a href="{p}{h}">{t}</a>' for h, t in NAV)
-    cta = f'<a href="{p}#contact" class="btn btn-ink">Start a project</a>'
+    cta = f'<a href="{p}#contact" class="btn btn-ink">{CTA}</a>'
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-row">
@@ -147,7 +147,7 @@ INDUSTRIES = [
 # ---------- FAQ: the questions a buyer asks before sending the form ----------
 FAQ = [
   ("How much does a pilot cost?", "It depends on the workflow and the data involved, so we don’t publish a rate card. Your proposal states a fixed scope, cost and timeline before any work starts, and nothing beyond it is billed without your approval."),
-  ("How long does it take?", "A pilot covers one workflow, so it is measured in weeks, not quarters. The example scorecard above reaches a decision in week six; your proposal fixes the exact dates."),
+  ("How long does it take?", "A pilot covers one workflow, so it is measured in weeks, not quarters. Your proposal fixes the exact dates before work starts."),
   ("Do we need clean data, or a lot of it?", "No. We start with the data you have and measure its quality in the first weeks. If it isn’t good enough, you learn that early, along with what it would take to fix."),
   # OWNER: confirm the NDA sentence before this goes live.
   ("Where does our data go?", "Where your security team agrees. We can work in your own cloud account or in Indian regions such as Mumbai or Hyderabad, and only the people on the project get access. We sign your NDA before you share any data."),
@@ -238,7 +238,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
     <div class="hero-grid">
       <h1 id="hero-title">Your problem. <em>Our samadhan.</em></h1>
       <div class="hero-side">
-        <p class="lede"><b>Samadhan</b> means solution. We are an AI services agency that builds AI that moves your numbers: agents, machine learning, and the data, cloud and software they run on, proven on your own data before you scale.</p>
+        <p class="lede">We build <b>AI agents, document automation and machine learning</b> for Indian businesses, with the data, cloud and software underneath, and prove each one on your own data before you scale.</p>
         <div class="actions">{to_contact(CTA, cls="btn btn-accent")}<a href="#industries" class="btn btn-line">See it in your industry</a></div>
         <ul class="proof" aria-label="How we work">{"".join(f'<li>{ico("check", "ico ico-sm")}{t}</li>' for t in PROOF)}</ul>
       </div>
@@ -300,7 +300,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       </figure>
     </div>
     <div class="frameworks">
-      <p>Frameworks we align to</p>
+      <p>Frameworks we align to<br><small>Alignment, not certification</small></p>
       <ul><li>DPDP Act &amp; Rules 2025</li><li>India AI Governance Guidelines</li><li>RBI FREE-AI</li><li>CERT-In directions</li><li>ISO/IEC 42001</li><li>ISO/IEC 27001</li><li>EU AI Act</li><li>GDPR</li><li>OWASP Top 10 for LLMs</li></ul>
     </div>
   </div>

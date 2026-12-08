@@ -371,3 +371,4 @@ p { margin: 0; }
   .qa summary { font-size: 19px; gap: 16px; }
   .qa p { padding-right: 0; }
 }
+.frameworks p small { display: block; margin-top: 6px; font-size: 11px; letter-spacing: .04em; text-transform: none; color: var(--on-dark-muted); opacity: .8; }
