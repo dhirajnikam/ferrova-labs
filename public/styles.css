@@ -64,7 +64,7 @@ p { margin: 0; }
 .brand-name { font: 600 19px/1 var(--sans); letter-spacing: -0.02em; }
 .brand-name span { font-weight: 400; color: var(--muted); }
 .nav { display: flex; align-items: center; gap: 32px; }
-.nav a:not(.btn) { text-decoration: none; font-size: 15px; font-weight: 500; color: var(--body); }
+.nav a:not(.btn) { padding-block: 10px; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--body); }
 .nav a:not(.btn):hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
 .nav .btn { min-height: 42px; padding: 0 18px; }
 .menu { display: none; position: relative; }
@@ -72,7 +72,7 @@ p { margin: 0; }
 .menu summary::-webkit-details-marker { display: none; }
 .menu .i-close, .menu[open] .i-open { display: none; }
 .menu[open] .i-close { display: block; }
-.menu-panel { position: absolute; right: 0; top: 54px; width: min(320px, calc(100vw - 32px)); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-surface); box-shadow: var(--shadow); padding: 8px; display: grid; }
+.menu-panel { position: absolute; right: 0; top: 54px; width: min(320px, calc(100vw - 32px)); max-height: calc(100dvh - 88px); overflow-y: auto; overscroll-behavior: contain; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-surface); box-shadow: var(--shadow); padding: 8px; display: grid; }
 .menu-panel a:not(.btn) { padding: 14px; border-radius: var(--r-control); text-decoration: none; font-weight: 500; }
 .menu-panel a:not(.btn):hover { background: var(--stone-2); }
 .menu-panel .btn { margin-top: 8px; }
@@ -413,8 +413,8 @@ p { margin: 0; }
 .ck-result { outline: none; }
 .ck-head { display: grid; grid-template-columns: 132px 1fr; gap: 28px; align-items: center; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
 .ck-dial { --c: var(--accent); width: 132px; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; text-align: center; background: radial-gradient(closest-side, var(--card) 79%, transparent 80%), conic-gradient(var(--c) var(--deg), var(--stone-2) 0); }
-.ck-dial.foundations { --c: var(--accent-ink); }
-.ck-dial.scale { --c: var(--ok-ink); }
+.ck-dial.band-foundations { --c: var(--accent-ink); }
+.ck-dial.band-scale { --c: var(--ok-ink); }
 .ck-dial b { font: 300 48px/1 var(--serif); color: var(--ink); }
 .ck-dial small { font: 500 12px var(--mono); color: var(--muted); }
 .ck-band { font: 400 26px/1.15 var(--serif); color: var(--ink); margin-bottom: 8px; }
@@ -507,3 +507,32 @@ p { margin: 0; }
 /* six section links need room: below 1100px the header uses the menu button */
 @media (max-width: 1100px) { .nav { display: none; } .menu { display: block; } }
 .nav a, .brand-name { white-space: nowrap; }
+
+/* status note sits at the top of the form when the readiness result is attached */
+.form .status { order: -1; }
+.form-foot ~ .status, .status { scroll-margin-top: 96px; }
+.form { scroll-margin-top: 88px; }
+/* starter pilots: details fold away on phones (site.js closes them), always open on wider screens */
+.pl-more summary { display: none; }
+@media (max-width: 760px) {
+  .pilot { grid-row: auto; grid-template-rows: none; }
+  .pl-more summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ink); cursor: pointer; list-style: none; border-bottom: 1px solid var(--line-strong); justify-self: start; }
+  .pl-more summary::-webkit-details-marker { display: none; }
+  .pl-more summary::after { content: "+"; margin-left: 8px; font-weight: 400; }
+  .pl-more[open] summary::after { content: "–"; }
+  .ck-nav .btn { flex: 1 1 100%; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .ck-opt { min-height: 44px; padding-block: 8px; }
+  .ck-q legend { font-size: 21px; margin-bottom: 14px; }
+  .ck-top { margin-bottom: 14px; }
+  .check { padding: 20px 24px; }
+}
+/* phones: the six pilots become a swipeable row instead of a 2,700px stack */
+.pl-swipe { display: none; }
+@media (max-width: 760px) {
+  .pilots { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 4px 20px 12px; scroll-padding-inline: 20px; scrollbar-width: none; }
+  .pilots::-webkit-scrollbar { display: none; }
+  .pilot { flex: 0 0 86%; scroll-snap-align: start; padding: 24px 20px; }
+  .pl-swipe { display: block; margin: -20px 0 16px; font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+}

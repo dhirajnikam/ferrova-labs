@@ -106,6 +106,9 @@ if (form) {
   });
 }
 
+// Starter pilots: on phones the details start folded, so six cards stay short
+if (matchMedia("(max-width: 760px)").matches) document.querySelectorAll(".pl-more").forEach(d => { d.open = false; });
+
 // Mobile call-to-action bar: out of the way while the hero buttons or the contact section are on screen
 const mcta = document.querySelector(".mcta");
 if (mcta && "IntersectionObserver" in window) {
@@ -114,5 +117,5 @@ if (mcta && "IntersectionObserver" in window) {
     entries.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
     mcta.classList.toggle("away", seen.size > 0);
   });
-  document.querySelectorAll(".hero .actions, #contact").forEach(el => io.observe(el));
+  document.querySelectorAll(".hero .actions, #check, #contact").forEach(el => io.observe(el));
 }

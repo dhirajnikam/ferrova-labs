@@ -204,7 +204,7 @@ TOOLS = [
 SECURITY = [
   ("shield", "Your cloud, or India", "We work inside your own cloud account, or in Indian regions such as Mumbai or Hyderabad when data must stay in India."),
   ("users", "Named people only", "Only the people on your project get access, each with their own login, removed when the engagement ends."),  # OWNER: confirm removal at end
-  ("brain", "Not used to train models", "Your data is never used to train models for anyone else. We use model APIs on terms that do not train on it."),  # OWNER: confirm before launch
+  ("brain", "Not used to train models", "We do not use your data to train models for anyone else, and we pick model APIs whose terms do not train on it."),  # OWNER: confirm before launch
   ("file", "Less personal data", "We mask or leave out personal data that a use case does not need, and map the rest under the DPDP Act."),  # OWNER: confirm
   ("check", "Logged and tested", "Access is logged, and every change runs the test set built from your real cases before it ships."),
   ("x", "Deleted at the end", "When the work is handed over, the copies of your data we hold are deleted, and we confirm it in writing."),  # OWNER: confirm before launch
@@ -297,7 +297,7 @@ svc_rows = "".join(
 
 pilot_cards = "".join(
   f'<article class="pilot" id="p-{pid}"><p class="tag">{i + 1:02} · {esc(SERVICE_NAMES[sid])}</p><h3>{name}</h3><p class="pl-what">{what}</p>'
-  f'<dl><div><dt>You bring</dt><dd>{bring}</dd></div><div><dt>You get</dt><dd>{get}</dd></div><div><dt>The number it moves</dt><dd>{moves}</dd></div></dl>'
+  f'<details class="pl-more" open><summary>What it involves</summary><dl><div><dt>You bring</dt><dd>{bring}</dd></div><div><dt>You get</dt><dd>{get}</dd></div><div><dt>The number it moves</dt><dd>{moves}</dd></div></dl></details>'
   f'{to_contact("Scope this pilot", sid).replace(" data-engagement", f' data-pilot="{name}" data-engagement')}</article>'
   for i, (pid, name, sid, what, bring, get, moves) in enumerate(PILOTS))
 
@@ -364,6 +364,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <h2 id="pilots-title">Six pilots, <em>ready to scope.</em></h2>
       <p class="lede">Pre-scoped starting points that we shape around your workflow and data. Each one ends with a go or no-go on the number it moves.</p>
     </div>
+    <p class="pl-swipe" aria-hidden="true">Swipe for all six →</p>
     <div class="pilots">{pilot_cards}</div>
   </div>
 </section>

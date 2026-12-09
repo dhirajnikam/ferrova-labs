@@ -239,7 +239,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
           // text that sits flush against the screen edge (lost page margin)
           edge: [...document.querySelectorAll("main h1, main h2, main h3, main p, main a, main li, footer a, footer p")].filter(el => {
             const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
-            return r.width && r.height && cs.visibility !== "hidden" && el.closest(".hp") === null && (r.left < 12 || r.right > innerWidth - 12);
+            return r.width && r.height && cs.visibility !== "hidden" && el.closest(".hp") === null && el.closest(".pilots") === null && (r.left < 12 || r.right > innerWidth - 12);
           }).slice(0, 3).map(el => el.tagName + ' "' + el.textContent.trim().slice(0, 30) + '"') })`);
         assert.ok(r.sw <= r.iw, `${p} overflows at ${w}px (${r.sw} > ${r.iw})`);
         assert.deepEqual(r.edge, [], `${p} has text touching the screen edge at ${w}px`);
@@ -373,7 +373,9 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.equal(await page.js(`document.querySelector('[data-ck=next]').disabled`), true, "Next waits for an answer");
     await pick(3); // area: finding answers in our files
     for (const v of [3, 2, 2, 2, 1, 3]) await pick(v); // 13 of 18 points = 72
-    const r = await page.js(`({ dial: document.querySelector('.ck-dial')?.getAttribute('aria-label'), band: document.querySelector('.ck-band')?.textContent, start: document.querySelector('.ck-start b')?.textContent, gaps: document.querySelectorAll('.ck-gaps li').length, focus: document.activeElement.className })`);
+    const r = await page.js(`({ dial: document.querySelector('.ck-dial')?.getAttribute('aria-label'), band: document.querySelector('.ck-band')?.textContent, start: document.querySelector('.ck-start b')?.textContent, gaps: document.querySelectorAll('.ck-gaps li').length, focus: document.activeElement.className, round: getComputedStyle(document.querySelector('.ck-dial')).borderRadius, ring: getComputedStyle(document.querySelector('.ck-dial')).backgroundImage.includes('conic') })`);
+    assert.deepEqual([r.round, r.ring], ["50%", true], "the score dial keeps its ring in every band");
+    delete r.round; delete r.ring;
     assert.deepEqual(r, { dial: "Score 72 out of 100", band: "Ready for a focused pilot", start: "Knowledge assistant pilot", gaps: 1, focus: "ck-result" });
     assert.deepEqual(page.errors, []);
   });
@@ -397,6 +399,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.equal(f.engagement, "pilot");
     assert.match(f.msg, /^AI readiness self-check: 39\/100, start with the foundations\.\nArea: Documents and paperwork\. Suggested start: Data and workflow foundations sprint\./);
     assert.equal(f.focus, "f-name");
+    assert.match(await page.js(`document.getElementById('form-status').textContent`), /Your result is attached/);
   });
 
   test("every starter pilot's button prefills its service", async () => {

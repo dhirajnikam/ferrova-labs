@@ -31,7 +31,7 @@ if (root) {
     root.innerHTML = `
       <div class="ck-result" tabindex="-1">
         <div class="ck-head">
-          <div class="ck-dial ${r.band}" style="--deg:${deg}deg" role="img" aria-label="Score ${r.score} out of 100"><b>${r.score}</b><small>/100</small></div>
+          <div class="ck-dial band-${r.band}" style="--deg:${deg}deg" role="img" aria-label="Score ${r.score} out of 100"><b>${r.score}</b><small>/100</small></div>
           <div><p class="ck-band">${esc(r.title)}</p><p>${esc(r.text)}</p></div>
         </div>
         ${r.gaps.length ? `<h3>What to fix first</h3><ul class="ck-gaps">${r.gaps.map(g => `<li>${esc(g.text)}</li>`).join("")}</ul>` : `<p class="ck-none">No weak spots in your answers.</p>`}
@@ -70,7 +70,10 @@ if (root) {
       form.elements.service.value = r.start.service;
       form.elements.engagement.value = "pilot";
       form.elements.message.value = summary(state.area, state.answers);
-      document.getElementById("contact").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      const status = document.getElementById("form-status");
+      status.className = "status show ok";
+      status.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><div><b>Your result is attached.</b><span>It is in the message box below. Add your name, work email and company, then send.</span></div>`;
+      form.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       form.elements.name.focus({ preventScroll: true });
     }
   });
