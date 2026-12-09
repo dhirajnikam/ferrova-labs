@@ -1,0 +1,36 @@
+# made by 100x verify mutate
+# command: node --test --test-name-pattern 'precondition' tests/readiness.test.mjs
+# defect: public/readiness.js:50 logic: && becomes ||
+# exit: 1
+# digest: a0ed6e0a3c060d23
+FAIL  score-pre. a planted defect made the check fail at public/readiness.js:50: logic: && becomes || (exit 1)
+✖ precondition: no score or result until all six questions have a valid answer (1.70975ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.211375
+
+✖ failing tests:
+
+test at tests/readiness.test.mjs:34:1
+✖ precondition: no score or result until all six questions have a valid answer (1.70975ms)
+  AssertionError [ERR_ASSERTION]: data=-1
+  
+  50 !== null
+  
+      at TestContext.<anonymous> (file://<project>/tests/readiness.test.mjs:39:81)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 50,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

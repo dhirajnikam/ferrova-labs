@@ -1,0 +1,36 @@
+# made by 100x verify mutate
+# command: node --test --test-name-pattern 'hand-worked' tests/readiness.test.mjs
+# defect: public/readiness.js:16 word: "process" becomes "support"
+# exit: 1
+# digest: a88eb818590d0eda
+FAIL  hand-cases. a planted defect made the check fail at public/readiness.js:16: word: "process" becomes "support" (exit 1)
+✖ hand-worked cases: all lowest 0, all highest 100, a mixed set 39 and 72 (2.631125ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 263.557667
+
+✖ failing tests:
+
+test at tests/readiness.test.mjs:18:1
+✖ hand-worked cases: all lowest 0, all highest 100, a mixed set 39 and 72 (2.631125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 39
+  
+      at TestContext.<anonymous> (file://<project>/tests/readiness.test.mjs:24:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 39,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,30 @@
+# made by 100x verify mutate
+# command: node --test --test-name-pattern 'Send this to an engineer' tests/site.test.mjs
+# defect: public/check.js:4 word: "check-app" becomes "legend"
+# exit: 1
+# digest: 9223dcde3cec1d29
+FAIL  check-handoff. a planted defect made the check fail at public/check.js:4: word: "check-app" becomes "legend" (exit 1)
+▶ in the browser
+  ✖ readiness check: Send this to an engineer fills the service, pilot and message in the form (955.753959ms)
+✖ in the browser (2242.683083ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2403.238833
+
+✖ failing tests:
+
+test at tests/site.test.mjs:390:3
+✖ readiness check: Send this to an engineer fills the service, pilot and message in the form (955.753959ms)
+  Error: TypeError: Cannot read properties of undefined (reading 'click')
+      at <anonymous>:1:49
+      at Object.js (file://<project>/tests/browser.mjs:42:44)
+      at async TestContext.<anonymous> (file://<project>/tests/site.test.mjs:393:44)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Promise.all (index 18)
+      at async Suite.run (node:internal/test_runner/test:1905:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

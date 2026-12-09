@@ -1,0 +1,36 @@
+# made by 100x verify mutate
+# command: node --test --test-name-pattern 'postcondition: score' tests/readiness.test.mjs
+# defect: public/readiness.js:60 word: "scale" becomes "unsure"
+# exit: 1
+# digest: 580c5ad4e38bd774
+FAIL  score-post. a planted defect made the check fail at public/readiness.js:60: word: "scale" becomes "unsure" (exit 1)
+✖ postcondition: score is round(100 x points / 18), an integer 0..100, and band follows the 40 and 75 cut-offs (3.599417ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.437333
+
+✖ failing tests:
+
+test at tests/readiness.test.mjs:43:1
+✖ postcondition: score is round(100 x points / 18), an integer 0..100, and band follows the 40 and 75 cut-offs (3.599417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'unsure' !== 'scale'
+  
+      at TestContext.<anonymous> (file://<project>/tests/readiness.test.mjs:49:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'unsure',
+    expected: 'scale',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

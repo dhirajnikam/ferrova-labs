@@ -1,0 +1,40 @@
+# made by 100x verify mutate
+# command: node --test --test-name-pattern 'starter pilot' tests/site.test.mjs
+# defect: public/site.js:31 word: "engagement" becomes "year"
+# exit: 1
+# digest: 31d173dec28cf652
+FAIL  pilot-prefill. a planted defect made the check fail at public/site.js:31: word: "engagement" becomes "year" (exit 1)
+▶ in the browser
+  ✖ every starter pilot's button prefills its service (1039.632875ms)
+✖ in the browser (2635.293291ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2786.960208
+
+✖ failing tests:
+
+test at tests/site.test.mjs:402:3
+✖ every starter pilot's button prefills its service (1039.632875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - 'We would like to scope the Document AI pilot.'
+  
+      at TestContext.<anonymous> (file://<project>/tests/site.test.mjs:406:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Promise.all (index 19)
+      at async Suite.run (node:internal/test_runner/test:1905:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'We would like to scope the Document AI pilot.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

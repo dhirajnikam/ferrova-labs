@@ -1,0 +1,63 @@
+$ node --test --test-name-pattern 'postcondition: the summary' tests/readiness.test.mjs
+mutate summary-post
+files public/readiness.js
+planted 25 of 183 possible edits (sampled, seed 1, at most 25).
+killed    6. The check failed on a planted defect.
+survived  19. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     6 of 25 caught of the defects that ran, 24%.
+
+survivors. Each is a defect the check did not notice.
+  public/readiness.js:8  word: "knowledge" becomes "forecast"
+  public/readiness.js:9  word: "unsure" becomes "documents"
+  public/readiness.js:16  word: "process" becomes "support"
+  public/readiness.js:16  word: "process" becomes "forecast"
+  public/readiness.js:19  word: "metric" becomes "data"
+  public/readiness.js:26  word: "None" becomes "forecast"
+  public/readiness.js:28  word: "tech" becomes "documents"
+  public/readiness.js:28  word: "tech" becomes "knowledge"
+  public/readiness.js:28  word: "tech" becomes "unsure"
+  public/readiness.js:33  arithmetic: * becomes /
+  public/readiness.js:37  word: "ai" becomes "knowledge"
+  public/readiness.js:40  word: "ai" becomes "documents"
+  public/readiness.js:40  word: "ai" becomes "data"
+  public/readiness.js:41  word: "ai" becomes "support"
+  public/readiness.js:54  logic: || becomes &&
+  public/readiness.js:55  number: 0 becomes 1
+  public/readiness.js:69  compare: <= becomes <
+  public/readiness.js:71  word: "foundations" becomes "data"
+  public/readiness.js:85  compare: === becomes !==
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  public/readiness.js:8  word: "knowledge" becomes "forecast"
+  survived  public/readiness.js:9  word: "unsure" becomes "documents"
+  survived  public/readiness.js:16  word: "process" becomes "support"
+  survived  public/readiness.js:16  word: "process" becomes "forecast"
+  survived  public/readiness.js:19  word: "metric" becomes "data"
+  survived  public/readiness.js:26  word: "None" becomes "forecast"
+  survived  public/readiness.js:28  word: "tech" becomes "documents"
+  survived  public/readiness.js:28  word: "tech" becomes "knowledge"
+  survived  public/readiness.js:28  word: "tech" becomes "unsure"
+  survived  public/readiness.js:33  arithmetic: * becomes /
+  survived  public/readiness.js:37  word: "ai" becomes "knowledge"
+  survived  public/readiness.js:40  word: "ai" becomes "documents"
+  survived  public/readiness.js:40  word: "ai" becomes "data"
+  survived  public/readiness.js:41  word: "ai" becomes "support"
+  survived  public/readiness.js:54  logic: || becomes &&
+  survived  public/readiness.js:55  number: 0 becomes 1
+  killed    public/readiness.js:60  word: "scale" becomes "unsure". exit 1
+  killed    public/readiness.js:60  word: "pilot" becomes "support". exit 1
+  killed    public/readiness.js:60  word: "pilot" becomes "data". exit 1
+  killed    public/readiness.js:60  word: "foundations" becomes "forecast". exit 1
+  killed    public/readiness.js:60  word: "foundations" becomes "knowledge". exit 1
+  killed    public/readiness.js:60  word: "foundations" becomes "unsure". exit 1
+  survived  public/readiness.js:69  compare: <= becomes <
+  survived  public/readiness.js:71  word: "foundations" becomes "data"
+  survived  public/readiness.js:85  compare: === becomes !==

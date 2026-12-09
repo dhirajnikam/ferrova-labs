@@ -1,0 +1,48 @@
+$ node --test --test-name-pattern 'invariant: raising' tests/readiness.test.mjs
+mutate score-mono
+files public/readiness.js (lines 50 to 57)
+planted 16 edits, every one this command can make here.
+killed    3. The check failed on a planted defect.
+survived  13. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     3 of 16 caught of the defects that ran, 18.8%.
+
+survivors. Each is a defect the check did not notice.
+  public/readiness.js:50  logic: && becomes ||
+  public/readiness.js:50  compare: >= becomes >
+  public/readiness.js:50  number: 0 becomes 1
+  public/readiness.js:50  logic: && becomes ||
+  public/readiness.js:50  number: 3 becomes 4
+  public/readiness.js:54  condition: !answers || !QUESTIONS.every(({ id }) => isAnswer(answers[id])) becomes true
+  public/readiness.js:54  condition: !answers || !QUESTIONS.every(({ id }) => isAnswer(answers[id])) becomes false
+  public/readiness.js:54  operand: delete !answers ||
+  public/readiness.js:54  operand: delete || !QUESTIONS.every(({ id }) => isAnswer(answers[id]))
+  public/readiness.js:54  logic: || becomes &&
+  public/readiness.js:55  number: 0 becomes 1
+  public/readiness.js:56  number: 100 becomes 101
+  public/readiness.js:56  arithmetic: / becomes *
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  public/readiness.js:50  logic: && becomes ||
+  survived  public/readiness.js:50  compare: >= becomes >
+  survived  public/readiness.js:50  number: 0 becomes 1
+  survived  public/readiness.js:50  logic: && becomes ||
+  killed    public/readiness.js:50  compare: <= becomes <. exit 1
+  survived  public/readiness.js:50  number: 3 becomes 4
+  survived  public/readiness.js:54  condition: !answers || !QUESTIONS.every(({ id }) => isAnswer(answers[id])) becomes true
+  survived  public/readiness.js:54  condition: !answers || !QUESTIONS.every(({ id }) => isAnswer(answers[id])) becomes false
+  survived  public/readiness.js:54  operand: delete !answers ||
+  survived  public/readiness.js:54  operand: delete || !QUESTIONS.every(({ id }) => isAnswer(answers[id]))
+  survived  public/readiness.js:54  logic: || becomes &&
+  killed    public/readiness.js:55  arithmetic: + becomes -. exit 1
+  survived  public/readiness.js:55  number: 0 becomes 1
+  survived  public/readiness.js:56  number: 100 becomes 101
+  killed    public/readiness.js:56  arithmetic: * becomes /. exit 1
+  survived  public/readiness.js:56  arithmetic: / becomes *

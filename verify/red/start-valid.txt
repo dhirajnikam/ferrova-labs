@@ -1,0 +1,33 @@
+# made by 100x verify mutate
+# command: node --test --test-name-pattern 'invariant: every result' tests/readiness.test.mjs
+# defect: public/readiness.js:37 word: "ai" becomes "knowledge"
+# exit: 1
+# digest: 7e93a69830e76c9c
+FAIL  start-valid. a planted defect made the check fail at public/readiness.js:37: word: "ai" becomes "knowledge" (exit 1)
+✖ invariant: every result names a first step whose service exists in the contact form, and gaps are exactly the answers worth 0 or 1 (4.76825ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 164.665625
+
+✖ failing tests:
+
+test at tests/readiness.test.mjs:60:1
+✖ invariant: every result names a first step whose service exists in the contact form, and gaps are exactly the answers worth 0 or 1 (4.76825ms)
+  AssertionError [ERR_ASSERTION]: documents {"data":3,"process":3,"metric":2,"owner":0,"rules":0,"tech":0} -> knowledge
+      at TestContext.<anonymous> (file://<project>/tests/readiness.test.mjs:64:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

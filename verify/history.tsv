@@ -1,0 +1,31 @@
+ts	id	event	commit	hash	note	result
+2026-12-09T05:27:30Z	score-pre	add	fdd12d8	bff54fb1201268bc	No score, result or summary until all six questions have a valid answer 0..3	unchecked
+2026-12-09T05:27:30Z	score-post	add	fdd12d8	bff54fb1201268bc	Score is round(100*points/18), an integer 0..100, band cut at 40 and 75, over all 4096 answer sets	unchecked
+2026-12-09T05:27:31Z	score-mono	add	fdd12d8	bff54fb1201268bc	Raising any one answer never lowers the score	unchecked
+2026-12-09T05:27:31Z	start-valid	add	fdd12d8	bff54fb1201268bc	Every result's first step is a service in the contact form, and gaps are exactly the answers worth 0 or 1	unchecked
+2026-12-09T05:27:31Z	summary-post	add	fdd12d8	bff54fb1201268bc	The form summary states score, first step and every answer, under 2000 characters	unchecked
+2026-12-09T05:27:31Z	hand-cases	add	fdd12d8	bff54fb1201268bc	Hand-worked cases: all lowest 0, all highest 100, 7/18 = 39 foundations data sprint, 13/18 = 72 pilot	unchecked
+2026-12-09T05:27:37Z	check-live	add	fdd12d8	0187a003555bdb89	After the sixth answer and Next, the result renders with score, band and first step and takes focus, with no further action (assuming JS runs)	unchecked
+2026-12-09T05:27:37Z	check-handoff	add	fdd12d8	0187a003555bdb89	Send this to an engineer sets the form's service to the first step, engagement to pilot and the message to the summary, and focuses the name field	unchecked
+2026-12-09T05:27:37Z	score-pre	run	fdd12d8	bff54fb1201268bc	exit 0, 0.3 s	holds
+2026-12-09T05:27:38Z	score-post	run	fdd12d8	bff54fb1201268bc	exit 0, 0.3 s	holds
+2026-12-09T05:27:38Z	score-mono	run	fdd12d8	bff54fb1201268bc	exit 0, 0.3 s	holds
+2026-12-09T05:27:38Z	start-valid	run	fdd12d8	bff54fb1201268bc	exit 0, 0.4 s	holds
+2026-12-09T05:27:38Z	summary-post	run	fdd12d8	bff54fb1201268bc	exit 0, 0.7 s	holds
+2026-12-09T05:27:39Z	hand-cases	run	fdd12d8	bff54fb1201268bc	exit 0, 0.4 s	holds
+2026-12-09T05:27:40Z	check-live	run	fdd12d8	0187a003555bdb89	exit 0, 2.3 s	holds
+2026-12-09T05:27:42Z	check-handoff	run	fdd12d8	0187a003555bdb89	exit 0, 1.7 s	holds
+2026-12-09T05:27:51Z	score-pre	mutate	fdd12d8	bff54fb1201268bc	killed 1, survived 24, invalid 0. 25 planted of 183 possible, seed 1. Report in verify/mutation/score-pre.txt	killed 1 of 25
+2026-12-09T05:27:55Z	score-post	mutate	fdd12d8	bff54fb1201268bc	killed 8, survived 17, invalid 0. 25 planted of 183 possible, seed 1. Report in verify/mutation/score-post.txt	killed 8 of 25
+2026-12-09T05:27:59Z	score-mono	mutate	fdd12d8	bff54fb1201268bc	killed 0, survived 25, invalid 0. 25 planted of 183 possible, seed 1. Report in verify/mutation/score-mono.txt	killed 0 of 25
+2026-12-09T05:28:03Z	start-valid	mutate	fdd12d8	bff54fb1201268bc	killed 9, survived 16, invalid 0. 25 planted of 183 possible, seed 1. Report in verify/mutation/start-valid.txt	killed 9 of 25
+2026-12-09T05:28:08Z	summary-post	mutate	fdd12d8	bff54fb1201268bc	killed 6, survived 19, invalid 0. 25 planted of 183 possible, seed 1. Report in verify/mutation/summary-post.txt	killed 6 of 25
+2026-12-09T05:28:13Z	hand-cases	mutate	fdd12d8	bff54fb1201268bc	killed 14, survived 11, invalid 0. 25 planted of 183 possible, seed 1. Report in verify/mutation/hand-cases.txt	killed 14 of 25
+2026-12-09T05:28:25Z	score-mono	mutate	fdd12d8	bff54fb1201268bc	killed 3, survived 13, invalid 0. 16 planted. Report in verify/mutation/score-mono.txt	killed 3 of 16
+2026-12-09T05:28:28Z	score-pre	mutate	fdd12d8	bff54fb1201268bc	killed 7, survived 6, invalid 0. 13 planted. Report in verify/mutation/score-pre.txt	killed 7 of 13
+2026-12-09T05:28:34Z	score-post	mutate	fdd12d8	bff54fb1201268bc	killed 3, survived 5, invalid 0. 8 planted of 183 possible, seed 1. Report in verify/mutation/score-post.txt	killed 3 of 8
+2026-12-09T05:28:52Z	check-live	mutate	fdd12d8	0187a003555bdb89	killed 7, survived 1, invalid 0. 8 planted of 147 possible, seed 1. Report in verify/mutation/check-live.txt	killed 7 of 8
+2026-12-09T05:29:06Z	check-handoff	mutate	fdd12d8	0187a003555bdb89	killed 7, survived 1, invalid 0. 8 planted of 147 possible, seed 1. Report in verify/mutation/check-handoff.txt	killed 7 of 8
+2026-12-09T05:29:15Z	pilot-prefill	add	fdd12d8	2448661a469f9917	A starter pilot button sets its service and pilot engagement, and names the pilot only in an empty message	unchecked
+2026-12-09T05:29:29Z	pilot-prefill	mutate	fdd12d8	2448661a469f9917	killed 1, survived 7, invalid 0. 8 planted of 302 possible, seed 1. Report in verify/mutation/pilot-prefill.txt	killed 1 of 8
+2026-12-09T05:29:29Z	waived-tools-build-pages-py	waive	fdd12d8		static page generator: markup and copy; its output is checked by the link, nav, content and icon tests in tests/site.test.mjs	waived

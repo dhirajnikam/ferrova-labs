@@ -1,0 +1,33 @@
+# made by 100x verify mutate
+# command: node --test --test-name-pattern 'invariant: raising' tests/readiness.test.mjs
+# defect: public/readiness.js:50 compare: <= becomes <
+# exit: 1
+# digest: fbb98a2d8d9f8165
+FAIL  score-mono. a planted defect made the check fail at public/readiness.js:50: compare: <= becomes < (exit 1)
+✖ invariant: raising any one answer never lowers the score (2.227ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 193.107791
+
+✖ failing tests:
+
+test at tests/readiness.test.mjs:53:1
+✖ invariant: raising any one answer never lowers the score (2.227ms)
+  AssertionError [ERR_ASSERTION]: {"data":2,"process":0,"metric":0,"owner":0,"rules":0,"tech":0} +data
+      at TestContext.<anonymous> (file://<project>/tests/readiness.test.mjs:56:49)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
