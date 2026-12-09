@@ -44,6 +44,7 @@ describe("pages and links", () => {
         if (/^(https?:|mailto:|tel:)/.test(href)) continue;
         const [pathAndQuery, hash] = href.replace(/&amp;/g, "&").split("#");
         const target = pathAndQuery.split("?")[0] || p;
+        if (/\.svg$/.test(target)) { if (!(await fetch(`${base}/${target}`)).ok) broken.push(`${p} → ${href} (no file)`); continue; }
         if (!ids[target]) { broken.push(`${p} → ${href} (no page)`); continue; }
         if (hash && !ids[target].has(hash)) broken.push(`${p} → ${href} (no #${hash})`);
       }
@@ -64,13 +65,13 @@ describe("pages and links", () => {
   const SOLUTIONS = ["ai", "ml", "compliance", "data", "software", "cloud"];
 
   test("it is one page: navigation jumps to sections, and only the 404 page is separate", async () => {
-    assert.deepEqual([...PAGES].sort(), ["404.html", "index.html"]);
+    assert.deepEqual([...PAGES].sort(), ["404.html", "brand.html", "index.html"]);
     const html = await (await fetch(`${base}/index.html`)).text();
     for (const cls of ["nav", "menu-panel"]) {
       const nav = html.match(new RegExp(`<nav class="${cls}"[^>]*>([\\s\\S]*?)<\\/nav>`))[1];
-      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["#services", "#industries", "#approach", "#engage", "#faq", "#contact"], cls);
+      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["#services", "#pilots", "#check", "#industries", "#security", "#faq", "#contact"], cls);
     }
-    for (const id of ["services", "industries", "foundations", "approach", "engage", "faq", "about", "contact", "contact-form"]) assert.match(html, new RegExp(`id="${id}"`), id);
+    for (const id of ["services", "check", "check-app", "pilots", "industries", "foundations", "approach", "engage", "security", "faq", "about", "contact", "contact-form"]) assert.match(html, new RegExp(`id="${id}"`), id);
     const lost = await (await fetch(`${base}/404.html`)).text();
     assert.match(lost, /href="index\.html#contact"/, "404 links back into the page");
   });
@@ -139,7 +140,7 @@ describe("pages and links", () => {
     }
     for (const p of PAGES) {
       const html = await (await fetch(`${base}/${p}`)).text();
-      for (const href of ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest"]) assert.ok(html.includes(`href="${href}?v=3"`), `${p} missing ${href}`);
+      for (const href of ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest"]) assert.ok(html.includes(`href="${href}?v=4"`), `${p} missing ${href}`);
       assert.match(html, /og:image" content="https:\/\/[^"]+\/og\.png"/, p);
     }
     for (const icon of JSON.parse(await (await fetch(`${base}/site.webmanifest`)).text()).icons) assert.equal((await fetch(`${base}/${icon.src}`)).status, 200, icon.src);

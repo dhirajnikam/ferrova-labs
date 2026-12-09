@@ -64,11 +64,28 @@ def social_links(cls):
 # ponytail: static hosting has no server. Set a form service URL that accepts JSON POSTs (Formspree, Getform, a serverless function)
 # and enquiries arrive directly; empty = the form opens the visitor's email app, which loses webmail and phone users.
 FORM_ENDPOINT = ""
-NAV = [("#services", "Services"), ("#industries", "Industries"), ("#approach", "Approach"), ("#engage", "Ways to work"), ("#faq", "FAQ")]
+NAV = [("#services", "Services"), ("#pilots", "Pilots"), ("#check", "Readiness check"), ("#industries", "Industries"), ("#security", "Security"), ("#faq", "FAQ")]
+FOOT_NAV = NAV[:5] + [("#approach", "Approach"), ("#engage", "Ways to work"), ("#faq", "FAQ")]
 CTA = "Get a pilot proposal"
 
-# Logo: a rounded S for Samadhan ("solution"), completed by a saffron dot: the bindu, the point where the problem resolves.
-MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 10H17a6 6 0 0 0-6 6v2a6 6 0 0 0 6 6h14a6 6 0 0 1 6 6v2a6 6 0 0 1-6 6H11" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38.5" cy="10" r="4" fill="#F28C1E"/></svg>'
+# Logo. Two concepts behind one switch; LOGO picks the one the whole site, the icons and the social card use.
+#  "joined": an S made of two identical pieces put together, ivory and saffron, on an indigo tile. Samadhan comes from
+#            sam + ā + dhā, "to put together": the mark is the name. Point-symmetric, so it sits square at any size.
+#  "bindu":  one heavy S whose top bar ends in a saffron dot, the bindu, the point where the problem resolves.
+LOGO = "joined"
+INK_HEX, IVORY_HEX, SAFFRON_HEX = "#1A1F4B", "#F7F1E6", "#F28C1E"
+def logo_paths(name=LOGO, top=IVORY_HEX, bottom=SAFFRON_HEX):
+    """The mark's strokes on a 48-unit grid, without the tile."""
+    if name == "joined":
+        return (f'<path d="M36 10H18a7 7 0 0 0 0 14h5.4" fill="none" stroke="{top}" stroke-width="7.5"/>'
+                f'<path d="M24.6 24h5.4a7 7 0 0 1 0 14H12" fill="none" stroke="{bottom}" stroke-width="7.5"/>')
+    return (f'<path d="M33 10H18a7 7 0 0 0 0 14h12a7 7 0 0 1 0 14H11" fill="none" stroke="{top}" stroke-width="7.5"/>'
+            f'<circle cx="38.6" cy="10" r="4.2" fill="{bottom}"/>')
+def logo_svg(name=LOGO, rx=11, size=None, tile=INK_HEX, **kw):
+    """Standalone SVG: the mark on its tile. rx=0 gives a full-bleed square for app icons, which the OS rounds itself."""
+    dims = f' width="{size}" height="{size}"' if size else ""
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"{dims}><rect width="48" height="48" rx="{rx}" fill="{tile}"/>{logo_paths(name, **kw)}</svg>'
+MARK = logo_svg().replace('<svg xmlns="http://www.w3.org/2000/svg"', '<svg class="mark" aria-hidden="true"')
 WORDMARK = f'<span class="brand-name">{BRAND}<span> AI</span></span>'
 
 def header(home):
@@ -158,6 +175,41 @@ INDUSTRIES = [
   ("SaaS & startups", "software", ["LLM features built into your product", "Evaluations and guardrails before launch", "Cloud and GPU spend kept in check"]),
 ]
 
+# ---------- starter pilots: id, name, service, what it takes on, you bring, you get, the number it moves ----------
+# Pre-scoped starting points, adapted to each client. Services, not products: no durations or prices until a proposal.
+PILOTS = [
+  ("docs", "Document AI pilot", "ai", "Invoices, GST bills, KYC files or claims read into clean data and checked against your rules.",
+   "A few hundred real documents and the fields your team keys in today", "Extraction with a confidence score on every field, a review queue for the unsure ones, export to your ERP or sheet", "Minutes of manual entry per document · error rate"),
+  ("support", "Support agent pilot", "ai", "Common customer questions answered on chat, email or WhatsApp, in English and Indian languages, with the rest handed to your team.",
+   "Past tickets or chats and your help content", "An agent on one channel, tested on your real tickets, with clear hand-off rules", "First-reply time · share resolved without a person"),
+  ("knowledge", "Knowledge assistant pilot", "ai", "Staff ask in plain words and get answers from your policies, manuals and SOPs, with the source linked.",
+   "The documents people search today, and the questions they ask", "A private assistant with access rules, a source on every answer and an accuracy test", "Time to find an answer · questions sent to experts"),
+  ("forecast", "Forecasting pilot", "ml", "Demand, stock, cash or volume forecast from your own history, by product, store or plant.",
+   "Two or more years of sales, stock or volume history", "A forecast scored against your current method on months it never saw, in a sheet or dashboard", "Forecast error against today · stock-outs and excess stock"),
+  ("foundations", "Data foundations sprint", "data", "The data one use case needs, brought into one tested place with one agreed definition for each number.",
+   "Access to the systems involved and one person who knows them", "Pipelines with tests and alerts, a data quality report, and a list of what the pilot can rely on", "Data freshness · failed loads"),
+  ("governance", "AI governance check", "compliance", "Your AI systems listed and mapped to the DPDP Act, MeitY’s guidelines and your sector regulator’s rules.",
+   "A list of the AI tools in use and who owns each", "A risk register, a gap analysis and the documents that close the top gaps", "Systems assessed · open risks closed"),
+]
+
+# ---------- tools we build with: named as tools, never as partners ----------
+TOOLS = [
+  ("Models", ["OpenAI GPT", "Anthropic Claude", "Google Gemini", "Meta Llama", "Open models on your own servers"]),
+  ("AI frameworks", ["LangGraph", "LlamaIndex", "PyTorch", "scikit-learn", "Hugging Face"]),
+  ("Data", ["PostgreSQL + pgvector", "Snowflake", "Databricks", "BigQuery", "dbt", "Airflow"]),
+  ("Cloud & delivery", ["AWS", "Microsoft Azure", "Google Cloud", "Docker", "Kubernetes", "Terraform"]),
+]
+
+# ---------- security: how client data is handled ----------
+SECURITY = [
+  ("shield", "Your cloud, or India", "We work inside your own cloud account, or in Indian regions such as Mumbai or Hyderabad when data must stay in India."),
+  ("users", "Named people only", "Only the people on your project get access, each with their own login, removed when the engagement ends."),  # OWNER: confirm removal at end
+  ("brain", "Not used to train models", "Your data is never used to train models for anyone else. We use model APIs on terms that do not train on it."),  # OWNER: confirm before launch
+  ("file", "Less personal data", "We mask or leave out personal data that a use case does not need, and map the rest under the DPDP Act."),  # OWNER: confirm
+  ("check", "Logged and tested", "Access is logged, and every change runs the test set built from your real cases before it ships."),
+  ("x", "Deleted at the end", "When the work is handed over, the copies of your data we hold are deleted, and we confirm it in writing."),  # OWNER: confirm before launch
+]
+
 # ---------- FAQ: the questions a buyer asks before sending the form ----------
 FAQ = [
   ("How much does a pilot cost?", "It depends on the workflow and the data involved, so we don’t publish a rate card. Your proposal states a fixed scope, cost and timeline before any work starts, and nothing beyond it is billed without your approval."),
@@ -200,10 +252,10 @@ def page(file, title, desc, body, home=True):
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&amp;text=%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%A7%E0%A4%BE%E0%A4%A8&amp;display=swap" rel="stylesheet">
 {f'<link rel="canonical" href="{SITE_URL}">' if home else '<meta name="robots" content="noindex">'}
-<link rel="icon" href="favicon.ico?v=3" sizes="48x48">
-<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
-<link rel="manifest" href="site.webmanifest?v=3">
+<link rel="icon" href="favicon.ico?v=4" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+<link rel="manifest" href="site.webmanifest?v=4">
 <link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text summary for AI assistants">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -216,13 +268,14 @@ def page(file, title, desc, body, home=True):
 <footer class="foot">
   <div class="wrap foot-row">
     <a class="brand" href="{foot_p or '#top'}" aria-label="{BRAND} AI home">{MARK}{WORDMARK}</a>
-    <nav aria-label="Footer">{"".join(f'<a href="{foot_p}{h}">{t}</a>' for h, t in NAV)}<a href="{foot_p}#about">About</a><a href="{foot_p}#contact">Contact</a></nav>
+    <nav aria-label="Footer">{"".join(f'<a href="{foot_p}{h}">{t}</a>' for h, t in FOOT_NAV)}<a href="{foot_p}#about">About</a><a href="{foot_p}#contact">Contact</a></nav>
     {social_links("social")}
-    <p><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> · © <span id="year">2026</span> {BRAND} AI, India · <span lang="hi">समाधान</span> means solution · Photography via Unsplash</p>
+    <p><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> · © <span id="year">2026</span> {BRAND} AI, India · <span lang="hi">समाधान</span> means solution · <a href="brand.html">Brand</a> · Photography via Unsplash</p>
   </div>
 </footer>
 {f'<a class="mcta btn btn-accent" href="#contact" data-engagement="pilot">{CTA} {ico("arrow", "ico ico-sm")}</a>' if home else ""}
 <script src="site.js" defer></script>
+{'<script type="module" src="check.js"></script>' if home else ""}
 </body>
 </html>"""
     with open(os.path.join(OUT, file), "w") as f:
@@ -242,6 +295,12 @@ svc_rows = "".join(
   f'<p class="measure"><span>Impact we measure</span>{measure}</p>{to_contact("Talk to us about this", cid)}</div>{pv}</div></details>'
   for i, (cid, name, outcome, what, measure, uses, pv) in enumerate(CAPS))
 
+pilot_cards = "".join(
+  f'<article class="pilot" id="p-{pid}"><p class="tag">{i + 1:02} · {esc(SERVICE_NAMES[sid])}</p><h3>{name}</h3><p class="pl-what">{what}</p>'
+  f'<dl><div><dt>You bring</dt><dd>{bring}</dd></div><div><dt>You get</dt><dd>{get}</dd></div><div><dt>The number it moves</dt><dd>{moves}</dd></div></dl>'
+  f'{to_contact("Scope this pilot", sid)}</article>'
+  for i, (pid, name, sid, what, bring, get, moves) in enumerate(PILOTS))
+
 svc_opts = "".join(f'<option value="{v}">{esc(t)}</option>' for v, t in [("unsure", "Not sure yet"), *SERVICE_NAMES.items()])
 eng_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in [("unsure", "Not sure yet"), ("pilot", "Pilot"), ("project", "Project"), ("team", "Dedicated team")])
 
@@ -254,7 +313,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Your problem. <em>Our samadhan.</em></h1>
       <div class="hero-side">
         <p class="lede">We build <b>AI agents, document automation and machine learning</b> for Indian businesses, with the data, cloud and software underneath, and prove each one on your own data before you scale.</p>
-        <div class="actions">{to_contact(CTA, cls="btn btn-accent")}<a href="#industries" class="btn btn-line">See it in your industry</a></div>
+        <div class="actions">{to_contact(CTA, cls="btn btn-accent")}<a href="#check" class="btn btn-line">Check your AI readiness</a></div>
         <ul class="proof" aria-label="How we work">{"".join(f'<li>{ico("check", "ico ico-sm")}{t}</li>' for t in PROOF)}</ul>
       </div>
     </div>
@@ -285,10 +344,34 @@ f"""<section class="hero" aria-labelledby="hero-title">
   </div>
 </section>
 
+
+<section class="sec alt" id="check" aria-labelledby="check-title">
+  <div class="wrap check-grid">
+    <div class="sec-head">
+      {kicker("02", "Readiness check")}
+      <h2 id="check-title">Is your business <em>ready for AI?</em></h2>
+      <p class="lede">Six questions, about a minute. You get a score, the gaps that would slow a pilot down, and the first step we would suggest.</p>
+      <p class="ck-honest">{ico("shield", "ico ico-sm")}<span>A self-assessment, not an audit. It runs in your browser and sends nothing unless you choose to share the result.</span></p>
+    </div>
+    <div class="check" id="check-app" aria-live="polite"><noscript><p>The check needs JavaScript. <a href="#contact">Tell us about your project</a> and an engineer will assess it with you.</p></noscript></div>
+  </div>
+</section>
+
+<section class="sec" id="pilots" aria-labelledby="pilots-title">
+  <div class="wrap">
+    <div class="sec-head">
+      {kicker("03", "Starter pilots")}
+      <h2 id="pilots-title">Six pilots, <em>ready to scope.</em></h2>
+      <p class="lede">Pre-scoped starting points that we shape around your workflow and data. Each one ends with a go or no-go on the number it moves.</p>
+    </div>
+    <div class="pilots">{pilot_cards}</div>
+  </div>
+</section>
+
 <section class="sec alt" id="industries" aria-labelledby="ind-title">
   <div class="wrap">
     <div class="sec-head">
-      {kicker("02", "Industries")}
+      {kicker("04", "Industries")}
       <h2 id="ind-title">Where AI pays off <em>in your business.</em></h2>
       <p class="lede">Common starting points we build for. Each one can become a pilot, with the number it has to move agreed up front.</p>
     </div>
@@ -300,7 +383,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
     <div class="stack-grid">
       <div class="sec-head">
-        {kicker("03", "Foundations")}
+        {kicker("05", "Foundations")}
         <h2 id="stack-title">AI on <em>solid foundations.</em></h2>
         <p class="lede">AI projects often stall on what’s underneath. We build the whole stack, so the system that impresses in a demo still works a year later. Governance runs through every layer.</p>
       </div>
@@ -318,6 +401,10 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <p>Frameworks we align to<br><small>Alignment, not certification</small></p>
       <ul><li>DPDP Act &amp; Rules 2025</li><li>India AI Governance Guidelines</li><li>RBI FREE-AI</li><li>CERT-In directions</li><li>ISO/IEC 42001</li><li>ISO/IEC 27001</li><li>EU AI Act</li><li>GDPR</li><li>OWASP Top 10 for LLMs</li></ul>
     </div>
+    <div class="tools">
+      <p>Tools we build with<br><small>Tools we use, not partnerships or endorsements</small></p>
+      <dl>{"".join(f'<div><dt>{g}</dt><dd>{" · ".join(esc(t) for t in items)}</dd></div>' for g, items in TOOLS)}</dl>
+    </div>
   </div>
 </section>
 
@@ -326,7 +413,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
     <figure class="tall">{photo("whiteboard", "Two people sketching a plan on a whiteboard", sizes="(max-width: 900px) 100vw, 40vw")}</figure>
     <div>
       <div class="sec-head">
-        {kicker("04", "Approach")}
+        {kicker("06", "Approach")}
         <h2 id="approach-title">Proof <em>before you scale.</em></h2>
         <p class="lede">Every engagement starts small, on one workflow, with a number agreed up front.</p>
       </div>
@@ -347,7 +434,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
 <section class="sec alt" id="engage" aria-labelledby="engage-title">
   <div class="wrap">
     <div class="sec-head">
-      {kicker("05", "Ways to work")}
+      {kicker("07", "Ways to work")}
       <h2 id="engage-title">Start small. <em>Grow when it pays.</em></h2>
     </div>
     <div class="models">
@@ -362,10 +449,21 @@ f"""<section class="hero" aria-labelledby="hero-title">
   </div>
 </section>
 
+<section class="sec dark" id="security" aria-labelledby="security-title">
+  <div class="wrap">
+    <div class="sec-head">
+      {kicker("08", "Security")}
+      <h2 id="security-title">Your data, <em>handled with care.</em></h2>
+      <p class="lede">How we treat the data you share, from the first call to the handover. Ask in the form for our answers to your security questionnaire.</p>
+    </div>
+    <div class="secs">{"".join(f'<div>{ico(i)}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in SECURITY)}</div>
+  </div>
+</section>
+
 <section class="sec" id="faq" aria-labelledby="faq-title">
   <div class="wrap faq-grid">
     <div class="sec-head">
-      {kicker("06", "Questions")}
+      {kicker("09", "Questions")}
       <h2 id="faq-title">Before you <em>get in touch.</em></h2>
       <p class="lede">Straight answers to what buyers ask us first. Anything else, ask in the form.</p>
     </div>
@@ -377,7 +475,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
     <div class="name-grid">
       <div>
-        {kicker("07", "The name")}
+        {kicker("10", "The name")}
         <p class="deva" lang="hi">समाधान</p>
         <p class="say">sa·maa·dhaan · noun</p>
       </div>
@@ -402,7 +500,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
   {photo("night-office", cls="contact-bg")}
   <div class="wrap contact-grid">
     <div>
-      {kicker("08", "Start a project")}
+      {kicker("11", "Start a project")}
       <h2 id="contact-title">Find your <em>first AI win.</em></h2>
       <p class="lede">Tell us the work you’d like AI to take on, or the number you want to move.</p>
       <ol class="next">
@@ -461,6 +559,65 @@ f"""<section class="hero lost" aria-labelledby="page-title">
     <div class="actions"><a class="btn btn-ink" href="index.html">Go to the homepage</a><a class="btn btn-line" href="index.html#contact">Start a project</a></div>
   </div>
 </section>""", home=False)
+
+# ---------- brand sheet: both logo concepts, lockups, clear space, colours (noindex) ----------
+ALT = "bindu" if LOGO == "joined" else "joined"
+LOGO_NOTES = {"joined": ("Joined S", "Two identical pieces put together into one S. Samadhan comes from <i>sam + ā + dhā</i>, to put together, so the mark is the name. It turns 180° onto itself, so it sits square at every size."),
+              "bindu": ("Bindu S", "One heavy S whose top bar ends in a saffron dot, the bindu: the point where a problem resolves.")}
+def concept(name):
+    title, note = LOGO_NOTES[name]
+    on = name == LOGO
+    return (f'<article class="bconcept{" on" if on else ""}"><p class="tag">{"In use" if on else "Alternative"}</p>'
+            f'<div class="btile">{logo_svg(name, size=160)}</div><h3>{title}</h3><p>{note}</p>'
+            f'<a class="link" href="logo-{name}.svg" download>Download SVG {ico("arrow", "ico ico-sm")}</a></article>')
+def lockup(cls, top, bottom, tile):
+    return (f'<div class="block {cls}"><span class="brand">{logo_svg(top=top, bottom=bottom, tile=tile).replace("<svg xmlns", "<svg class=\"mark\" aria-hidden=\"true\" xmlns")}{WORDMARK}</span></div>')
+SWATCHES = [("Indigo ink", INK_HEX, "Text, the tile, dark sections"), ("Ivory paper", IVORY_HEX, "Page background, the top piece"), ("Saffron", SAFFRON_HEX, "The one accent: the bottom piece, buttons"), ("Deep saffron", "#A84B00", "Saffron for text on ivory (4.5:1)"), ("Night", "#141838", "Footer and dark panels")]
+page("brand.html", f"Brand: {BRAND} AI", f"The {BRAND} AI logo, colours and how to use them.",
+f"""<section class="hero brand-hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <p class="eyebrow">Brand</p>
+    <h1 id="page-title">The mark, <em>put together.</em></h1>
+    <p class="lede">The {BRAND} AI logo, the colours around it and the few rules that keep it looking the same everywhere.</p>
+    <div class="bconcepts">{concept(LOGO)}{concept(ALT)}</div>
+  </div>
+</section>
+<section class="sec alt" aria-labelledby="use-title">
+  <div class="wrap">
+    <div class="sec-head">{kicker("01", "Using it")}<h2 id="use-title">Lockups <em>and limits.</em></h2></div>
+    <div class="blocks">
+      {lockup("light", IVORY_HEX, SAFFRON_HEX, INK_HEX)}
+      {lockup("dark", IVORY_HEX, SAFFRON_HEX, "#2B3270")}
+      {lockup("mono", IVORY_HEX, IVORY_HEX, INK_HEX)}
+    </div>
+    <ul class="brules">
+      <li><b>Clear space</b>Keep a quarter of the tile’s width empty on every side.</li>
+      <li><b>Smallest size</b>16 px on screen, 6 mm in print. Below that, use the name alone.</li>
+      <li><b>One colour</b>Ivory on indigo, or indigo on ivory, when saffron cannot print.</li>
+      <li><b>Never</b>Stretch it, recolour the pieces, add shadows or put it on a busy photo.</li>
+    </ul>
+    <div class="sizes" aria-label="The mark at 64, 32 and 16 pixels">{"".join(f'<span>{logo_svg(size=px)}<small>{px} px</small></span>' for px in (64, 32, 16))}</div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="col-title">
+  <div class="wrap">
+    <div class="sec-head">{kicker("02", "Colour")}<h2 id="col-title">Ivory, indigo, <em>one saffron.</em></h2></div>
+    <ul class="swatches">{"".join(f'<li><span style="background:{hx}"></span><b>{n}</b><code>{hx}</code><small>{u}</small></li>' for n, hx, u in SWATCHES)}</ul>
+    <p class="btype">Headings in <b>Fraunces</b>, text in <b>Hanken Grotesk</b>, labels in <b>JetBrains Mono</b>.</p>
+  </div>
+</section>""", home=False)
+
+# Icon sources follow the logo switch, so tools/make_icons.sh renders whichever mark is in use.
+for name in ("joined", "bindu"):
+    with open(os.path.join(OUT, f"logo-{name}.svg"), "w") as f: f.write(logo_svg(name) + "\n")
+with open(os.path.join(OUT, "favicon.svg"), "w") as f: f.write(logo_svg(rx=10) + "\n")
+TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
+with open(os.path.join(TOOLS_DIR, "icon.svg"), "w") as f: f.write(logo_svg(rx=0) + "\n")
+og_path = os.path.join(TOOLS_DIR, "og.svg")
+og = open(og_path).read()
+og = re.sub(r'<g id="mark"[^\n]*</g>|<g transform="translate\(96 96\) scale\(2\.5\)">[^\n]*</g>',
+            f'<g id="mark" transform="translate(96 96) scale(2.5)"><rect width="48" height="48" rx="11" fill="{INK_HEX}"/>{logo_paths()}</g>', og, count=1)
+with open(og_path, "w") as f: f.write(og)
 
 # ---------- llms.txt (llmstxt.org format: a plain summary for AI assistants and crawlers) ----------
 U = SITE_URL + "index.html"
