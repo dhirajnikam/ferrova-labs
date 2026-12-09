@@ -61,3 +61,13 @@ ts	id	event	commit	hash	note	result
 2026-12-09T05:45:48Z	check-handoff	run	2b5b948	49038d14389c4a59	exit 0, 1.7 s	holds
 2026-12-09T05:45:49Z	pilot-prefill	run	2b5b948	cfe92acfed60a824	exit 0, 1.7 s	holds
 2026-12-09T05:45:51Z	result-explains	run	2b5b948	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:46:25Z	score-pre	run	2563901	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:46:25Z	score-post	run	2563901	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:46:26Z	score-mono	run	2563901	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:46:26Z	start-valid	run	2563901	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:46:26Z	summary-post	run	2563901	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:46:26Z	hand-cases	run	2563901	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:46:27Z	check-live	run	2563901	49038d14389c4a59	exit 0, 3.1 s	holds
+2026-12-09T05:46:30Z	check-handoff	run	2563901	49038d14389c4a59	exit 0, 1.6 s	holds
+2026-12-09T05:46:31Z	pilot-prefill	run	2563901	cfe92acfed60a824	exit 0, 1.6 s	holds
+2026-12-09T05:46:33Z	result-explains	run	2563901	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
