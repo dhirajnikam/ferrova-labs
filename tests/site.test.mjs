@@ -391,14 +391,14 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.equal(await page.js(`document.querySelector('[data-ck=back]').hidden`), true, "no Back on the first step");
   });
 
-  test("readiness check: Send this to an engineer fills the service, pilot and message in the form", async () => {
+  test("readiness check: Send this to an engineer fills the service, engagement and message in the form", async () => {
     await page.viewport(1440, 900);
     await page.open(`${base}/index.html`);
     for (const v of [0, 1, 2, 1, 0, 1, 2]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
     await page.js(`document.querySelector('[data-ck=send]').click(); true`);
     const f = await page.js(`({ service: document.getElementById('f-service').value, engagement: document.getElementById('f-engagement').value, msg: document.getElementById('f-msg').value, focus: document.activeElement.id })`);
     assert.equal(f.service, "data");
-    assert.equal(f.engagement, "pilot");
+    assert.equal(f.engagement, "project", "a foundations result starts as a project, not a pilot");
     assert.match(f.msg, /^AI readiness self-check: 39\/100, start with the foundations\.\nArea: Documents and paperwork\. Suggested start: Data and workflow foundations sprint\./);
     assert.equal(f.focus, "f-name");
     assert.match(await page.js(`document.getElementById('form-status').textContent`), /Your result is attached/);

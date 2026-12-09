@@ -29,3 +29,35 @@ ts	id	event	commit	hash	note	result
 2026-12-09T05:29:15Z	pilot-prefill	add	fdd12d8	2448661a469f9917	A starter pilot button sets its service and pilot engagement, and names the pilot only in an empty message	unchecked
 2026-12-09T05:29:29Z	pilot-prefill	mutate	fdd12d8	2448661a469f9917	killed 1, survived 7, invalid 0. 8 planted of 302 possible, seed 1. Report in verify/mutation/pilot-prefill.txt	killed 1 of 8
 2026-12-09T05:29:29Z	waived-tools-build-pages-py	waive	fdd12d8		static page generator: markup and copy; its output is checked by the link, nav, content and icon tests in tests/site.test.mjs	waived
+2026-12-09T05:45:23Z	result-explains	add	2b5b948	8b6b0f53db24c5ad	Every result below 100 lists gaps (answers 0-1) or, with none, the answers worth 2 as next steps; foundations starts as a project, others as a pilot	unchecked
+2026-12-09T05:45:27Z	result-explains	mutate	2b5b948	8b6b0f53db24c5ad	killed 6, survived 16, invalid 0. 22 planted. Report in verify/mutation/result-explains.txt	killed 6 of 22
+2026-12-09T05:45:27Z	check-handoff	amend	2b5b948	49038d14389c4a59	was {"property":"Send this to an engineer sets the form's service to the first step, engagement to pilot and the message to the summary, and focuses the name field","covers":"public/check.js","command":"node --test --test-name-pattern 'Send this to an engineer' tests/site.test.mjs","level":"sampled"} evidence: pass-2 judge: foundations results now start as a project	unchecked
+2026-12-09T05:45:27Z	score-pre	run	2b5b948	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:45:27Z	score-post	run	2b5b948	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:45:28Z	score-mono	run	2b5b948	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:45:28Z	start-valid	run	2b5b948	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:45:28Z	summary-post	run	2b5b948	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:45:29Z	hand-cases	run	2b5b948	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:45:29Z	check-live	run	2b5b948	49038d14389c4a59	exit 0, 3.3 s	holds
+2026-12-09T05:45:32Z	check-handoff	run	2b5b948	49038d14389c4a59	exit 0, 1.7 s	holds
+2026-12-09T05:45:34Z	pilot-prefill	run	2b5b948	cfe92acfed60a824	exit 0, 1.6 s	holds
+2026-12-09T05:45:35Z	result-explains	run	2b5b948	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:45:41Z	score-pre	sync	2b5b948	8b6b0f53db24c5ad	readiness.js gained next steps and engagement; score, band, gaps and summary logic unchanged; check reran green	holds
+2026-12-09T05:45:41Z	score-post	sync	2b5b948	8b6b0f53db24c5ad	readiness.js gained next steps and engagement; score, band, gaps and summary logic unchanged; check reran green	holds
+2026-12-09T05:45:42Z	score-mono	sync	2b5b948	8b6b0f53db24c5ad	readiness.js gained next steps and engagement; score, band, gaps and summary logic unchanged; check reran green	holds
+2026-12-09T05:45:42Z	start-valid	sync	2b5b948	8b6b0f53db24c5ad	readiness.js gained next steps and engagement; score, band, gaps and summary logic unchanged; check reran green	holds
+2026-12-09T05:45:42Z	summary-post	sync	2b5b948	8b6b0f53db24c5ad	readiness.js gained next steps and engagement; score, band, gaps and summary logic unchanged; check reran green	holds
+2026-12-09T05:45:42Z	hand-cases	sync	2b5b948	8b6b0f53db24c5ad	readiness.js gained next steps and engagement; score, band, gaps and summary logic unchanged; check reran green	holds
+2026-12-09T05:45:42Z	check-live	sync	2b5b948	49038d14389c4a59	check.js reordered result (actions before gaps), scroll and engagement; site.js unchanged in prefill; check reran green	holds
+2026-12-09T05:45:43Z	pilot-prefill	sync	2b5b948	cfe92acfed60a824	check.js reordered result (actions before gaps), scroll and engagement; site.js unchanged in prefill; check reran green	holds
+2026-12-09T05:45:43Z	check-handoff	sync	2b5b948	49038d14389c4a59	check.js reordered result (actions before gaps), scroll and engagement; site.js unchanged in prefill; check reran green	holds
+2026-12-09T05:45:43Z	score-pre	run	2b5b948	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:45:43Z	score-post	run	2b5b948	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:45:44Z	score-mono	run	2b5b948	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:45:44Z	start-valid	run	2b5b948	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:45:44Z	summary-post	run	2b5b948	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:45:44Z	hand-cases	run	2b5b948	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T05:45:45Z	check-live	run	2b5b948	49038d14389c4a59	exit 0, 3.1 s	holds
+2026-12-09T05:45:48Z	check-handoff	run	2b5b948	49038d14389c4a59	exit 0, 1.7 s	holds
+2026-12-09T05:45:49Z	pilot-prefill	run	2b5b948	cfe92acfed60a824	exit 0, 1.7 s	holds
+2026-12-09T05:45:51Z	result-explains	run	2b5b948	8b6b0f53db24c5ad	exit 0, 0.3 s	holds

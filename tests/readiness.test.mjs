@@ -67,6 +67,19 @@ test("invariant: every result names a first step whose service exists in the con
   }
 });
 
+test("postcondition: a result always explains itself: gaps when any answer is 0 or 1, otherwise the answers worth 2 as next steps, and a foundations band starts as a project", () => {
+  for (const a of allAnswers()) {
+    const r = result("documents", a);
+    const low = ids.filter(id => a[id] <= 1), two = ids.filter(id => a[id] === 2);
+    assert.deepEqual(r.next.map(n => n.id), low.length ? [] : two);
+    if (r.score < 100) assert.ok(r.gaps.length + r.next.length > 0, `score ${r.score} with nothing to explain it`);
+    assert.equal(r.engagement, r.band === "foundations" ? "project" : "pilot");
+  }
+  const allTwo = Object.fromEntries(ids.map(id => [id, 2]));
+  assert.equal(score(allTwo), 67);
+  assert.equal(result("documents", allTwo).next.length, 6);
+});
+
 test("postcondition: the summary sent to the form states the score, the first step and every answer, under the form's 2000-character limit", () => {
   for (const a of allAnswers()) {
     const t = summary("support", a), r = result("support", a);

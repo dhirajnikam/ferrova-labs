@@ -14,6 +14,7 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
   <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
   <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol>
@@ -207,7 +208,7 @@ SECURITY = [
   ("brain", "Not used to train models", "We do not use your data to train models for anyone else. The model APIs we pick have terms that do not train on it."),  # OWNER: confirm before launch
   ("file", "Less personal data", "We mask or leave out personal data that a use case does not need, and map the rest under the DPDP Act."),  # OWNER: confirm
   ("check", "Logged and tested", "Access is logged, and every change runs the test set built from your real cases before it ships."),
-  ("x", "Deleted at the end", "When the work is handed over, the copies of your data we hold are deleted, and we confirm it in writing."),  # OWNER: confirm before launch
+  ("trash", "Deleted at the end", "When the work is handed over, the copies of your data we hold are deleted, and we confirm it in writing."),  # OWNER: confirm before launch
 ]
 
 # ---------- FAQ: the questions a buyer asks before sending the form ----------
@@ -313,7 +314,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Your problem. <em>Our samadhan.</em></h1>
       <div class="hero-side">
         <p class="lede">We build <b>AI agents, document automation and machine learning</b> for Indian businesses, with the data, cloud and software underneath, and prove each one on your own data before you scale.</p>
-        <div class="actions">{to_contact(CTA, cls="btn btn-accent")}<a href="#check" class="btn btn-line">Check your AI readiness</a></div>
+        <div class="actions">{to_contact(CTA, cls="btn btn-accent")}<a href="#check-app" class="btn btn-line">Check your AI readiness</a></div>
         <ul class="proof" aria-label="How we work">{"".join(f'<li>{ico("check", "ico ico-sm")}{t}</li>' for t in PROOF)}</ul>
       </div>
     </div>

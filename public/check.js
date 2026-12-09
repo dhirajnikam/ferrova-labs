@@ -35,14 +35,17 @@ if (root) {
           <div class="ck-dial band-${r.band}" style="--deg:0deg" role="img" aria-label="Score ${r.score} out of 100"><b aria-hidden="true">${calm ? r.score : 0}</b><small>/100</small></div>
           <div><p class="ck-band">${esc(r.title)}</p><p>${esc(r.text)}</p></div>
         </div>
-        ${r.gaps.length ? `<h3>What to fix first</h3><ul class="ck-gaps">${r.gaps.map(g => `<li>${esc(g.text)}</li>`).join("")}</ul>` : `<p class="ck-none">No weak spots in your answers.</p>`}
         <div class="ck-start"><span>Suggested first step</span><b>${esc(r.start.name)}</b></div>
         <div class="ck-nav">
           <button type="button" class="btn btn-accent" data-ck="send">Send this to an engineer</button>
           <button type="button" class="btn btn-line" data-ck="again">Start again</button>
         </div>
+        ${r.gaps.length ? `<h3>What to fix first</h3><ul class="ck-gaps">${r.gaps.map(g => `<li>${esc(g.text)}</li>`).join("")}</ul>`
+          : r.next.length ? `<h3>What would raise your score</h3><ul class="ck-gaps">${r.next.map(g => `<li>${esc(g.text)}</li>`).join("")}</ul>`
+          : `<p class="ck-none">Full marks on every question. You are ready to pilot fast.</p>`}
       </div>`;
-    root.querySelector(".ck-result").focus();
+    root.querySelector(".ck-result").focus({ preventScroll: true });
+    if (root.getBoundingClientRect().top < 80 || root.getBoundingClientRect().top > innerHeight * 0.5) root.scrollIntoView({ block: "start" });
     // The payoff: the ring fills and the number counts up to the score together, about 0.9 s, skipped for reduced motion.
     const dial = root.querySelector(".ck-dial"), num = dial.querySelector("b");
     if (calm) { dial.style.setProperty("--deg", deg + "deg"); return; }
@@ -76,7 +79,8 @@ if (root) {
       const form = document.getElementById("contact-form");
       const r = result(state.area, state.answers);
       form.elements.service.value = r.start.service;
-      form.elements.engagement.value = "pilot";
+      form.elements.engagement.value = r.engagement;
+      form.elements.message.style.minHeight = "240px";
       form.elements.message.value = summary(state.area, state.answers);
       const status = document.getElementById("form-status");
       status.className = "status show ok";
