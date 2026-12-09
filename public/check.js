@@ -9,10 +9,16 @@ if (root) {
   ];
   const state = { step: 0, area: null, answers: {} };
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const stripSummary = t => t.replace(/\n*AI readiness self-check:[\s\S]*$/, "").trim();
+  // The phone bar points to the check until a result exists, then to the form.
+  const mcta = document.querySelector(".mcta");
+  mcta?.addEventListener("click", () => { if (mcta.getAttribute("href") === "#contact") root.querySelector('[data-ck="send"]')?.click(); });
+  const setMcta = done => { if (!mcta) return; mcta.setAttribute("href", done ? "#contact" : "#check-app"); mcta.firstChild.textContent = done ? "Send my result " : "Check your AI readiness "; };
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const valueOf = s => (s.id === "area" ? state.area : state.answers[s.id]);
 
   function renderStep() {
+    document.querySelectorAll("#ck-areas li").forEach((li, i) => li.classList.toggle("now", i === state.step - 1));
     const s = steps[state.step], n = state.step, total = steps.length, chosen = valueOf(s);
     root.innerHTML = `
       <div class="ck-top"><span class="ck-count">${n === 0 ? "Start" : `Question ${n} of ${total - 1}`}</span>
@@ -20,13 +26,14 @@ if (root) {
       <fieldset class="ck-q ck-in"><legend tabindex="-1">${esc(s.q)}</legend>
         <div class="ck-opts">${s.a.map((t, i) => `<label class="ck-opt"><input type="radio" name="ck-${s.id}" value="${i}"${chosen === s.values[i] ? " checked" : ""}><span class="ck-dot" aria-hidden="true"></span><span>${esc(t)}</span></label>`).join("")}</div>
       </fieldset>
-      <div class="ck-nav">
+      <div class="ck-nav ck-step-nav">
         <button type="button" class="btn btn-line" data-ck="back"${n === 0 ? " hidden" : ""}>Back</button>
         <button type="button" class="btn btn-ink" data-ck="next"${chosen == null ? " disabled" : ""}>${n === total - 1 ? "See my result" : "Next"}</button>
       </div>`;
   }
 
   function renderResult() {
+    document.querySelectorAll("#ck-areas li").forEach(li => li.classList.remove("now"));
     const r = result(state.area, state.answers);
     const deg = Math.round(r.score * 3.6);
     root.innerHTML = `
@@ -45,6 +52,7 @@ if (root) {
           : `<p class="ck-none">Full marks on every question. You are ready to pilot fast.</p>`}
       </div>`;
     root.querySelector(".ck-result").focus({ preventScroll: true });
+    setMcta(true);
     if (root.getBoundingClientRect().top < 80 || root.getBoundingClientRect().top > innerHeight * 0.5) root.scrollIntoView({ block: "start" });
     // The payoff: the ring fills and the number counts up to the score together, about 0.9 s, skipped for reduced motion.
     const dial = root.querySelector(".ck-dial"), num = dial.querySelector("b");
@@ -74,7 +82,18 @@ if (root) {
     const act = e.target.closest("[data-ck]")?.dataset.ck;
     if (act === "next") go(state.step + 1);
     else if (act === "back") go(state.step - 1);
-    else if (act === "again") { state.area = null; state.answers = {}; document.getElementById("form-status").className = "status"; go(0); }
+    else if (act === "again") {
+      state.area = null; state.answers = {};
+      // A restart takes the old result back out of the form, so a later send never carries a stale answer.
+      const form = document.getElementById("contact-form"), note = document.getElementById("form-note");
+      if (note.classList.contains("show")) {
+        form.elements.message.value = stripSummary(form.elements.message.value);
+        form.elements.service.value = "unsure"; form.elements.engagement.value = "unsure";
+      }
+      note.className = "status note";
+      setMcta(false);
+      go(0);
+    }
     else if (act === "send") {
       const form = document.getElementById("contact-form");
       const r = result(state.area, state.answers);
@@ -82,11 +101,15 @@ if (root) {
       form.elements.engagement.value = r.engagement;
       form.elements.message.style.minHeight = "240px";
       // Keep anything the visitor already typed: the summary goes under it, inside the 2,000-character limit.
-      const typed = form.elements.message.value.replace(/\n*AI readiness self-check:[\s\S]*$/, "").trim();
-      form.elements.message.value = (typed ? typed + "\n\n" : "") + summary(state.area, state.answers);
-      const status = document.getElementById("form-status");
-      status.className = "status show ok";
-      status.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><div><b>Your result is attached.</b><span>It is in the message box below. Add your name, work email and company, then send.</span></div>`;
+      const typed = stripSummary(form.elements.message.value);
+      let full = summary(state.area, state.answers), cut = false;
+      // The form takes 2,000 characters: when typed text plus the full result is longer, the result keeps its first two lines.
+      const room = 2000 - (typed ? typed.length + 2 : 0);
+      if (full.length > room) { cut = true; full = full.split("\n").slice(0, 2).join("\n"); if (full.length > room) full = full.split("\n")[0]; if (full.length > room) full = ""; }
+      form.elements.message.value = typed && full ? typed + "\n\n" + full : typed || full;
+      const status = document.getElementById("form-note");
+      status.className = "status note show ok";
+      status.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><div><b>Your result is attached.</b><span>It is in the message box below${cut ? ", shortened to the score and first step to fit your message" : ""}. Add your name, work email and company, then send.</span></div>`;
       form.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       form.elements.name.focus({ preventScroll: true });
     }

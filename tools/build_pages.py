@@ -284,7 +284,7 @@ def page(file, title, desc, body, home=True):
     <p><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> · © <span id="year">2026</span> {BRAND} AI, India · <span lang="hi">समाधान</span> means solution · <a href="brand.html">Brand</a> · Photography via Unsplash</p>
   </div>
 </footer>
-{f'<a class="mcta btn btn-accent" href="#contact" data-engagement="pilot">{CTA} {ico("arrow", "ico ico-sm")}</a>' if home else ""}
+{f'<a class="mcta btn btn-accent away" href="#check-app">Check your AI readiness {ico("arrow", "ico ico-sm")}</a>' if home else ""}
 <script src="site.js" defer></script>
 {'<script type="module" src="check.js"></script>' if home else ""}
 </body>
@@ -324,30 +324,31 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Your problem. <em>Our samadhan.</em></h1>
       <div class="hero-side">
         <p class="lede">We build <b>AI agents, document automation and machine learning</b> for Indian businesses, with the data, cloud and software underneath, and prove each one on your own data before you scale.</p>
-        <div class="actions">{to_contact(CTA, cls="btn btn-accent")}<a href="#check-app" class="btn btn-line">Check your AI readiness</a></div>
+        <div class="actions"><a href="#check-app" class="btn btn-accent">Check your AI readiness {ico("arrow", "ico ico-sm")}</a>{to_contact(CTA, cls="btn btn-line")}</div>
         <ul class="proof" aria-label="How we work">{"".join(f'<li>{ico("check", "ico ico-sm")}{t}</li>' for t in PROOF)}</ul>
       </div>
     </div>
-    <figure class="hero-fig">
-      {photo("hero-dev", cls="hero-ph", sizes="(max-width: 1240px) 100vw, 1200px", eager=True)}
-      <div class="score" aria-label="Illustrative pilot scorecard">
-        <p class="score-h"><b>Pilot scorecard</b><span>Example</span></p>
-        <ol>
-          <li class="done"><b>Metric</b><span>First-reply time on support</span><em>Wk 1</em></li>
-          <li class="done"><b>Baseline</b><span>Measured on your real tickets</span><em>Wk 1–2</em></li>
-          <li class="now"><b>Target</b><span>Agreed before we build</span><em>Wk 2</em></li>
-          <li><b>Decision</b><span>Go or no-go on the evidence</span><em>Wk 6</em></li>
-        </ol>
-      </div>
-    </figure>
     <ul class="index" aria-label="Services">{"".join(f'<li><a href="#{cid}"><span>{i + 1:02}</span>{esc(name)}</a></li>' for i, (cid, name, *_r) in enumerate(CAPS))}</ul>
+  </div>
+</section>
+
+<section class="sec alt check-sec" id="check" aria-labelledby="check-title">
+  <div class="wrap check-grid">
+    <div class="sec-head">
+      {kicker("01", "Readiness check")}
+      <h2 id="check-title">Is your business <em>ready for AI?</em></h2>
+      <p class="lede">Pick an area, then six questions: about a minute. You get a score, the gaps that would slow a pilot down, and the first step we would suggest.</p>
+      <ol class="ck-areas" id="ck-areas" aria-label="What the check looks at">{"".join(f"<li><span>{i + 1:02}</span>{t}</li>" for i, t in enumerate(["Your data", "The workflow", "The number to move", "Who owns it", "Data rules", "Engineering"]))}</ol>
+      <p class="ck-honest">{ico("shield", "ico ico-sm")}<span>A self-assessment, not an audit. It runs in your browser and sends nothing unless you choose to share the result.</span></p>
+    </div>
+    <div class="check" id="check-app"><noscript><p>The check needs JavaScript. <a href="#contact">Tell us about your project</a> and an engineer will assess it with you.</p></noscript></div>
   </div>
 </section>
 
 <section class="sec" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <div class="sec-head">
-      {kicker("01", "Services")}
+      {kicker("02", "Services")}
       <h2 id="services-title">Six services. <em>One measure: impact.</em></h2>
       <p class="lede">AI first, with the data, cloud, software and compliance work that makes it last. Each one is tied to a number we track with you.</p>
     </div>
@@ -356,18 +357,6 @@ f"""<section class="hero" aria-labelledby="hero-title">
 </section>
 
 
-<section class="sec alt" id="check" aria-labelledby="check-title">
-  <div class="wrap check-grid">
-    <div class="sec-head">
-      {kicker("02", "Readiness check")}
-      <h2 id="check-title">Is your business <em>ready for AI?</em></h2>
-      <p class="lede">Six questions, about a minute. You get a score, the gaps that would slow a pilot down, and the first step we would suggest.</p>
-      <ol class="ck-areas" aria-label="What the check looks at">{"".join(f"<li><span>{i + 1:02}</span>{t}</li>" for i, t in enumerate(["Your data", "The workflow", "The number to move", "Who owns it", "Data rules", "Engineering"]))}</ol>
-      <p class="ck-honest">{ico("shield", "ico ico-sm")}<span>A self-assessment, not an audit. It runs in your browser and sends nothing unless you choose to share the result.</span></p>
-    </div>
-    <div class="check" id="check-app"><noscript><p>The check needs JavaScript. <a href="#contact">Tell us about your project</a> and an engineer will assess it with you.</p></noscript></div>
-  </div>
-</section>
 
 <section class="sec" id="pilots" aria-labelledby="pilots-title">
   <div class="wrap">
@@ -466,8 +455,9 @@ f"""<section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
     <div class="sec-head">
       {kicker("08", "Security")}
-      <h2 id="security-title">Your data, <em>handled with care.</em></h2>
-      <p class="lede">How we treat the data you share, from the first call to the handover. Ask in the form for our answers to your security questionnaire.</p>
+      <h2 id="security-title">Your cloud, <em>your rules.</em></h2>
+      <p class="lede">Where your data lives and who decides how it is handled. The rest is agreed in writing with your security team.</p>
+      <a class="btn btn-line sec-ask" href="#contact" data-engagement="unsure" data-ask="Please send your answers to our security questionnaire.">Ask for our security answers</a>
     </div>
     <div class="secs">{"".join(f'<div>{ico(i)}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in SECURITY)}</div>
   </div>
@@ -525,6 +515,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       {social_links("social social-contact")}
     </div>
     <form class="form" id="contact-form" action="{FORM_ENDPOINT or "/api/contact"}" method="post" novalidate{f' data-endpoint' if FORM_ENDPOINT else ""}{f' data-email="{CONTACT_EMAIL}"' if CONTACT_EMAIL else ""}>
+      <div class="status note" id="form-note" role="status"></div>
       <div class="field">
         <label for="f-name">Full name</label>
         <input id="f-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="e-name">
@@ -550,10 +541,11 @@ f"""<section class="hero" aria-labelledby="hero-title">
       </div>
       <div class="field full">
         <label for="f-msg">What should AI improve? <span class="opt">(optional)</span></label>
-        <textarea id="f-msg" name="message" maxlength="2000"></textarea>
+        <textarea id="f-msg" name="message" maxlength="2000" aria-describedby="e-msg"></textarea>
+        <span class="err" id="e-msg">{ico("alert", "ico ico-sm")}Shorten this to 2,000 characters.</span>
       </div>
       <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
-      <div class="status" id="form-status" role="status" aria-live="polite"></div>
+      <div class="status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
       <div class="form-foot">
         <button class="btn btn-accent" type="submit">Send my request</button>
         <small>{ico("shield", "ico ico-sm")}We use these details only to reply to you. No mailing lists, never shared.</small>

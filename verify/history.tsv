@@ -110,3 +110,33 @@ ts	id	event	commit	hash	note	result
 2026-12-09T06:08:12Z	static-send	run	a6187c0	7cc8fb696f37ecac	exit 0, 2.5 s	holds
 2026-12-09T06:08:38Z	bad-url-404	add	a6187c0	f821b6ca17d4c43c	A path that cannot be decoded gets the 404 page with status 404, never a 500	unchecked
 2026-12-09T06:08:42Z	bad-url-404	mutate	a6187c0	f821b6ca17d4c43c	killed 8, survived 8, invalid 0. 16 planted. Report in verify/mutation/bad-url-404.txt	killed 8 of 16
+2026-12-09T06:31:43Z	score-pre	run	ee9e054	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:31:43Z	score-post	run	ee9e054	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:31:44Z	score-mono	run	ee9e054	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:31:44Z	start-valid	run	ee9e054	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:31:44Z	summary-post	run	ee9e054	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:31:44Z	hand-cases	run	ee9e054	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:31:45Z	check-live	run	ee9e054	0579ed451e0f6e3d	exit 0, 3.5 s	holds
+2026-12-09T06:31:48Z	check-handoff	run	ee9e054	0579ed451e0f6e3d	exit 0, 1.6 s	holds
+2026-12-09T06:31:50Z	pilot-prefill	run	ee9e054	8deed54aa5fa67b7	exit 0, 1.6 s	holds
+2026-12-09T06:31:51Z	result-explains	run	ee9e054	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:31:52Z	band-honest	run	ee9e054	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:31:52Z	static-send	run	ee9e054	8deed54aa5fa67b7	exit 0, 2.4 s	holds
+2026-12-09T06:31:54Z	bad-url-404	run	ee9e054	f821b6ca17d4c43c	exit 0, 0.4 s	holds
+2026-12-09T06:31:55Z	check-live	sync	ee9e054	0579ed451e0f6e3d	round-2: result note moved to #form-note, restart strips the summary, long messages fit, mcta leads to the check; properties unchanged and rerun green	holds
+2026-12-09T06:31:55Z	check-handoff	sync	ee9e054	0579ed451e0f6e3d	round-2: result note moved to #form-note, restart strips the summary, long messages fit, mcta leads to the check; properties unchanged and rerun green	holds
+2026-12-09T06:31:55Z	pilot-prefill	sync	ee9e054	8deed54aa5fa67b7	round-2: result note moved to #form-note, restart strips the summary, long messages fit, mcta leads to the check; properties unchanged and rerun green	holds
+2026-12-09T06:31:55Z	static-send	sync	ee9e054	8deed54aa5fa67b7	round-2: result note moved to #form-note, restart strips the summary, long messages fit, mcta leads to the check; properties unchanged and rerun green	holds
+2026-12-09T06:31:56Z	score-pre	run	ee9e054	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:31:56Z	score-post	run	ee9e054	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:31:56Z	score-mono	run	ee9e054	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:31:56Z	start-valid	run	ee9e054	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:31:57Z	summary-post	run	ee9e054	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:31:57Z	hand-cases	run	ee9e054	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:31:57Z	check-live	run	ee9e054	0579ed451e0f6e3d	exit 0, 6.1 s	holds
+2026-12-09T06:32:03Z	check-handoff	run	ee9e054	0579ed451e0f6e3d	exit 0, 2.5 s	holds
+2026-12-09T06:32:06Z	pilot-prefill	run	ee9e054	8deed54aa5fa67b7	exit 0, 4.7 s	holds
+2026-12-09T06:32:11Z	result-explains	run	ee9e054	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:32:11Z	band-honest	run	ee9e054	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:32:11Z	static-send	run	ee9e054	8deed54aa5fa67b7	exit 0, 2.8 s	holds
+2026-12-09T06:32:14Z	bad-url-404	run	ee9e054	f821b6ca17d4c43c	exit 0, 0.3 s	holds

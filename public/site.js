@@ -14,7 +14,11 @@ if (menu) {
 }
 
 // Services: opening a link to a service (#ai, #ml…) expands its row
-const openTarget = () => { const el = location.hash && document.getElementById(location.hash.slice(1)); if (el?.tagName === "DETAILS") el.open = true; };
+const openTarget = () => {
+  const el = location.hash && document.getElementById(location.hash.slice(1));
+  if (el?.tagName === "DETAILS") el.open = true;
+  el?.querySelector?.(".pl-more")?.setAttribute("open", "");
+};
 addEventListener("hashchange", openTarget);
 openTarget();
 
@@ -32,8 +36,9 @@ if (form) {
     prefill("service", a.dataset.service || "unsure"); prefill("engagement", a.dataset.engagement);
     // A starter pilot's button names the pilot in an empty message, so the visitor does not have to.
     // A later choice replaces the "result attached" note, and a pilot over a check summary is added, not hidden.
-    statusEl.className = "status";
+    document.getElementById("form-note").className = "status note";
     const msg = form.elements.message;
+    if (a.dataset.ask && !msg.value.includes(a.dataset.ask)) msg.value = (msg.value.trim() ? msg.value.trim() + "\n" : "") + a.dataset.ask;
     if (a.dataset.pilot && !msg.value.trim()) msg.value = `We would like to scope the ${a.dataset.pilot}.`;
     else if (a.dataset.pilot && !msg.value.includes(a.dataset.pilot)) msg.value += `\nAlso interested in: ${a.dataset.pilot}.`;
   });
@@ -41,6 +46,9 @@ if (form) {
   const submit = form.querySelector('button[type="submit"]');
   const label = submit.textContent;
   const required = [...form.querySelectorAll("[required]")];
+  const msgEl = form.elements.message;
+  const msgOk = () => msgEl.value.length <= 2000;
+  msgEl.addEventListener("input", () => { if (msgEl.getAttribute("aria-invalid") === "true") msgEl.setAttribute("aria-invalid", String(!msgOk())); });
   const valid = el => el.type === "email"
     ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())
     : el.value.trim() !== "";
@@ -51,8 +59,10 @@ if (form) {
     el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") mark(el); });
   });
 
+  // The answer sits right above the button and is scrolled to and focused, so a send never looks like nothing happened.
   const show = (kind, title, text) => {
     statusEl.className = "status show " + kind;
+    requestAnimationFrame(() => { statusEl.scrollIntoView({ block: "center", behavior: "instant" }); statusEl.focus({ preventScroll: true }); });
     statusEl.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#${kind === "ok" ? "i-check" : "i-alert"}"/></svg><div><b></b><span></span></div>`;
     statusEl.querySelector("b").textContent = title;
     statusEl.querySelector("span").textContent = text;
@@ -61,7 +71,8 @@ if (form) {
   form.addEventListener("submit", async e => {
     e.preventDefault();
     required.forEach(el => mark(el));
-    const firstBad = required.find(el => !valid(el));
+    msgEl.setAttribute("aria-invalid", String(!msgOk()));
+    const firstBad = required.find(el => !valid(el)) || (!msgOk() && msgEl);
     if (firstBad) { firstBad.focus(); return; }
 
     statusEl.className = "status";
@@ -80,11 +91,12 @@ if (form) {
         show("bad", "One more step: send the email.", `Your email app should open with your request filled in. Nothing reaches us until you send it.`);
         const more = document.createElement("p");
         more.className = "status-more";
-        more.innerHTML = `<a class="mailto"></a> <button type="button" class="btn btn-line copy">Copy my request</button>`;
+        more.innerHTML = `<a class="mailto"></a> <button type="button" class="btn btn-line copy">Copy my request</button><span class="copied"></span>`;
         Object.assign(more.querySelector("a"), { href, textContent: `Open the email again` });
         more.querySelector(".copy").addEventListener("click", async e => {
-          try { await navigator.clipboard.writeText(`To: ${to}\n\n${body}`); e.target.textContent = `Copied. Paste it into an email to ${to}`; }
-          catch { e.target.textContent = `Copy failed. Write to ${to}`; }
+          const said = more.querySelector(".copied");
+          try { await navigator.clipboard.writeText(`To: ${to}\n\n${body}`); e.target.textContent = "Copied"; said.textContent = `Paste it into an email to ${to}.`; }
+          catch { said.textContent = `Copy did not work here. Write to ${to}.`; }
         });
         statusEl.querySelector("div").append(more);
       } else {
@@ -124,13 +136,19 @@ if (form) {
 // Starter pilots: on phones the details start folded, so six cards stay short
 if (matchMedia("(max-width: 760px)").matches) document.querySelectorAll(".pl-more").forEach(d => { d.open = false; });
 
-// Mobile call-to-action bar: out of the way while the hero buttons or the contact section are on screen
+// Mobile call-to-action bar: shows once the hero buttons have scrolled past, and stays away over the check, the pilots and the form
 const mcta = document.querySelector(".mcta");
-if (mcta && "IntersectionObserver" in window) {
-  const seen = new Set();
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
-    mcta.classList.toggle("away", seen.size > 0);
-  });
-  document.querySelectorAll(".hero .actions, #check, #contact").forEach(el => io.observe(el));
+if (mcta) {
+  const heroActions = document.querySelector(".hero .actions");
+  const zones = [...document.querySelectorAll("#check, #pilots, #contact")];
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const passed = !heroActions || heroActions.getBoundingClientRect().bottom < 0;
+    const over = zones.some(z => { const r = z.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; });
+    mcta.classList.toggle("away", !passed || over);
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update);
+  update();
 }

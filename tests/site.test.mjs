@@ -305,15 +305,18 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.equal(await page.js(`document.querySelector(".menu").open`), false);
   });
 
-  test("on phones the call-to-action bar hides over the hero buttons and the form, shows in between, and prefills a pilot", async () => {
+  test("on phones the call-to-action bar waits until the hero buttons are passed, hides over the check, pilots and form, and leads to the check until a result exists", async () => {
     await page.viewport(390, 844);
     await page.open(`${base}/index.html`);
     const away = async y => { await page.js(`scrollTo({ top: ${y}, behavior: "instant" }); true`); await page.sleep(300); return page.js(`document.querySelector(".mcta").classList.contains("away")`); };
     assert.equal(await away(0), true, "hidden while hero buttons show");
     assert.equal(await away(`document.getElementById("industries").getBoundingClientRect().top + scrollY`), false, "shown mid-page");
     assert.equal(await away(`document.getElementById("contact-form").getBoundingClientRect().top + scrollY`), true, "hidden over the form");
-    await page.js(`document.getElementById("f-engagement").value = "team"; document.querySelector(".mcta").click(); true`);
-    assert.equal(await page.js(`document.getElementById("f-engagement").value`), "pilot");
+    assert.equal(await away(`document.getElementById("check-app").getBoundingClientRect().top + scrollY - 100`), true, "hidden over the check");
+    assert.equal(await away(`document.getElementById("pilots").getBoundingClientRect().top + scrollY + 200`), true, "hidden over the pilots");
+    assert.equal(await page.js(`document.querySelector(".mcta").getAttribute("href")`), "#check-app", "leads to the check first");
+    for (const v of [0, 1, 2, 1, 0, 1, 2]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
+    assert.deepEqual(await page.js(`[document.querySelector(".mcta").getAttribute("href"), document.querySelector(".mcta").textContent.trim()]`), ["#contact", "Send my result"]);
     await page.viewport(1440, 900);
     await page.open(`${base}/index.html`);
     assert.equal(await page.js(`getComputedStyle(document.querySelector(".mcta")).display`), "none", "no bar on desktop");
@@ -413,7 +416,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.equal(f.engagement, "project", "a foundations result starts as a project, not a pilot");
     assert.match(f.msg, /^AI readiness self-check: 39\/100, start with the foundations\.\nArea: Documents and paperwork\. Suggested start: Data foundations sprint\./);
     assert.equal(f.focus, "f-name");
-    assert.match(await page.js(`document.getElementById('form-status').textContent`), /Your result is attached/);
+    assert.match(await page.js(`document.getElementById('form-note').textContent`), /Your result is attached/);
   });
 
   test("every starter pilot's button prefills its service", async () => {
@@ -434,7 +437,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     let msg = await page.js(`document.getElementById('f-msg').value`);
     assert.match(msg, /^Our invoices take 4 days\.\n\nAI readiness self-check: 100\/100/);
     await page.js(`document.querySelector('[data-ck=again]').click(); true`);
-    assert.equal(await page.js(`document.getElementById('form-status').classList.contains('show')`), false, "Start again clears the attached note");
+    assert.equal(await page.js(`document.getElementById('form-note').classList.contains('show')`), false, "Start again clears the attached note");
     for (const v of [0, 3, 3, 3, 3, 3, 3]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
     await page.js(`document.querySelector('[data-ck=send]').click(); true`);
     msg = await page.js(`document.getElementById('f-msg').value`);
@@ -443,7 +446,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     await page.js(`document.querySelector('#p-forecast a[href="#contact"]').click(); true`);
     msg = await page.js(`document.getElementById('f-msg').value`);
     assert.match(msg, /\nAlso interested in: Forecasting pilot\.$/);
-    assert.equal(await page.js(`document.getElementById('form-status').classList.contains('show')`), false, "a later prefill clears the note");
+    assert.equal(await page.js(`document.getElementById('form-note').classList.contains('show')`), false, "a later prefill clears the note");
   });
 
   test("readiness check: the suggested step links to its pilot card", async () => {
@@ -467,5 +470,32 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.equal(u.protocol + u.pathname, "mailto:info@samadhanai.in");
     assert.equal(u.searchParams.get("subject"), "Project enquiry: COBOL Ltd");
     assert.match(u.searchParams.get("body"), /^Name: Grace Hopper\nEmail: grace@example\.com\nCompany: COBOL Ltd\n[\s\S]*Modernise a legacy system\.$/);
+  });
+
+  test("after Send my request the answer is on screen and focused, at phone and laptop sizes", async () => {
+    for (const [w, h] of [[390, 844], [1280, 720]]) {
+      await page.viewport(w, h);
+      await page.open(`${base}/index.html?static`);
+      await page.js(`for (const [id, v] of [["f-name","Grace"],["f-email","g@example.com"],["f-company","COBOL Ltd"]]) document.getElementById(id).value = v; document.getElementById("contact-form").querySelector("button[type=submit]").scrollIntoView({ block: "end", behavior: "instant" }); document.getElementById("contact-form").requestSubmit(); true`);
+      await page.sleep(800);
+      const r = await page.js(`(() => { const b = document.getElementById("form-status").getBoundingClientRect(); return { top: b.top, bottom: b.bottom, h: innerHeight, focused: document.activeElement.id }; })()`);
+      assert.ok(r.top >= 72 && r.bottom <= r.h, `status on screen at ${w}x${h}: ${JSON.stringify(r)}`);
+      assert.equal(r.focused, "form-status");
+    }
+  });
+
+  test("readiness check: Start again takes the old result out of the form, and a long message keeps only the score lines", async () => {
+    await page.viewport(1440, 900);
+    await page.open(`${base}/index.html`);
+    await page.js(`document.getElementById('f-msg').value = 'Hello.'; true`);
+    for (const v of [0, 0, 0, 0, 0, 0, 0]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
+    await page.js(`document.querySelector('[data-ck=send]').click(); document.querySelector('[data-ck=again]').click(); true`);
+    assert.deepEqual(await page.js(`[document.getElementById('f-msg').value, document.getElementById('f-service').value, document.getElementById('f-engagement').value]`), ["Hello.", "unsure", "unsure"]);
+    await page.js(`document.getElementById('f-msg').value = 'x'.repeat(1900); true`);
+    for (const v of [0, 0, 0, 0, 0, 0, 0]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
+    await page.js(`document.querySelector('[data-ck=send]').click(); true`);
+    const r = await page.js(`({ len: document.getElementById('f-msg').value.length, lines: document.getElementById('f-msg').value.split('\\n').length, note: document.getElementById('form-note').textContent })`);
+    assert.ok(r.len <= 2000, `message ${r.len} characters`);
+    assert.match(r.note, /shortened to the score and first step/);
   });
 });
