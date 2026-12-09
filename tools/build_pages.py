@@ -195,14 +195,16 @@ def promise(item, text):
 
 # How fast we reply is a promise too: the hero, the contact steps, llms.txt and the success message all use REPLY.
 REPLY_FAST = promise(True, "Reply time: an engineer replies within one business day (IST)")
-PROOF = ["Fixed scope, agreed before we start", "Go or no-go on your own numbers", "Data hosted in India when it must stay here",
-         "An engineer replies within one business day" if REPLY_FAST else "An engineer reads every request"]
+PROOF = [x for x in [promise("Fixed scope, agreed before we start", "Hero: fixed scope, agreed before we start"),
+         "Go or no-go on your own numbers",
+         promise("Data hosted in India when it must stay here", "Hero: data hosted in India when it must stay here"),
+         "An engineer replies within one business day" if REPLY_FAST else "An engineer reads every request"] if x]
 
 # ---------- security: how client data is handled ----------
 SECURITY = [x for x in [
   ("shield", "Your cloud, or India", "We work inside your own cloud account. When data must stay in India, we host it in Indian regions such as Mumbai or Hyderabad."),
   ("users", "Your security team decides", "Access controls, logging and hosting are chosen with your security team before any data moves."),
-  ("check", "Logged and tested", "Access is logged, and every change runs the test set built from your real cases before it ships."),
+  promise(("check", "Logged and tested", "Access is logged, and every change runs the test set built from your real cases before it ships."), "Security: access logged, every change tested before it ships"),
   promise(("users", "Named people only", "Only the people on your project get access, each with their own login, removed when the engagement ends."), "Security: named people only, access removed at the end"),
   promise(("brain", "Not used to train models", "We do not use your data to train models for anyone else. The model APIs we pick have terms that do not train on it."), "Security: data not used to train models"),
   promise(("file", "Less personal data", "We mask or leave out personal data that a use case does not need, and map the rest under the DPDP Act."), "Security: personal data masked or left out"),
@@ -211,10 +213,10 @@ SECURITY = [x for x in [
 
 # ---------- FAQ: the questions a buyer asks before sending the form ----------
 FAQ = [
-  ("How much does a pilot cost?", "It depends on the workflow and the data involved, so we don’t publish a rate card. Your proposal states a fixed scope, cost and timeline before any work starts, and nothing beyond it is billed without your approval."),
+  ("How much does a pilot cost?", "It depends on the workflow and the data involved, so we don’t publish a rate card. Your proposal states a fixed scope, cost and timeline before any work starts" + (", and nothing beyond it is billed without your approval" if promise(1, "FAQ: nothing beyond the proposal is billed without approval") else "") + "."),
   ("How long does it take?", "A pilot covers one workflow, so it is measured in weeks, not quarters. Your proposal fixes the exact dates before work starts."),
   ("Do we need clean data, or a lot of it?", "No. We start with the data you have and measure its quality in the first weeks. If it isn’t good enough, you learn that early, along with what it would take to fix."),
-  ("Where does our data go?", "Where your security team agrees. We can work in your own cloud account or in Indian regions such as Mumbai or Hyderabad, and only the people on the project get access." + (" We sign your NDA before you share any data." if promise(1, "FAQ: we sign your NDA before you share data") else "")),
+  ("Where does our data go?", "Where your security team agrees. We can work in your own cloud account or in Indian regions such as Mumbai or Hyderabad, and the access rules are set with your security team." + (" We sign your NDA before you share any data." if promise(1, "FAQ: we sign your NDA before you share data") else "")),
   promise(("Who owns what you build?", "You do. The code, models trained on your data, prompts and documentation are handed over to your team at the end of the engagement."), "FAQ: you own the code, models, prompts and documentation"),
   ("What if the pilot misses the number?", "Then you get a clear no-go, with the reasons and what would have to change, before you spend on a full build. That is why we start small."),
   ("Do you work with startups and smaller teams?", "Yes. A pilot on one workflow suits a ten-person startup as well as an enterprise team."),
@@ -245,10 +247,7 @@ def page(file, title, desc, body, home=True):
 <meta property="og:image:alt" content="{BRAND} AI, an AI services agency from India: Your problem. Our samadhan.">
 <meta name="twitter:card" content="summary_large_image">
 {LD + FAQ_LD if home else ""}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&amp;text=%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%A7%E0%A4%BE%E0%A4%A8&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
 {f'<link rel="canonical" href="{SITE_URL}">' if home else '<meta name="robots" content="noindex">'}
 <link rel="icon" href="favicon.ico?v=4" sizes="48x48">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
@@ -268,7 +267,7 @@ def page(file, title, desc, body, home=True):
     <a class="brand" href="{foot_p or '#top'}" aria-label="{BRAND} AI home">{MARK}{WORDMARK}</a>
     <nav aria-label="Footer">{"".join(f'<a href="{foot_p}{h}">{t}</a>' for h, t in FOOT_NAV)}<a href="{foot_p}#about">About</a><a href="{foot_p}#contact">Contact</a></nav>
     {social_links("social")}
-    <p><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> · © <span id="year">2026</span> {BRAND} AI, India · <span lang="hi">समाधान</span> means solution · <a href="brand.html">Brand</a></p>
+    <p><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> · © <span id="year">2026</span> {BRAND} AI, India · <span lang="hi">समाधान</span> means solution · <a href="privacy.html">Privacy</a> · <a href="brand.html">Brand</a></p>
   </div>
 </footer>
 {f'<a class="mcta btn btn-accent away" href="#check-app">Check your AI readiness {ico("arrow", "ico ico-sm")}</a>' if home else ""}
@@ -501,6 +500,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
     </div>
     <form class="form" id="contact-form" action="{FORM_ENDPOINT or "/api/contact"}" method="post" novalidate{f' data-endpoint' if FORM_ENDPOINT else ""}{' data-reply-fast' if REPLY_FAST else ""}{f' data-email="{CONTACT_EMAIL}"' if CONTACT_EMAIL else ""}>
       <div class="status note" id="form-note" role="status"></div>
+      <noscript><p class="field full">This form needs JavaScript. Write to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> instead.</p></noscript>
       <div class="field">
         <label for="f-name">Full name</label>
         <input id="f-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="e-name">
@@ -533,7 +533,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <div class="status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
       <div class="form-foot">
         <button class="btn btn-accent" type="submit">Send my request</button>
-        <small>{ico("shield", "ico ico-sm")}We use these details only to reply to you. No mailing lists, never shared.</small>
+        <small>{ico("shield", "ico ico-sm")}We use these details only to reply to you. <a href="privacy.html">How we handle them</a></small>
       </div>
     </form>
   </div>
@@ -563,6 +563,22 @@ def concept(name):
 def lockup(cls, top, bottom, tile):
     return (f'<div class="block {cls}"><span class="brand">{logo_svg(top=top, bottom=bottom, tile=tile).replace("<svg xmlns", "<svg class=\"mark\" aria-hidden=\"true\" xmlns")}{WORDMARK}</span></div>')
 SWATCHES = [("Indigo ink", INK_HEX, "Text, the tile, dark sections"), ("Ivory paper", IVORY_HEX, "Page background, the top piece"), ("Saffron", SAFFRON_HEX, "The one accent: the bottom piece, buttons"), ("Deep saffron", "#A84B00", "Saffron for text on ivory (4.5:1)"), ("Night", "#141838", "Footer and dark panels")]
+page("privacy.html", f"Privacy: {BRAND} AI", f"What the {BRAND} AI website collects and how to reach us about it.",
+f"""<section class="hero brand-hero" aria-labelledby="page-title">
+  <div class="wrap prose">
+    <p class="eyebrow">Privacy</p>
+    <h1 id="page-title">What this site <em>collects.</em></h1>
+    <h2>The contact form</h2>
+    <p>It asks for your name, work email and company, the kind of help you need and a message. {"It is sent to our form service and read by our team, only to reply to you." if FORM_ENDPOINT else "On this site it opens your own email app with the request written out, so it reaches us only if you press send there, and we read it only to reply to you."}</p>
+    <h2>The readiness check</h2>
+    <p>It runs in your browser. Your answers are not sent anywhere unless you choose Send my result, which copies them into the form above.</p>
+    <h2>What else loads</h2>
+    <p>The fonts, images and scripts come from this site. There are no analytics, advertising or tracking scripts, and no cookies.</p>
+    <h2>Your data, your call</h2>
+    <p>To see, correct or delete what you sent us, write to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
+  </div>
+</section>""", home=False)
+
 page("brand.html", f"Brand: {BRAND} AI", f"The {BRAND} AI logo, colours and how to use them.",
 f"""<section class="hero brand-hero" aria-labelledby="page-title">
   <div class="wrap">

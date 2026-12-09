@@ -37,7 +37,7 @@ if (form) {
     prefill("service", a.dataset.service || "unsure"); prefill("engagement", a.dataset.engagement);
     // Land on the form itself, not the section heading a screen above it.
     e.preventDefault();
-    form.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    form.scrollIntoView({ block: "start", behavior: "instant" });
     form.elements.name.focus({ preventScroll: true });
     // A starter pilot's button names the pilot in an empty message, so the visitor does not have to.
     // A later choice replaces the "result attached" note, and a pilot over a check summary is added, not hidden.
@@ -55,6 +55,9 @@ if (form) {
   });
 
   const submit = form.querySelector('button[type="submit"]');
+  // With no form endpoint on static hosting the request goes through the visitor's email app, so the button says that.
+  const viaEmail = !form.dataset.endpoint && (/(^|\.)(github\.io|samadhanai\.in)$/.test(location.hostname) || params.has("static"));
+  if (viaEmail && form.dataset.email) submit.textContent = "Write the email for me";
   const label = submit.textContent;
   const required = [...form.querySelectorAll("[required]")];
   const msgEl = form.elements.message;
@@ -90,7 +93,7 @@ if (form) {
     submit.disabled = true;
     submit.innerHTML = `<svg class="ico spin" aria-hidden="true"><use href="#i-loader"/></svg>Sending…`;
     // ponytail: GitHub Pages (github.io or samadhanai.in) has no server unless the build sets a form endpoint (data-endpoint). With data-email set, hand the request to the visitor's email app; otherwise show a preview notice.
-    if (!form.dataset.endpoint && (/(^|\.)(github\.io|samadhanai\.in)$/.test(location.hostname) || params.has("static"))) {
+    if (viaEmail) {
       await new Promise(r => setTimeout(r, 400));
       const to = form.dataset.email;
       if (to) {

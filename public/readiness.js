@@ -55,7 +55,7 @@ export const BANDS = {
   // Band text speaks about the score only, never about a named area, so it cannot contradict the gaps listed under it.
   foundations: { min: 0, title: "Start with the foundations", text: "Some basics a pilot depends on are missing. Fixing them first gives the pilot that follows a fair chance." },
   pilot: { min: 40, title: "Ready for a focused pilot", text: "Enough is in place to prove one use case in your business, and the pilot itself can close what is left." },
-  scale: { min: 75, title: "Ready to pilot fast and scale", text: "Most of what a pilot needs is in place. It can reach a go or no-go quickly, with a plan to scale in view." },
+  scale: { min: 75, title: "Ready to pilot fast and scale", text: "Most of what a pilot needs is in place. Close the points below inside the pilot and it can move fast." },
 };
 
 const isAnswer = v => Number.isInteger(v) && v >= 0 && v <= 3;

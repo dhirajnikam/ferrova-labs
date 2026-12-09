@@ -582,3 +582,11 @@ p { margin: 0; }
   .hero-side .actions { order: -1; }
 }
 @media (max-height: 480px) and (orientation: landscape) { .hero-side { display: flex; flex-direction: column; } .hero-side .actions { order: -1; } .hero { padding-top: 24px; } .hero h1 { font-size: 48px; } .hero-grid { gap: 20px; } .eyebrow { margin: 0; } }
+@media (max-height: 480px) and (orientation: landscape) {
+  .ck-head { grid-template-columns: 72px 1fr; gap: 16px; padding-bottom: 14px; }
+  .ck-dial { width: 72px; } .ck-dial b { font-size: 26px; } .ck-band { font-size: 19px; } .ck-head p:not(.ck-band) { display: none; }
+  .ck-start { margin-top: 12px; padding: 12px 16px; } .ck-result .ck-nav { margin-top: 12px; }
+}
+.prose { max-width: 720px; }
+.prose h2 { font-size: 28px; margin: 40px 0 12px; }
+.prose p { font-size: 18px; line-height: 1.6; margin: 0 0 12px; }

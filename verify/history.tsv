@@ -178,3 +178,42 @@ ts	id	event	commit	hash	note	result
 2026-12-09T06:52:43Z	band-honest	run	beef9bf	c8fe39c27f6f93f9	exit 0, 0.3 s	holds
 2026-12-09T06:52:44Z	static-send	run	beef9bf	c074ce0aad826f3d	exit 0, 2.4 s	holds
 2026-12-09T06:52:46Z	bad-url-404	run	beef9bf	f821b6ca17d4c43c	exit 0, 0.3 s	holds
+2026-12-09T08:27:45Z	score-pre	run	448b825	0fb9a3d0e375b209	exit 0, 0.3 s	holds
+2026-12-09T08:27:45Z	score-post	run	448b825	0fb9a3d0e375b209	exit 0, 0.3 s	holds
+2026-12-09T08:27:46Z	score-mono	run	448b825	0fb9a3d0e375b209	exit 0, 0.3 s	holds
+2026-12-09T08:27:46Z	start-valid	run	448b825	0fb9a3d0e375b209	exit 0, 0.3 s	holds
+2026-12-09T08:27:46Z	summary-post	run	448b825	0fb9a3d0e375b209	exit 0, 0.3 s	holds
+2026-12-09T08:27:46Z	hand-cases	run	448b825	0fb9a3d0e375b209	exit 0, 0.3 s	holds
+2026-12-09T08:27:47Z	check-live	run	448b825	abb8d8b51fcc0bcc	exit 0, 3.9 s	holds
+2026-12-09T08:27:50Z	check-handoff	run	448b825	abb8d8b51fcc0bcc	exit 0, 1.5 s	holds
+2026-12-09T08:27:52Z	pilot-prefill	run	448b825	5a461e00b5b02456	exit 0, 1.5 s	holds
+2026-12-09T08:27:54Z	result-explains	run	448b825	0fb9a3d0e375b209	exit 0, 0.3 s	holds
+2026-12-09T08:27:54Z	band-honest	run	448b825	0fb9a3d0e375b209	exit 0, 0.3 s	holds
+2026-12-09T08:27:54Z	static-send	run	448b825	5a461e00b5b02456	exit 0, 3.1 s	holds
+2026-12-09T08:27:57Z	bad-url-404	run	448b825	0cc99f517edf7548	exit 0, 0.3 s	holds
+2026-12-09T08:27:58Z	score-pre	sync	448b825	0fb9a3d0e375b209	round-4: edited-result strip by shape, restart keeps a pilot sentence, bar send jumps, scale band text; properties unchanged and rerun green	holds
+2026-12-09T08:27:58Z	score-post	sync	448b825	0fb9a3d0e375b209	round-4: edited-result strip by shape, restart keeps a pilot sentence, bar send jumps, scale band text; properties unchanged and rerun green	holds
+2026-12-09T08:27:58Z	score-mono	sync	448b825	0fb9a3d0e375b209	round-4: edited-result strip by shape, restart keeps a pilot sentence, bar send jumps, scale band text; properties unchanged and rerun green	holds
+2026-12-09T08:27:58Z	start-valid	sync	448b825	0fb9a3d0e375b209	round-4: edited-result strip by shape, restart keeps a pilot sentence, bar send jumps, scale band text; properties unchanged and rerun green	holds
+2026-12-09T08:27:58Z	summary-post	sync	448b825	0fb9a3d0e375b209	round-4: edited-result strip by shape, restart keeps a pilot sentence, bar send jumps, scale band text; properties unchanged and rerun green	holds
+2026-12-09T08:27:59Z	hand-cases	sync	448b825	0fb9a3d0e375b209	round-4: edited-result strip by shape, restart keeps a pilot sentence, bar send jumps, scale band text; properties unchanged and rerun green	holds
+2026-12-09T08:27:59Z	check-live	sync	448b825	abb8d8b51fcc0bcc	round-4: edited-result strip by shape, restart keeps a pilot sentence, bar send jumps, scale band text; properties unchanged and rerun green	holds
+2026-12-09T08:27:59Z	check-handoff	sync	448b825	abb8d8b51fcc0bcc	round-4: edited-result strip by shape, restart keeps a pilot sentence, bar send jumps, scale band text; properties unchanged and rerun green	holds
+2026-12-09T08:27:59Z	pilot-prefill	sync	448b825	5a461e00b5b02456	round-4: edited-result strip by shape, restart keeps a pilot sentence, bar send jumps, scale band text; properties unchanged and rerun green	holds
+2026-12-09T08:27:59Z	result-explains	sync	448b825	0fb9a3d0e375b209	round-4: edited-result strip by shape, restart keeps a pilot sentence, bar send jumps, scale band text; properties unchanged and rerun green	holds
+2026-12-09T08:28:00Z	band-honest	sync	448b825	0fb9a3d0e375b209	round-4: edited-result strip by shape, restart keeps a pilot sentence, bar send jumps, scale band text; properties unchanged and rerun green	holds
+2026-12-09T08:28:00Z	static-send	sync	448b825	5a461e00b5b02456	round-4: edited-result strip by shape, restart keeps a pilot sentence, bar send jumps, scale band text; properties unchanged and rerun green	holds
+2026-12-09T08:28:00Z	bad-url-404	sync	448b825	0cc99f517edf7548	round-4: edited-result strip by shape, restart keeps a pilot sentence, bar send jumps, scale band text; properties unchanged and rerun green	holds
+2026-12-09T08:28:00Z	score-pre	run	448b825	0fb9a3d0e375b209	exit 0, 0.3 s	holds
+2026-12-09T08:28:01Z	score-post	run	448b825	0fb9a3d0e375b209	exit 0, 0.3 s	holds
+2026-12-09T08:28:01Z	score-mono	run	448b825	0fb9a3d0e375b209	exit 0, 0.3 s	holds
+2026-12-09T08:28:01Z	start-valid	run	448b825	0fb9a3d0e375b209	exit 0, 0.3 s	holds
+2026-12-09T08:28:01Z	summary-post	run	448b825	0fb9a3d0e375b209	exit 0, 0.3 s	holds
+2026-12-09T08:28:02Z	hand-cases	run	448b825	0fb9a3d0e375b209	exit 0, 0.3 s	holds
+2026-12-09T08:28:02Z	check-live	run	448b825	abb8d8b51fcc0bcc	exit 0, 3.6 s	holds
+2026-12-09T08:28:06Z	check-handoff	run	448b825	abb8d8b51fcc0bcc	exit 0, 1.5 s	holds
+2026-12-09T08:28:07Z	pilot-prefill	run	448b825	5a461e00b5b02456	exit 0, 1.6 s	holds
+2026-12-09T08:28:09Z	result-explains	run	448b825	0fb9a3d0e375b209	exit 0, 0.3 s	holds
+2026-12-09T08:28:09Z	band-honest	run	448b825	0fb9a3d0e375b209	exit 0, 0.3 s	holds
+2026-12-09T08:28:09Z	static-send	run	448b825	5a461e00b5b02456	exit 0, 3.2 s	holds
+2026-12-09T08:28:13Z	bad-url-404	run	448b825	0cc99f517edf7548	exit 0, 0.6 s	holds

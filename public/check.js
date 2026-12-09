@@ -11,11 +11,13 @@ if (root) {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   // The exact result text last put in the form: removing only that keeps whatever the visitor typed around it.
   let inserted = "";
-  const stripSummary = t => (inserted && t.includes(inserted) ? t.replace(inserted, "") : t).replace(/\n{3,}/g, "\n\n").trim();
+  // If the visitor edited the result, fall back to removing the block by its shape: the header line and the Area and answer lines under it.
+  const stripSummary = t => (inserted && t.includes(inserted) ? t.replace(inserted, "") : t.replace(/AI readiness self-check:[^\n]*(\n(Area:|- )[^\n]*)*/, ""))
+    .replace(/\n{3,}/g, "\n\n").trim();
   // The phone bar points to the check until a result exists, then to the form.
   const mcta = document.querySelector(".mcta");
   document.addEventListener("contact:sent", () => { inserted = ""; setMcta(false); });
-  mcta?.addEventListener("click", () => { if (mcta.getAttribute("href") === "#contact") root.querySelector('[data-ck="send"]')?.click(); });
+  mcta?.addEventListener("click", e => { if (mcta.getAttribute("href") === "#contact") { e.preventDefault(); root.querySelector('[data-ck="send"]')?.click(); } });
   const setMcta = done => { if (!mcta) return; mcta.setAttribute("href", done ? "#contact" : "#check-app"); mcta.firstChild.textContent = done ? "Send my result " : "Check your AI readiness "; };
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const valueOf = s => (s.id === "area" ? state.area : state.answers[s.id]);
@@ -90,8 +92,8 @@ if (root) {
       // A restart takes the old result back out of the form, so a later send never carries a stale answer.
       const form = document.getElementById("contact-form"), note = document.getElementById("form-note");
       if (inserted && form.elements.message.value.includes(inserted)) {
-        form.elements.message.value = stripSummary(form.elements.message.value);
-        form.elements.service.value = "unsure"; form.elements.engagement.value = "unsure";
+        form.elements.message.value = stripSummary(form.elements.message.value).replace(/^Also interested in: (.+)\.$/, "We would like to scope the $1.");
+        if (!/^We would like to scope/.test(form.elements.message.value)) { form.elements.service.value = "unsure"; form.elements.engagement.value = "unsure"; }
       }
       inserted = "";
       note.className = "status note";
@@ -115,7 +117,7 @@ if (root) {
       const status = document.getElementById("form-note");
       status.className = "status note show ok";
       status.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><div><b>${full ? "Your result is attached." : "Your message is full."}</b><span>${full ? `It is in the message box below${cut ? ", shortened to fit your message" : ""}. ` : "The result did not fit in the 2,000 characters, so it was not added. "}Add your name, work email and company, then send.</span></div>`;
-      form.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      form.scrollIntoView({ behavior: "instant", block: "start" });
       form.elements.name.focus({ preventScroll: true });
     }
   });

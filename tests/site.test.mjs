@@ -71,8 +71,8 @@ describe("pages and links", () => {
 
   const SOLUTIONS = ["ai", "ml", "compliance", "data", "software", "cloud"];
 
-  test("it is one page: navigation jumps to sections, and only the 404 page is separate", async () => {
-    assert.deepEqual([...PAGES].sort(), ["404.html", "brand.html", "index.html"]);
+  test("it is one page: navigation jumps to sections; only the 404, brand and privacy pages are separate", async () => {
+    assert.deepEqual([...PAGES].sort(), ["404.html", "brand.html", "index.html", "privacy.html"]);
     const html = await (await fetch(`${base}/index.html`)).text();
     for (const cls of ["nav", "menu-panel"]) {
       const nav = html.match(new RegExp(`<nav class="${cls}"[^>]*>([\\s\\S]*?)<\\/nav>`))[1];
@@ -531,5 +531,14 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     await page.sleep(900);
     const r = await page.js(`({ note: document.getElementById('form-note').classList.contains('show'), status: document.querySelector('#form-status b')?.textContent, bar: document.querySelector('.mcta').getAttribute('href') })`);
     assert.deepEqual(r, { note: false, status: "Request received.", bar: "#check-app" });
+  });
+
+  test("no request leaves the site on load, the privacy page is linked, and on static hosting the button says it writes an email", async () => {
+    for (const f of PAGES) assert.doesNotMatch(await readFile(new URL(`../public/${f}`, import.meta.url), "utf8"), /fonts\.googleapis|fonts\.gstatic/, f);
+    await page.viewport(1440, 900);
+    await page.open(`${base}/index.html?static`);
+    assert.equal(await page.js(`document.querySelector('#contact-form button[type=submit]').textContent.trim()`), "Write the email for me");
+    assert.equal(await page.js(`[...document.querySelectorAll('a[href="privacy.html"]')].length >= 2`), true);
+    assert.equal(await page.js(`performance.getEntriesByType('resource').filter(e => !e.name.startsWith(location.origin)).length`), 0);
   });
 });

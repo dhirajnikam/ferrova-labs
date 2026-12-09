@@ -54,7 +54,6 @@ Key facts:
 
 - [Your cloud, or India](https://samadhanai.in/index.html#security): We work inside your own cloud account. When data must stay in India, we host it in Indian regions such as Mumbai or Hyderabad.
 - [Your security team decides](https://samadhanai.in/index.html#security): Access controls, logging and hosting are chosen with your security team before any data moves.
-- [Logged and tested](https://samadhanai.in/index.html#security): Access is logged, and every change runs the test set built from your real cases before it ships.
 
 ## Tools we build with
 
@@ -72,10 +71,10 @@ Key facts:
 
 ## Frequently asked questions
 
-- [How much does a pilot cost?](https://samadhanai.in/index.html#faq) It depends on the workflow and the data involved, so we don’t publish a rate card. Your proposal states a fixed scope, cost and timeline before any work starts, and nothing beyond it is billed without your approval.
+- [How much does a pilot cost?](https://samadhanai.in/index.html#faq) It depends on the workflow and the data involved, so we don’t publish a rate card. Your proposal states a fixed scope, cost and timeline before any work starts.
 - [How long does it take?](https://samadhanai.in/index.html#faq) A pilot covers one workflow, so it is measured in weeks, not quarters. Your proposal fixes the exact dates before work starts.
 - [Do we need clean data, or a lot of it?](https://samadhanai.in/index.html#faq) No. We start with the data you have and measure its quality in the first weeks. If it isn’t good enough, you learn that early, along with what it would take to fix.
-- [Where does our data go?](https://samadhanai.in/index.html#faq) Where your security team agrees. We can work in your own cloud account or in Indian regions such as Mumbai or Hyderabad, and only the people on the project get access.
+- [Where does our data go?](https://samadhanai.in/index.html#faq) Where your security team agrees. We can work in your own cloud account or in Indian regions such as Mumbai or Hyderabad, and the access rules are set with your security team.
 - [What if the pilot misses the number?](https://samadhanai.in/index.html#faq) Then you get a clear no-go, with the reasons and what would have to change, before you spend on a full build. That is why we start small.
 - [Do you work with startups and smaller teams?](https://samadhanai.in/index.html#faq) Yes. A pilot on one workflow suits a ten-person startup as well as an enterprise team.
 - [Which languages can the AI work in?](https://samadhanai.in/index.html#faq) English, Hindi, Marathi, Tamil and other Indian languages, for chat, documents and search.
