@@ -1,6 +1,6 @@
 # Samadhan AI
 
-> Samadhan AI is an AI services agency based in India. The name comes from samadhan (समाधान), Hindi and Marathi for "solution". We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as India's DPDP Act and the EU AI Act. We are based in India and work with clients in India and abroad. Every engagement is tied to a business metric agreed at the start.
+> Samadhan AI is an AI services agency based in India. The name comes from samadhan (समाधान), Hindi and Marathi for "solution". We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as India's DPDP Act and the EU AI Act. We are based in India and work with clients in India. Every engagement is tied to a business metric agreed at the start.
 
 Key facts:
 
@@ -8,7 +8,7 @@ Key facts:
 
 - We sell services (consulting and engineering), not software products or licences.
 - We build AI that works in English and Indian languages, for documents such as GST invoices and KYC records.
-- The recommended first step is a fixed-scope pilot on one workflow, scored on the client's real data, ending in a go or no-go decision.
+- The recommended first step is a short pilot on one workflow, scored on the client's real data, ending in a go or no-go decision.
 - After a pilot, clients continue with a fixed-milestone project or a dedicated team billed month to month.
 - We work on AWS, Azure and Google Cloud, including Indian regions (Mumbai, Hyderabad, Delhi) for data residency, and align to India's DPDP Act 2023 and DPDP Rules 2025, MeitY's India AI Governance Guidelines (November 2025), RBI's FREE-AI framework (August 2025), CERT-In's incident-reporting directions, ISO/IEC 42001, ISO/IEC 27001, the EU AI Act, GDPR and the OWASP Top 10 for LLM applications. Aligning to a framework is not a certification.
 - Contact is through the form on the website or by email at info@samadhanai.in; an engineer, not a salesperson, reads and answers each request.
@@ -25,7 +25,7 @@ Key facts:
 ## How we work
 
 - [Approach](https://samadhanai.in/index.html#approach): three steps. Find: pick one workflow, measure it today and agree the number it has to move. Prove: a working system on real data, scored against that number, ending in go or no-go. Scale: production on solid data and cloud foundations, with impact reported monthly.
-- [Safeguards](https://samadhanai.in/index.html#approach): access controls, logging and hosting chosen with the client's security team; test sets built from real cases and run on every change; human approvals wherever a mistake would matter.
+- [Safeguards](https://samadhanai.in/index.html#approach): access controls, logging and hosting chosen with the client's security team; test sets built from real cases to score each pilot; human approvals wherever a mistake would matter.
 - [Foundations](https://samadhanai.in/index.html#foundations): AI is built on software, cloud and data layers, with governance across all of them.
 
 ## Industries
@@ -65,13 +65,13 @@ Key facts:
 
 ## Ways to work
 
-- [Pilot](https://samadhanai.in/index.html#engage): fixed scope, proves one AI use case on the client's own data, ends in go or no-go. Recommended first step.
+- [Pilot](https://samadhanai.in/index.html#engage): agreed scope, proves one AI use case on the client's own data, ends in go or no-go. Recommended first step.
 - [Project](https://samadhanai.in/index.html#engage): a system taken from specification to launch on fixed milestones (AI, data platform, app or cloud migration).
 - [Dedicated team](https://samadhanai.in/index.html#engage): AI, data, cloud and software engineers working inside the client's team, month to month.
 
 ## Frequently asked questions
 
-- [How much does a pilot cost?](https://samadhanai.in/index.html#faq) It depends on the workflow and the data involved, so we don’t publish a rate card. Your proposal states a fixed scope, cost and timeline before any work starts.
+- [How much does a pilot cost?](https://samadhanai.in/index.html#faq) It depends on the workflow and the data involved, so we don’t publish a rate card. You get a written proposal with the scope, cost and timeline to agree before any work starts.
 - [How long does it take?](https://samadhanai.in/index.html#faq) A pilot covers one workflow, so it is measured in weeks, not quarters. Your proposal fixes the exact dates before work starts.
 - [Do we need clean data, or a lot of it?](https://samadhanai.in/index.html#faq) No. We start with the data you have and measure its quality in the first weeks. If it isn’t good enough, you learn that early, along with what it would take to fix.
 - [Where does our data go?](https://samadhanai.in/index.html#faq) Where your security team agrees. We can work in your own cloud account or in Indian regions such as Mumbai or Hyderabad, and the access rules are set with your security team.

@@ -102,3 +102,22 @@ test("postcondition: the summary sent to the form states the score, the first st
     assert.ok(t.length < 2000);
   }
 });
+
+test("no number to move or no owner keeps the result at foundations, with a step before any pilot", () => {
+  let n = 0;
+  for (const answers of allAnswers()) {
+    if (answers.metric !== 0 && answers.owner !== 0) continue;
+    const r = result("documents", answers);
+    assert.equal(r.band, "foundations", JSON.stringify(answers));
+    assert.equal(r.engagement, "project");
+    n++;
+  }
+  assert.equal(n, 4096 - 9 * 256);
+});
+
+test("the band text never points at points below when there are none", () => {
+  for (const answers of allAnswers()) {
+    const r = result("support", answers);
+    if (!r.gaps.length && !r.next.length) assert.doesNotMatch(r.text, /below/, JSON.stringify(answers));
+  }
+});

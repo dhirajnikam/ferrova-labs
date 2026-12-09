@@ -217,3 +217,58 @@ ts	id	event	commit	hash	note	result
 2026-12-09T08:28:09Z	band-honest	run	448b825	0fb9a3d0e375b209	exit 0, 0.3 s	holds
 2026-12-09T08:28:09Z	static-send	run	448b825	5a461e00b5b02456	exit 0, 3.2 s	holds
 2026-12-09T08:28:13Z	bad-url-404	run	448b825	0cc99f517edf7548	exit 0, 0.6 s	holds
+2026-12-09T09:22:59Z	no-target-no-pilot	add	2cd516a	ec34495de357f9c8	With no number to move or no owner, the result is foundations with a project engagement, whatever the total; the band text never points at points below when there are none	unchecked
+2026-12-09T09:23:02Z	no-target-no-pilot	mutate	2cd516a	ec34495de357f9c8	killed 4, survived 4, invalid 0. 8 planted of 43 possible, seed 1. Report in verify/mutation/no-target-no-pilot.txt	killed 4 of 8
+2026-12-09T09:23:10Z	no-target-no-pilot	mutate	2cd516a	ec34495de357f9c8	killed 4, survived 4, invalid 0. 8 planted of 43 possible, seed 1. Report in verify/mutation/no-target-no-pilot.txt	killed 4 of 8
+2026-12-09T09:23:11Z	score-pre	run	2cd516a	ec34495de357f9c8	exit 0, 0.3 s	holds
+2026-12-09T09:23:11Z	score-post	run	2cd516a	ec34495de357f9c8	exit 0, 0.3 s	holds
+2026-12-09T09:23:11Z	score-mono	run	2cd516a	ec34495de357f9c8	exit 0, 0.3 s	holds
+2026-12-09T09:23:11Z	start-valid	run	2cd516a	ec34495de357f9c8	exit 0, 0.3 s	holds
+2026-12-09T09:23:12Z	summary-post	run	2cd516a	ec34495de357f9c8	exit 0, 0.4 s	holds
+2026-12-09T09:23:12Z	hand-cases	run	2cd516a	ec34495de357f9c8	exit 0, 0.3 s	holds
+2026-12-09T09:23:12Z	check-live	run	2cd516a	abb8d8b51fcc0bcc	exit 0, 4.9 s	holds
+2026-12-09T09:23:17Z	check-handoff	run	2cd516a	abb8d8b51fcc0bcc	exit 0, 2.3 s	holds
+2026-12-09T09:23:20Z	pilot-prefill	run	2cd516a	effeca94404a36f5	exit 0, 2.1 s	holds
+2026-12-09T09:23:22Z	result-explains	run	2cd516a	ec34495de357f9c8	exit 0, 0.3 s	holds
+2026-12-09T09:23:22Z	band-honest	run	2cd516a	ec34495de357f9c8	exit 0, 0.3 s	holds
+2026-12-09T09:23:22Z	static-send	run	2cd516a	effeca94404a36f5	exit 0, 4.5 s	holds
+2026-12-09T09:23:27Z	bad-url-404	run	2cd516a	0cc99f517edf7548	exit 0, 0.4 s	holds
+2026-12-09T09:23:27Z	no-target-no-pilot	run	2cd516a	ec34495de357f9c8	exit 0, 0.4 s	holds
+2026-12-09T09:23:28Z	score-pre	sync	2cd516a	ec34495de357f9c8	round-5: band forced to foundations with no number or owner, scale text without gaps, compact security, wording; properties rerun green	holds
+2026-12-09T09:23:28Z	score-post	sync	2cd516a	ec34495de357f9c8	round-5: band forced to foundations with no number or owner, scale text without gaps, compact security, wording; properties rerun green	holds
+2026-12-09T09:23:29Z	score-mono	sync	2cd516a	ec34495de357f9c8	round-5: band forced to foundations with no number or owner, scale text without gaps, compact security, wording; properties rerun green	holds
+2026-12-09T09:23:29Z	start-valid	sync	2cd516a	ec34495de357f9c8	round-5: band forced to foundations with no number or owner, scale text without gaps, compact security, wording; properties rerun green	holds
+2026-12-09T09:23:29Z	summary-post	sync	2cd516a	ec34495de357f9c8	round-5: band forced to foundations with no number or owner, scale text without gaps, compact security, wording; properties rerun green	holds
+2026-12-09T09:23:29Z	hand-cases	sync	2cd516a	ec34495de357f9c8	round-5: band forced to foundations with no number or owner, scale text without gaps, compact security, wording; properties rerun green	holds
+2026-12-09T09:23:30Z	pilot-prefill	sync	2cd516a	effeca94404a36f5	round-5: band forced to foundations with no number or owner, scale text without gaps, compact security, wording; properties rerun green	holds
+2026-12-09T09:23:30Z	result-explains	sync	2cd516a	ec34495de357f9c8	round-5: band forced to foundations with no number or owner, scale text without gaps, compact security, wording; properties rerun green	holds
+2026-12-09T09:23:30Z	band-honest	sync	2cd516a	ec34495de357f9c8	round-5: band forced to foundations with no number or owner, scale text without gaps, compact security, wording; properties rerun green	holds
+2026-12-09T09:23:30Z	static-send	sync	2cd516a	effeca94404a36f5	round-5: band forced to foundations with no number or owner, scale text without gaps, compact security, wording; properties rerun green	holds
+2026-12-09T09:23:31Z	score-pre	run	2cd516a	ec34495de357f9c8	exit 0, 0.3 s	holds
+2026-12-09T09:23:31Z	score-post	run	2cd516a	ec34495de357f9c8	exit 0, 0.3 s	holds
+2026-12-09T09:23:31Z	score-mono	run	2cd516a	ec34495de357f9c8	exit 0, 0.3 s	holds
+2026-12-09T09:23:32Z	start-valid	run	2cd516a	ec34495de357f9c8	exit 0, 0.4 s	holds
+2026-12-09T09:23:32Z	summary-post	run	2cd516a	ec34495de357f9c8	exit 0, 0.4 s	holds
+2026-12-09T09:23:32Z	hand-cases	run	2cd516a	ec34495de357f9c8	exit 0, 0.3 s	holds
+2026-12-09T09:23:33Z	check-live	run	2cd516a	abb8d8b51fcc0bcc	exit 0, 5 s	holds
+2026-12-09T09:23:38Z	check-handoff	run	2cd516a	abb8d8b51fcc0bcc	exit 0, 3.6 s	holds
+2026-12-09T09:23:41Z	pilot-prefill	run	2cd516a	effeca94404a36f5	exit 0, 2.6 s	holds
+2026-12-09T09:23:44Z	result-explains	run	2cd516a	ec34495de357f9c8	exit 0, 0.6 s	holds
+2026-12-09T09:23:44Z	band-honest	run	2cd516a	ec34495de357f9c8	exit 0, 0.6 s	holds
+2026-12-09T09:23:45Z	static-send	run	2cd516a	effeca94404a36f5	exit 0, 3.3 s	holds
+2026-12-09T09:23:48Z	bad-url-404	run	2cd516a	0cc99f517edf7548	exit 0, 0.3 s	holds
+2026-12-09T09:23:49Z	no-target-no-pilot	run	2cd516a	ec34495de357f9c8	exit 0, 0.3 s	holds
+2026-12-09T09:23:49Z	score-pre	run	2cd516a	ec34495de357f9c8	exit 0, 0.3 s	holds
+2026-12-09T09:23:49Z	score-post	run	2cd516a	ec34495de357f9c8	exit 0, 0.4 s	holds
+2026-12-09T09:23:50Z	score-mono	run	2cd516a	ec34495de357f9c8	exit 0, 0.5 s	holds
+2026-12-09T09:23:50Z	start-valid	run	2cd516a	ec34495de357f9c8	exit 0, 0.5 s	holds
+2026-12-09T09:23:51Z	summary-post	run	2cd516a	ec34495de357f9c8	exit 0, 0.4 s	holds
+2026-12-09T09:23:51Z	hand-cases	run	2cd516a	ec34495de357f9c8	exit 0, 0.5 s	holds
+2026-12-09T09:23:52Z	check-live	run	2cd516a	abb8d8b51fcc0bcc	exit 0, 5.4 s	holds
+2026-12-09T09:23:57Z	check-handoff	run	2cd516a	abb8d8b51fcc0bcc	exit 0, 2 s	holds
+2026-12-09T09:23:59Z	pilot-prefill	run	2cd516a	effeca94404a36f5	exit 0, 2 s	holds
+2026-12-09T09:24:01Z	result-explains	run	2cd516a	ec34495de357f9c8	exit 0, 0.3 s	holds
+2026-12-09T09:24:01Z	band-honest	run	2cd516a	ec34495de357f9c8	exit 0, 0.3 s	holds
+2026-12-09T09:24:02Z	static-send	run	2cd516a	effeca94404a36f5	exit 0, 2.5 s	holds
+2026-12-09T09:24:04Z	bad-url-404	run	2cd516a	0cc99f517edf7548	exit 0, 0.3 s	holds
+2026-12-09T09:24:04Z	no-target-no-pilot	run	2cd516a	ec34495de357f9c8	exit 0, 0.3 s	holds

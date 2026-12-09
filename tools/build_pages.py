@@ -135,7 +135,7 @@ CAPS = [
    [("Cloud migration", "Workloads moved safely, with a rollback plan."),
     ("DevOps & CI/CD", "Automated builds, tests and releases."),
     ("Cost optimisation", "Spend you don’t need found and removed.")],
-   gets("Infrastructure defined as code and reviewed", "Monitoring, tested backups, and logs kept in India for 180 days as CERT-In requires", "A cost review with savings you can act on", "A migration plan with a rollback at every step")),
+   gets("Infrastructure defined as code and reviewed", "Monitoring, tested backups, and log retention set up to CERT-In rules", "A cost review with savings you can act on", "A migration plan with a rollback at every step")),
 ]
 SERVICE_NAMES = {c[0]: c[1] for c in CAPS}
 
@@ -213,11 +213,11 @@ SECURITY = [x for x in [
 
 # ---------- FAQ: the questions a buyer asks before sending the form ----------
 FAQ = [
-  ("How much does a pilot cost?", "It depends on the workflow and the data involved, so we don’t publish a rate card. Your proposal states a fixed scope, cost and timeline before any work starts" + (", and nothing beyond it is billed without your approval" if promise(1, "FAQ: nothing beyond the proposal is billed without approval") else "") + "."),
+  ("How much does a pilot cost?", "It depends on the workflow and the data involved, so we don’t publish a rate card. You get a written proposal with the scope, cost and timeline to agree before any work starts" + (", and nothing beyond it is billed without your approval" if promise(1, "FAQ: nothing beyond the proposal is billed without approval") else "") + "."),
   ("How long does it take?", "A pilot covers one workflow, so it is measured in weeks, not quarters. Your proposal fixes the exact dates before work starts."),
   ("Do we need clean data, or a lot of it?", "No. We start with the data you have and measure its quality in the first weeks. If it isn’t good enough, you learn that early, along with what it would take to fix."),
-  ("Where does our data go?", "Where your security team agrees. We can work in your own cloud account or in Indian regions such as Mumbai or Hyderabad, and the access rules are set with your security team." + (" We sign your NDA before you share any data." if promise(1, "FAQ: we sign your NDA before you share data") else "")),
-  promise(("Who owns what you build?", "You do. The code, models trained on your data, prompts and documentation are handed over to your team at the end of the engagement."), "FAQ: you own the code, models, prompts and documentation"),
+  ("Where does our data go?", "Where your security team agrees. We can work in your own cloud account or in Indian regions such as Mumbai or Hyderabad, and the access rules are set with your security team." + (" We sign your NDA before you share any data." if promise(1, "FAQ: we sign your NDA before you share data") else "")),  # OWNER: confirm before setting PROMISES_CONFIRMED
+  promise(("Who owns what you build?", "You do. The code, models trained on your data, prompts and documentation are handed over to your team at the end of the engagement."), "FAQ: you own the code, models, prompts and documentation"),  # OWNER: confirm before setting PROMISES_CONFIRMED
   ("What if the pilot misses the number?", "Then you get a clear no-go, with the reasons and what would have to change, before you spend on a full build. That is why we start small."),
   ("Do you work with startups and smaller teams?", "Yes. A pilot on one workflow suits a ten-person startup as well as an enterprise team."),
   ("Which languages can the AI work in?", "English, Hindi, Marathi, Tamil and other Indian languages, for chat, documents and search."),
@@ -412,8 +412,8 @@ f"""<section class="hero" aria-labelledby="hero-title">
     </div>
   </div>
   <div class="wrap trust">
-    <div>{ico("shield")}<h3>Your data stays yours</h3><p>Access controls, logging and hosting chosen with your security team.</p></div>
-    <div>{ico("check")}<h3>Tested before it ships</h3><p>Test sets built from your real cases, checked on every change.</p></div>
+    <div>{ico("shield")}<h3>Your data, your rules</h3><p>Access controls, logging and hosting chosen with your security team.</p></div>
+    <div>{ico("check")}<h3>Measured on your cases</h3><p>A test set built from your real cases scores the pilot against the agreed number.</p></div>
     <div>{ico("users")}<h3>People stay in charge</h3><p>Approvals and hand-offs wherever a mistake would matter.</p></div>
   </div>
 </section>
@@ -425,18 +425,18 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <h2 id="engage-title">Start small. <em>Grow when it pays.</em></h2>
     </div>
     <div class="models">
-      <article class="model main"><p class="tag">Recommended first step</p><h3>Pilot</h3><p>A fixed-scope project that proves one AI use case on your own data, with a go or no-go at the end.</p>{to_contact("Plan a pilot")}</article>
+      <article class="model main"><p class="tag">Recommended first step</p><h3>Pilot</h3><p>A short project that proves one AI use case on your own data, with a go or no-go at the end.</p>{to_contact("Plan a pilot")}</article>
       <article class="model"><p class="tag">Fixed milestones</p><h3>Project</h3><p>A system taken from specification to launch: AI, data platform, app or cloud migration.</p>{to_contact("Scope a project", engagement="project")}</article>
       <article class="model"><p class="tag">Month to month</p><h3>Dedicated team</h3><p>AI, data, cloud and software engineers working as part of your team.</p>{to_contact("Build a team", engagement="team")}</article>
     </div>
     <div class="includes">
       <div><h3>Every pilot includes</h3><p>One workflow, one agreed number, and a decision you can defend at the end.</p>{to_contact(CTA, cls="btn btn-accent")}</div>
-      <ul class="gets">{"".join(f'<li>{ico("check", "ico ico-sm")}{t}</li>' for t in ["A workflow chosen with you, and the number it has to move", "A baseline measured on your real data", "A working system on your data, not a slide deck", "A scorecard against the agreed number", "A go or no-go report, with the cost to scale", "Code, documentation and findings handed to your team"])}</ul>
+      <ul class="gets">{"".join(f'<li>{ico("check", "ico ico-sm")}{t}</li>' for t in ["A workflow chosen with you, and the number it has to move", "A baseline measured on your real data", "A working system on your data, not a slide deck", "A scorecard against the agreed number", "A go or no-go report, with the cost to scale", "Documentation and findings for your team"])}</ul>
     </div>
   </div>
 </section>
 
-<section class="sec dark" id="security" aria-labelledby="security-title">
+<section class="sec dark{" sec-compact" if len(SECURITY) < 4 else ""}" id="security" aria-labelledby="security-title">
   <div class="wrap">
     <div class="sec-head">
       {kicker("08", "Security")}
@@ -562,7 +562,7 @@ def concept(name):
             f'<a class="link" href="logo-{name}.svg" download>Download SVG {ico("arrow", "ico ico-sm")}</a></article>')
 def lockup(cls, top, bottom, tile):
     return (f'<div class="block {cls}"><span class="brand">{logo_svg(top=top, bottom=bottom, tile=tile).replace("<svg xmlns", "<svg class=\"mark\" aria-hidden=\"true\" xmlns")}{WORDMARK}</span></div>')
-SWATCHES = [("Indigo ink", INK_HEX, "Text, the tile, dark sections"), ("Ivory paper", IVORY_HEX, "Page background, the top piece"), ("Saffron", SAFFRON_HEX, "The one accent: the bottom piece, buttons"), ("Deep saffron", "#A84B00", "Saffron for text on ivory (4.5:1)"), ("Night", "#141838", "Footer and dark panels")]
+SWATCHES = [("Indigo ink", INK_HEX, "Text, the tile, dark sections"), ("Ivory paper", IVORY_HEX, "Page background, the top piece"), ("Saffron", SAFFRON_HEX, "The one accent: the bottom piece, buttons"), ("Deep saffron", "#A84B00", "Saffron for text on ivory (4.5:1)"), ("Night", "#141838", "Footer and dark panels"), ("Leaf", "#0F5A1C", "Status only: ticks, done, success. Never decoration")]
 page("privacy.html", f"Privacy: {BRAND} AI", f"What the {BRAND} AI website collects and how to reach us about it.",
 f"""<section class="hero brand-hero" aria-labelledby="page-title">
   <div class="wrap prose">
@@ -571,7 +571,7 @@ f"""<section class="hero brand-hero" aria-labelledby="page-title">
     <h2>The contact form</h2>
     <p>It asks for your name, work email and company, the kind of help you need and a message. {"It is sent to our form service and read by our team, only to reply to you." if FORM_ENDPOINT else "On this site it opens your own email app with the request written out, so it reaches us only if you press send there, and we read it only to reply to you."}</p>
     <h2>The readiness check</h2>
-    <p>It runs in your browser. Your answers are not sent anywhere unless you choose Send my result, which copies them into the contact form.</p>
+    <p>It runs in your browser. Your answers are not sent anywhere unless you choose Send this to an engineer, which copies them into the contact form.</p>
     <h2>What else loads</h2>
     <p>The fonts, images and scripts come from this site. There are no analytics, advertising or tracking scripts, and no cookies.</p>
     <h2>Your data, your call</h2>
@@ -630,7 +630,7 @@ U = SITE_URL + "index.html"
 def bullets(items): return "\n".join(f"- {t}" for t in items)
 llms = f"""# {BRAND} AI
 
-> {BRAND} AI is an AI services agency based in India. The name comes from samadhan (समाधान), Hindi and Marathi for "solution". We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as India's DPDP Act and the EU AI Act. We are based in India and work with clients in India and abroad. Every engagement is tied to a business metric agreed at the start.
+> {BRAND} AI is an AI services agency based in India. The name comes from samadhan (समाधान), Hindi and Marathi for "solution". We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as India's DPDP Act and the EU AI Act. We are based in India and work with clients in India. Every engagement is tied to a business metric agreed at the start.
 
 Key facts:
 
@@ -638,7 +638,7 @@ Key facts:
 
 - We sell services (consulting and engineering), not software products or licences.
 - We build AI that works in English and Indian languages, for documents such as GST invoices and KYC records.
-- The recommended first step is a fixed-scope pilot on one workflow, scored on the client's real data, ending in a go or no-go decision.
+- The recommended first step is a short pilot on one workflow, scored on the client's real data, ending in a go or no-go decision.
 - After a pilot, clients continue with a fixed-milestone project or a dedicated team billed month to month.
 - We work on AWS, Azure and Google Cloud, including Indian regions (Mumbai, Hyderabad, Delhi) for data residency, and align to India's DPDP Act 2023 and DPDP Rules 2025, MeitY's India AI Governance Guidelines (November 2025), RBI's FREE-AI framework (August 2025), CERT-In's incident-reporting directions, ISO/IEC 42001, ISO/IEC 27001, the EU AI Act, GDPR and the OWASP Top 10 for LLM applications. Aligning to a framework is not a certification.
 - Contact is through the form on the website or by email at {CONTACT_EMAIL}{"".join(f", {n}: {u}" for n, u in SOCIAL)}; an engineer{" replies within one business day (IST)" if REPLY_FAST else ", not a salesperson, reads and answers each request"}.
@@ -650,7 +650,7 @@ Key facts:
 ## How we work
 
 - [Approach]({U}#approach): three steps. Find: pick one workflow, measure it today and agree the number it has to move. Prove: a working system on real data, scored against that number, ending in go or no-go. Scale: production on solid data and cloud foundations, with impact reported monthly.
-- [Safeguards]({U}#approach): access controls, logging and hosting chosen with the client's security team; test sets built from real cases and run on every change; human approvals wherever a mistake would matter.
+- [Safeguards]({U}#approach): access controls, logging and hosting chosen with the client's security team; test sets built from real cases to score each pilot; human approvals wherever a mistake would matter.
 - [Foundations]({U}#foundations): AI is built on software, cloud and data layers, with governance across all of them.
 
 ## Industries
@@ -676,7 +676,7 @@ Key facts:
 
 ## Ways to work
 
-- [Pilot]({U}#engage): fixed scope, proves one AI use case on the client's own data, ends in go or no-go. Recommended first step.
+- [Pilot]({U}#engage): agreed scope, proves one AI use case on the client's own data, ends in go or no-go. Recommended first step.
 - [Project]({U}#engage): a system taken from specification to launch on fixed milestones (AI, data platform, app or cloud migration).
 - [Dedicated team]({U}#engage): AI, data, cloud and software engineers working inside the client's team, month to month.
 

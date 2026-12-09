@@ -87,7 +87,7 @@ if (form) {
     required.forEach(el => mark(el));
     msgEl.setAttribute("aria-invalid", String(!msgOk()));
     const firstBad = required.find(el => !valid(el)) || (!msgOk() && msgEl);
-    if (firstBad) { firstBad.focus(); return; }
+    if (firstBad) { statusEl.className = "status"; firstBad.focus(); return; }
 
     statusEl.className = "status";
     submit.disabled = true;

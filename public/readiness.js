@@ -75,7 +75,8 @@ export function band(s) {
 export function result(area, answers) {
   const s = score(answers);
   if (s === null) return null;
-  const b = band(s);
+  // No number to move or no owner means nobody can call the pilot a success, whatever the total: start before the pilot.
+  const b = answers.metric === 0 || answers.owner === 0 ? "foundations" : band(s);
   const gaps = QUESTIONS.filter(({ id }) => answers[id] <= 1).map(({ id, gap }) => ({ id, text: gap }));
   // With no weak spots, the answers worth 2 say what would lift the score, so a middle score never goes unexplained.
   const next = gaps.length ? [] : QUESTIONS.filter(({ id }) => answers[id] === 2).map(({ id, next }) => ({ id, text: next }));
@@ -87,7 +88,8 @@ export function result(area, answers) {
   } else {
     start = Object.hasOwn(START, area) ? START[area] : START.unsure;
   }
-  return { score: s, band: b, title: BANDS[b].title, text: BANDS[b].text, gaps, next, start, engagement: b === "foundations" ? "project" : "pilot" };
+  const text = b === "scale" && !gaps.length ? "Most of what a pilot needs is in place, so it can move fast." : BANDS[b].text;
+  return { score: s, band: b, title: BANDS[b].title, text, gaps, next, start, engagement: b === "foundations" ? "project" : "pilot" };
 }
 
 /** The message placed in the contact form when the visitor chooses to send the result. */

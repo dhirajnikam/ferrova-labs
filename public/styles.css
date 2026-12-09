@@ -575,7 +575,7 @@ p { margin: 0; }
 .dark .sec-ask:hover { border-color: var(--on-dark); }
 .field textarea[aria-invalid="true"] ~ .err { display: flex; }
 @media (pointer: coarse) { .ck-step-nav [data-ck="next"]:disabled { display: none; } }
-@media (max-width: 760px) { body:has(.mcta) { padding-bottom: 84px; } }
+@media (max-width: 760px) { body:has(.mcta) .foot { padding-bottom: 124px; } }
 @media (max-width: 760px) {
   /* the first phone screen always holds the main button: buttons come straight after the headline */
   .hero-side { display: flex; flex-direction: column; }
@@ -590,3 +590,10 @@ p { margin: 0; }
 .prose { max-width: 720px; }
 .prose h2 { font-size: 28px; margin: 40px 0 12px; }
 .prose p { font-size: 18px; line-height: 1.6; margin: 0 0 12px; }
+/* With few confirmed security practices the section is one compact row, not a half-empty panel. */
+.sec-compact .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: start; }
+.sec-compact .sec-head { margin: 0; }
+.sec-compact .secs { grid-template-columns: 1fr 1fr; }
+@media (max-width: 900px) { .sec-compact .wrap { grid-template-columns: 1fr; gap: 32px; } }
+@media (max-width: 560px) { .sec-compact .secs { grid-template-columns: 1fr; } }
+@media (max-height: 380px) and (orientation: landscape) { .ck-head { grid-template-columns: 56px 1fr; } .ck-dial { width: 56px; } .ck-dial b { font-size: 20px; } .ck-start { margin-top: 8px; padding: 8px 14px; } .ck-head { padding-bottom: 8px; } .ck-result .ck-nav { margin-top: 8px; } }
