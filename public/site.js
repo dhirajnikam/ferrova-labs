@@ -27,7 +27,10 @@ if (form) {
   for (const name of ["service", "engagement"]) prefill(name, params.get(name));
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href="#contact"][data-engagement]');
-    if (a) { prefill("service", a.dataset.service || "unsure"); prefill("engagement", a.dataset.engagement); }
+    if (!a) return;
+    prefill("service", a.dataset.service || "unsure"); prefill("engagement", a.dataset.engagement);
+    // A starter pilot's button names the pilot in an empty message, so the visitor does not have to.
+    if (a.dataset.pilot && !form.elements.message.value.trim()) form.elements.message.value = `We would like to scope the ${a.dataset.pilot}.`;
   });
 
   const statusEl = document.getElementById("form-status");

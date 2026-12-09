@@ -71,6 +71,8 @@ describe("pages and links", () => {
       const nav = html.match(new RegExp(`<nav class="${cls}"[^>]*>([\\s\\S]*?)<\\/nav>`))[1];
       assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["#services", "#pilots", "#check", "#industries", "#security", "#faq", "#contact"], cls);
     }
+    assert.match(html, /A self-assessment, not an audit\. It runs in your browser and sends nothing/, "check states its limit");
+    assert.match(html, /Tools we use, not partnerships or endorsements/, "tools row disclaims partnership");
     for (const id of ["services", "check", "check-app", "pilots", "industries", "foundations", "approach", "engage", "security", "faq", "about", "contact", "contact-form"]) assert.match(html, new RegExp(`id="${id}"`), id);
     const lost = await (await fetch(`${base}/404.html`)).text();
     assert.match(lost, /href="index\.html#contact"/, "404 links back into the page");
@@ -362,5 +364,47 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.match(await page.js(`document.getElementById("form-status").innerText`), /not sent/);
     assert.equal(await page.js(`document.getElementById("f-company").value`), "AE");
     assert.equal(await page.js(`document.querySelector('#contact-form button[type="submit"]').disabled`), false, "button re-enabled");
+  });
+
+  test("readiness check: six keyboard answers give the hand-worked score, and the result appears with no extra action after the last Next", async () => {
+    await page.viewport(390, 844);
+    await page.open(`${base}/index.html`);
+    const pick = i => page.js(`(() => { const r = document.querySelectorAll('#check-app input[type=radio]')[${i}]; r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); document.querySelector('[data-ck=next]').click(); return true; })()`);
+    assert.equal(await page.js(`document.querySelector('[data-ck=next]').disabled`), true, "Next waits for an answer");
+    await pick(3); // area: finding answers in our files
+    for (const v of [3, 2, 2, 2, 1, 3]) await pick(v); // 13 of 18 points = 72
+    const r = await page.js(`({ dial: document.querySelector('.ck-dial')?.getAttribute('aria-label'), band: document.querySelector('.ck-band')?.textContent, start: document.querySelector('.ck-start b')?.textContent, gaps: document.querySelectorAll('.ck-gaps li').length, focus: document.activeElement.className })`);
+    assert.deepEqual(r, { dial: "Score 72 out of 100", band: "Ready for a focused pilot", start: "Knowledge assistant pilot", gaps: 1, focus: "ck-result" });
+    assert.deepEqual(page.errors, []);
+  });
+
+  test("readiness check: Back keeps earlier answers, and Start again clears them", async () => {
+    await page.viewport(1440, 900);
+    await page.open(`${base}/index.html`);
+    await page.js(`document.querySelectorAll('#check-app input')[1].click(); document.querySelector('[data-ck=next]').click(); document.querySelectorAll('#check-app input')[2].click(); document.querySelector('[data-ck=next]').click(); document.querySelector('[data-ck=back]').click(); true`);
+    assert.equal(await page.js(`document.querySelectorAll('#check-app input')[2].checked`), true, "answer kept after Back");
+    await page.js(`document.querySelector('[data-ck=back]').click(); true`);
+    assert.equal(await page.js(`document.querySelector('[data-ck=back]').hidden`), true, "no Back on the first step");
+  });
+
+  test("readiness check: Send this to an engineer fills the service, pilot and message in the form", async () => {
+    await page.viewport(1440, 900);
+    await page.open(`${base}/index.html`);
+    for (const v of [0, 1, 2, 1, 0, 1, 2]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
+    await page.js(`document.querySelector('[data-ck=send]').click(); true`);
+    const f = await page.js(`({ service: document.getElementById('f-service').value, engagement: document.getElementById('f-engagement').value, msg: document.getElementById('f-msg').value, focus: document.activeElement.id })`);
+    assert.equal(f.service, "data");
+    assert.equal(f.engagement, "pilot");
+    assert.match(f.msg, /^AI readiness self-check: 39\/100, start with the foundations\.\nArea: Documents and paperwork\. Suggested start: Data and workflow foundations sprint\./);
+    assert.equal(f.focus, "f-name");
+  });
+
+  test("every starter pilot's button prefills its service", async () => {
+    await page.viewport(1440, 900);
+    await page.open(`${base}/index.html`);
+    const msg = await page.js(`document.querySelector('#p-docs a[href="#contact"]').click(); document.getElementById('f-msg').value`);
+    assert.equal(msg, "We would like to scope the Document AI pilot.");
+    const got = await page.js(`[...document.querySelectorAll('.pilot a[href="#contact"]')].map(a => { a.click(); return [a.closest('.pilot').id, document.getElementById('f-service').value, document.getElementById('f-engagement').value]; })`);
+    assert.deepEqual(got, [["p-docs", "ai", "pilot"], ["p-support", "ai", "pilot"], ["p-knowledge", "ai", "pilot"], ["p-forecast", "ml", "pilot"], ["p-foundations", "data", "pilot"], ["p-governance", "compliance", "pilot"]]);
   });
 });

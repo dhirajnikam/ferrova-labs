@@ -298,7 +298,7 @@ svc_rows = "".join(
 pilot_cards = "".join(
   f'<article class="pilot" id="p-{pid}"><p class="tag">{i + 1:02} · {esc(SERVICE_NAMES[sid])}</p><h3>{name}</h3><p class="pl-what">{what}</p>'
   f'<dl><div><dt>You bring</dt><dd>{bring}</dd></div><div><dt>You get</dt><dd>{get}</dd></div><div><dt>The number it moves</dt><dd>{moves}</dd></div></dl>'
-  f'{to_contact("Scope this pilot", sid)}</article>'
+  f'{to_contact("Scope this pilot", sid).replace(" data-engagement", f' data-pilot="{name}" data-engagement')}</article>'
   for i, (pid, name, sid, what, bring, get, moves) in enumerate(PILOTS))
 
 svc_opts = "".join(f'<option value="{v}">{esc(t)}</option>' for v, t in [("unsure", "Not sure yet"), *SERVICE_NAMES.items()])
@@ -650,6 +650,23 @@ Key facts:
 ## Industries
 
 """ + "\n".join(f"- [{name}]({U}#industries): {'; '.join(items)}." for name, _s, items in INDUSTRIES) + f"""
+
+## Starter pilots
+
+""" + "\n".join(f"- [{name}]({U}#pilots): {what} The client brings: {bring}. They get: {get}. Measured by: {moves}." for _i, name, _s, what, bring, get, moves in PILOTS) + f"""
+
+## AI readiness check
+
+- [Readiness check]({U}#check): six questions in the browser (data, workflow, the number to move, ownership, data rules, engineering) give a score out of 100, the gaps to fix first and a suggested first step. It is a self-assessment, not an audit, and sends nothing unless the visitor chooses to share the result through the contact form.
+
+## Security
+
+""" + "\n".join(f"- [{t}]({U}#security): {d}" for _i, t, d in SECURITY) + f"""
+
+## Tools we build with
+
+""" + "\n".join(f"- {g}: {', '.join(items)}." for g, items in TOOLS) + f"""
+- These are tools we use, not partnerships or endorsements.
 
 ## Ways to work
 
