@@ -60,7 +60,8 @@ export function createSite() {
       const url = new URL(req.url, "http://x");
       if (url.pathname === "/api/contact") return await contact(req, res);
       if (req.method !== "GET" && req.method !== "HEAD") return json(res, 405, { error: "Method not allowed." });
-      let path = decodeURIComponent(url.pathname);
+      let path;
+      try { path = decodeURIComponent(url.pathname); } catch { return await serveFile(res, join(PUBLIC, "404.html"), 404); }
       if (path.endsWith("/")) path += "index.html";
       const file = normalize(join(PUBLIC, path));
       if (!file.startsWith(PUBLIC + "/") || !TYPES[extname(file)]) return await serveFile(res, join(PUBLIC, "404.html"), 404);

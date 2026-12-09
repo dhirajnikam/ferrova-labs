@@ -22,6 +22,7 @@ openTarget();
 const form = document.getElementById("contact-form");
 if (form) {
   // Prefill from ?service=ai&engagement=pilot, or from "#contact" links carrying data-service / data-engagement
+  const statusEl = document.getElementById("form-status");
   const prefill = (name, v) => { const sel = form.elements[name]; if (v && [...sel.options].some(o => o.value === v)) sel.value = v; };
   const params = new URLSearchParams(location.search);
   for (const name of ["service", "engagement"]) prefill(name, params.get(name));
@@ -30,10 +31,13 @@ if (form) {
     if (!a) return;
     prefill("service", a.dataset.service || "unsure"); prefill("engagement", a.dataset.engagement);
     // A starter pilot's button names the pilot in an empty message, so the visitor does not have to.
-    if (a.dataset.pilot && !form.elements.message.value.trim()) form.elements.message.value = `We would like to scope the ${a.dataset.pilot}.`;
+    // A later choice replaces the "result attached" note, and a pilot over a check summary is added, not hidden.
+    statusEl.className = "status";
+    const msg = form.elements.message;
+    if (a.dataset.pilot && !msg.value.trim()) msg.value = `We would like to scope the ${a.dataset.pilot}.`;
+    else if (a.dataset.pilot && !msg.value.includes(a.dataset.pilot)) msg.value += `\nAlso interested in: ${a.dataset.pilot}.`;
   });
 
-  const statusEl = document.getElementById("form-status");
   const submit = form.querySelector('button[type="submit"]');
   const label = submit.textContent;
   const required = [...form.querySelectorAll("[required]")];
@@ -64,14 +68,25 @@ if (form) {
     submit.disabled = true;
     submit.innerHTML = `<svg class="ico spin" aria-hidden="true"><use href="#i-loader"/></svg>Sending…`;
     // ponytail: GitHub Pages (github.io or samadhanai.in) has no server unless the build sets a form endpoint (data-endpoint). With data-email set, hand the request to the visitor's email app; otherwise show a preview notice.
-    if (!form.dataset.endpoint && /(^|\.)(github\.io|samadhanai\.in)$/.test(location.hostname)) {
+    if (!form.dataset.endpoint && (/(^|\.)(github\.io|samadhanai\.in)$/.test(location.hostname) || params.has("static"))) {
       await new Promise(r => setTimeout(r, 400));
       const to = form.dataset.email;
       if (to) {
         const f = Object.fromEntries(new FormData(form)), opt = n => form.elements[n].selectedOptions[0].text;
         const body = `Name: ${f.name}\nEmail: ${f.email}\nCompany: ${f.company}\nInterested in: ${opt("service")}\nStart with: ${opt("engagement")}\n\n${f.message}`;
-        location.href = `mailto:${to}?subject=${encodeURIComponent("Project enquiry: " + f.company)}&body=${encodeURIComponent(body)}`;
-        show("ok", "Almost done: send the email.", `Your email app should open with your request filled in. If it doesn’t, write to ${to}.`);
+        const href = `mailto:${to}?subject=${encodeURIComponent("Project enquiry: " + f.company)}&body=${encodeURIComponent(body)}`;
+        location.href = href;
+        // Not a success yet: nothing reaches us until the visitor sends the email, so say so and give two ways that work without a mail app.
+        show("bad", "One more step: send the email.", `Your email app should open with your request filled in. Nothing reaches us until you send it.`);
+        const more = document.createElement("p");
+        more.className = "status-more";
+        more.innerHTML = `<a class="mailto"></a> <button type="button" class="btn btn-line copy">Copy my request</button>`;
+        Object.assign(more.querySelector("a"), { href, textContent: `Open the email again` });
+        more.querySelector(".copy").addEventListener("click", async e => {
+          try { await navigator.clipboard.writeText(`To: ${to}\n\n${body}`); e.target.textContent = `Copied. Paste it into an email to ${to}`; }
+          catch { e.target.textContent = `Copy failed. Write to ${to}`; }
+        });
+        statusEl.querySelector("div").append(more);
       } else {
         form.reset();
         required.forEach(el => el.removeAttribute("aria-invalid"));

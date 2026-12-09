@@ -35,7 +35,7 @@ if (root) {
           <div class="ck-dial band-${r.band}" style="--deg:0deg" role="img" aria-label="Score ${r.score} out of 100"><b aria-hidden="true">${calm ? r.score : 0}</b><small>/100</small></div>
           <div><p class="ck-band">${esc(r.title)}</p><p>${esc(r.text)}</p></div>
         </div>
-        <div class="ck-start"><span>Suggested first step</span><b>${esc(r.start.name)}</b></div>
+        <div class="ck-start"><span>Suggested first step</span><b>${esc(r.start.name)}</b>${r.start.card ? `<a href="#${r.start.card}">What it involves</a>` : ""}</div>
         <div class="ck-nav">
           <button type="button" class="btn btn-accent" data-ck="send">Send this to an engineer</button>
           <button type="button" class="btn btn-line" data-ck="again">Start again</button>
@@ -74,14 +74,16 @@ if (root) {
     const act = e.target.closest("[data-ck]")?.dataset.ck;
     if (act === "next") go(state.step + 1);
     else if (act === "back") go(state.step - 1);
-    else if (act === "again") { state.area = null; state.answers = {}; go(0); }
+    else if (act === "again") { state.area = null; state.answers = {}; document.getElementById("form-status").className = "status"; go(0); }
     else if (act === "send") {
       const form = document.getElementById("contact-form");
       const r = result(state.area, state.answers);
       form.elements.service.value = r.start.service;
       form.elements.engagement.value = r.engagement;
       form.elements.message.style.minHeight = "240px";
-      form.elements.message.value = summary(state.area, state.answers);
+      // Keep anything the visitor already typed: the summary goes under it, inside the 2,000-character limit.
+      const typed = form.elements.message.value.replace(/\n*AI readiness self-check:[\s\S]*$/, "").trim();
+      form.elements.message.value = (typed ? typed + "\n\n" : "") + summary(state.area, state.answers);
       const status = document.getElementById("form-status");
       status.className = "status show ok";
       status.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><div><b>Your result is attached.</b><span>It is in the message box below. Add your name, work email and company, then send.</span></div>`;

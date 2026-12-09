@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { AREAS, QUESTIONS, MAX_POINTS, score, band, result, summary } from "../public/readiness.js";
+import { AREAS, QUESTIONS, BANDS, MAX_POINTS, score, band, result, summary } from "../public/readiness.js";
 
 const ids = QUESTIONS.map(q => q.id);
 function* allAnswers() {
@@ -24,6 +24,7 @@ test("hand-worked cases: all lowest 0, all highest 100, a mixed set 39 and 72", 
   assert.equal(score(mixed), 39);
   assert.equal(result("documents", mixed).band, "foundations");
   assert.equal(result("documents", mixed).start.service, "data");
+  assert.equal(result("documents", mixed).start.name, "Data foundations sprint");
   // 3+2+2+2+1+3 = 13 of 18 = 72.2 -> 72, pilot, forecasting start
   const good = { data: 3, process: 2, metric: 2, owner: 2, rules: 1, tech: 3 };
   assert.equal(score(good), 72);
@@ -78,6 +79,18 @@ test("postcondition: a result always explains itself: gaps when any answer is 0 
   const allTwo = Object.fromEntries(ids.map(id => [id, 2]));
   assert.equal(score(allTwo), 67);
   assert.equal(result("documents", allTwo).next.length, 6);
+});
+
+test("invariant: band text names no area, so it never contradicts a listed gap; low scores with data and process in place get a step named after the gaps", () => {
+  const areaWords = /data|process|workflow|owner|rules|engineer/i;
+  for (const b of Object.values(BANDS)) assert.doesNotMatch(b.text, areaWords, b.title);
+  for (const a of allAnswers()) {
+    const r = result("documents", a);
+    if (r.band !== "foundations") continue;
+    const want = a.data <= 1 || a.process <= 1 ? "data" : a.rules <= 1 ? "compliance" : "unsure";
+    assert.equal(r.start.service, want, JSON.stringify(a));
+  }
+  assert.equal(result("constructor", Object.fromEntries(ids.map(id => [id, 3]))).start.service, "ai", "an unknown area falls back");
 });
 
 test("postcondition: the summary sent to the form states the score, the first step and every answer, under the form's 2000-character limit", () => {

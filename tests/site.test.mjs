@@ -52,6 +52,13 @@ describe("pages and links", () => {
     assert.deepEqual(broken, []);
   });
 
+  test("a malformed address gets the 404 page, not a server error", async () => {
+    const { request } = await import("node:http");
+    const u = new URL(base);
+    const status = await new Promise((ok, bad) => request({ host: u.hostname, port: u.port, path: "/%", method: "GET" }, r => { r.resume(); ok(r.statusCode); }).on("error", bad).end());
+    assert.equal(status, 404);
+  });
+
   test("every stylesheet and script a page loads exists", async () => {
     for (const p of PAGES) {
       const html = await (await fetch(`${base}/${p}`)).text();
@@ -224,13 +231,18 @@ describe("contact API", () => {
   });
 });
 
+// A run without Chrome would skip every check, prefill and form test, so it fails unless the skip is asked for.
+test("Chrome is available for the browser tests, or SKIP_BROWSER=1 says to skip them", () => {
+  assert.ok(chromePath || process.env.SKIP_BROWSER === "1", "Chrome not found: set CHROME_PATH, or SKIP_BROWSER=1 to skip the browser tests on purpose");
+});
+
 describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_PATH)" }, () => {
   let page;
   before(async () => { page = await launch(); });
   after(async () => { await page?.close(); });
 
   // Phone, large phone, tablet, iPad landscape / small laptop, desktop, large desktop.
-  for (const [w, h] of [[320, 640], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
+  for (const [w, h] of [[280, 653], [320, 640], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
     test(`all pages render at ${w}px without overflow, edge-touching text or script errors`, async () => {
       await page.viewport(w, h);
       for (const p of PAGES) {
@@ -399,7 +411,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     const f = await page.js(`({ service: document.getElementById('f-service').value, engagement: document.getElementById('f-engagement').value, msg: document.getElementById('f-msg').value, focus: document.activeElement.id })`);
     assert.equal(f.service, "data");
     assert.equal(f.engagement, "project", "a foundations result starts as a project, not a pilot");
-    assert.match(f.msg, /^AI readiness self-check: 39\/100, start with the foundations\.\nArea: Documents and paperwork\. Suggested start: Data and workflow foundations sprint\./);
+    assert.match(f.msg, /^AI readiness self-check: 39\/100, start with the foundations\.\nArea: Documents and paperwork\. Suggested start: Data foundations sprint\./);
     assert.equal(f.focus, "f-name");
     assert.match(await page.js(`document.getElementById('form-status').textContent`), /Your result is attached/);
   });
@@ -410,6 +422,50 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     const msg = await page.js(`document.querySelector('#p-docs a[href="#contact"]').click(); document.getElementById('f-msg').value`);
     assert.equal(msg, "We would like to scope the Document AI pilot.");
     const got = await page.js(`[...document.querySelectorAll('.pilot a[href="#contact"]')].map(a => { a.click(); return [a.closest('.pilot').id, document.getElementById('f-service').value, document.getElementById('f-engagement').value]; })`);
-    assert.deepEqual(got, [["p-docs", "ai", "pilot"], ["p-support", "ai", "pilot"], ["p-knowledge", "ai", "pilot"], ["p-forecast", "ml", "pilot"], ["p-foundations", "data", "pilot"], ["p-governance", "compliance", "pilot"]]);
+    assert.deepEqual(got, [["p-docs", "ai", "pilot"], ["p-support", "ai", "pilot"], ["p-knowledge", "ai", "pilot"], ["p-forecast", "ml", "pilot"], ["p-foundations", "data", "project"], ["p-governance", "compliance", "project"]]);
+  });
+
+  test("readiness check: Send keeps a message the visitor already typed, and a later pilot click is added, not hidden", async () => {
+    await page.viewport(1440, 900);
+    await page.open(`${base}/index.html`);
+    await page.js(`document.getElementById('f-msg').value = 'Our invoices take 4 days.'; true`);
+    for (const v of [0, 3, 3, 3, 3, 3, 3]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
+    await page.js(`document.querySelector('[data-ck=send]').click(); true`);
+    let msg = await page.js(`document.getElementById('f-msg').value`);
+    assert.match(msg, /^Our invoices take 4 days\.\n\nAI readiness self-check: 100\/100/);
+    await page.js(`document.querySelector('[data-ck=again]').click(); true`);
+    assert.equal(await page.js(`document.getElementById('form-status').classList.contains('show')`), false, "Start again clears the attached note");
+    for (const v of [0, 3, 3, 3, 3, 3, 3]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
+    await page.js(`document.querySelector('[data-ck=send]').click(); true`);
+    msg = await page.js(`document.getElementById('f-msg').value`);
+    assert.equal(msg.match(/AI readiness self-check/g).length, 1, "sending twice keeps one summary");
+    assert.match(msg, /^Our invoices take 4 days\./);
+    await page.js(`document.querySelector('#p-forecast a[href="#contact"]').click(); true`);
+    msg = await page.js(`document.getElementById('f-msg').value`);
+    assert.match(msg, /\nAlso interested in: Forecasting pilot\.$/);
+    assert.equal(await page.js(`document.getElementById('form-status').classList.contains('show')`), false, "a later prefill clears the note");
+  });
+
+  test("readiness check: the suggested step links to its pilot card", async () => {
+    await page.viewport(1440, 900);
+    await page.open(`${base}/index.html`);
+    for (const v of [0, 0, 1, 1, 1, 1, 1]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
+    assert.deepEqual(await page.js(`[document.querySelector('.ck-start b').textContent, document.querySelector('.ck-start a')?.getAttribute('href')]`), ["Data foundations sprint", "#p-foundations"]);
+    assert.ok(await page.js(`!!document.querySelector('#p-foundations')`));
+  });
+
+  test("static hosting (no form endpoint): submit hands the request to email, says nothing is sent yet, and offers the email again and a copy", async () => {
+    await page.viewport(390, 844);
+    await page.open(`${base}/index.html?static`);
+    await page.js(`for (const [id, v] of [["f-name","Grace Hopper"],["f-email","grace@example.com"],["f-company","COBOL Ltd"],["f-msg","Modernise a legacy system."]]) document.getElementById(id).value = v; document.getElementById("contact-form").requestSubmit(); true`);
+    await page.sleep(700);
+    const r = await page.js(`({ cls: document.getElementById('form-status').className, title: document.querySelector('#form-status b')?.textContent, href: document.querySelector('#form-status a.mailto')?.getAttribute('href'), copy: !!document.querySelector('#form-status button.copy') })`);
+    assert.equal(r.title, "One more step: send the email.");
+    assert.match(r.cls, /bad/, "not shown as a success");
+    assert.ok(r.copy, "copy button offered");
+    const u = new URL(r.href);
+    assert.equal(u.protocol + u.pathname, "mailto:info@samadhanai.in");
+    assert.equal(u.searchParams.get("subject"), "Project enquiry: COBOL Ltd");
+    assert.match(u.searchParams.get("body"), /^Name: Grace Hopper\nEmail: grace@example\.com\nCompany: COBOL Ltd\n[\s\S]*Modernise a legacy system\.$/);
   });
 });

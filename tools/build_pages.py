@@ -201,29 +201,39 @@ TOOLS = [
   ("Cloud & delivery", ["AWS", "Microsoft Azure", "Google Cloud", "Docker", "Kubernetes", "Terraform"]),
 ]
 
+# ---------- promises the owner has not confirmed yet ----------
+# Each line below is a commitment to clients. They stay off the page, the FAQ and llms.txt until the owner confirms them:
+# set PROMISES_CONFIRMED = True (after checking each line against your contracts) and rebuild.
+PROMISES_CONFIRMED = False
+UNCONFIRMED = []
+def promise(item, text):
+    """Keep an unconfirmed promise out of the built site, and list it so the build says what is waiting."""
+    if PROMISES_CONFIRMED: return item
+    UNCONFIRMED.append(text); return None
+
 # ---------- security: how client data is handled ----------
-SECURITY = [
+SECURITY = [x for x in [
   ("shield", "Your cloud, or India", "We work inside your own cloud account. When data must stay in India, we host it in Indian regions such as Mumbai or Hyderabad."),
-  ("users", "Named people only", "Only the people on your project get access, each with their own login, removed when the engagement ends."),  # OWNER: confirm removal at end
-  ("brain", "Not used to train models", "We do not use your data to train models for anyone else. The model APIs we pick have terms that do not train on it."),  # OWNER: confirm before launch
-  ("file", "Less personal data", "We mask or leave out personal data that a use case does not need, and map the rest under the DPDP Act."),  # OWNER: confirm
+  ("users", "Your security team decides", "Access controls, logging and hosting are chosen with your security team before any data moves."),
   ("check", "Logged and tested", "Access is logged, and every change runs the test set built from your real cases before it ships."),
-  ("trash", "Deleted at the end", "When the work is handed over, the copies of your data we hold are deleted, and we confirm it in writing."),  # OWNER: confirm before launch
-]
+  promise(("users", "Named people only", "Only the people on your project get access, each with their own login, removed when the engagement ends."), "Security: named people only, access removed at the end"),
+  promise(("brain", "Not used to train models", "We do not use your data to train models for anyone else. The model APIs we pick have terms that do not train on it."), "Security: data not used to train models"),
+  promise(("file", "Less personal data", "We mask or leave out personal data that a use case does not need, and map the rest under the DPDP Act."), "Security: personal data masked or left out"),
+  promise(("trash", "Deleted at the end", "When the work is handed over, the copies of your data we hold are deleted, and we confirm it in writing."), "Security: data deleted at handover, confirmed in writing"),
+] if x]
 
 # ---------- FAQ: the questions a buyer asks before sending the form ----------
 FAQ = [
   ("How much does a pilot cost?", "It depends on the workflow and the data involved, so we don’t publish a rate card. Your proposal states a fixed scope, cost and timeline before any work starts, and nothing beyond it is billed without your approval."),
   ("How long does it take?", "A pilot covers one workflow, so it is measured in weeks, not quarters. Your proposal fixes the exact dates before work starts."),
   ("Do we need clean data, or a lot of it?", "No. We start with the data you have and measure its quality in the first weeks. If it isn’t good enough, you learn that early, along with what it would take to fix."),
-  # OWNER: confirm the NDA sentence before this goes live.
-  ("Where does our data go?", "Where your security team agrees. We can work in your own cloud account or in Indian regions such as Mumbai or Hyderabad, and only the people on the project get access. We sign your NDA before you share any data."),
-  # OWNER: confirm the ownership terms before this goes live.
-  ("Who owns what you build?", "You do. The code, models trained on your data, prompts and documentation are handed over to your team at the end of the engagement."),
+  ("Where does our data go?", "Where your security team agrees. We can work in your own cloud account or in Indian regions such as Mumbai or Hyderabad, and only the people on the project get access." + (" We sign your NDA before you share any data." if promise(1, "FAQ: we sign your NDA before you share data") else "")),
+  promise(("Who owns what you build?", "You do. The code, models trained on your data, prompts and documentation are handed over to your team at the end of the engagement."), "FAQ: you own the code, models, prompts and documentation"),
   ("What if the pilot misses the number?", "Then you get a clear no-go, with the reasons and what would have to change, before you spend on a full build. That is why we start small."),
   ("Do you work with startups and smaller teams?", "Yes. A pilot on one workflow suits a ten-person startup as well as an enterprise team."),
   ("Which languages can the AI work in?", "English, Hindi, Marathi, Tamil and other Indian languages, for chat, documents and search."),
 ]
+FAQ = [x for x in FAQ if x]
 FAQ_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}) + "</script>"
 
@@ -299,7 +309,7 @@ svc_rows = "".join(
 pilot_cards = "".join(
   f'<article class="pilot" id="p-{pid}"><p class="tag">{i + 1:02} · {esc(SERVICE_NAMES[sid])}</p><h3>{name}</h3><p class="pl-what">{what}</p>'
   f'<details class="pl-more" open><summary>What it involves</summary><dl><div><dt>You bring</dt><dd>{bring}</dd></div><div><dt>You get</dt><dd>{get}</dd></div><div><dt>The number it moves</dt><dd>{moves}</dd></div></dl></details>'
-  f'{to_contact("Scope this pilot", sid).replace(" data-engagement", f' data-pilot="{name}" data-engagement')}</article>'
+  f'{to_contact("Scope this " + {"foundations": "sprint", "governance": "check"}.get(pid, "pilot"), sid, engagement="project" if pid in ("foundations", "governance") else "pilot").replace(" data-engagement", f' data-pilot="{name}" data-engagement')}</article>'
   for i, (pid, name, sid, what, bring, get, moves) in enumerate(PILOTS))
 
 svc_opts = "".join(f'<option value="{v}">{esc(t)}</option>' for v, t in [("unsure", "Not sure yet"), *SERVICE_NAMES.items()])
@@ -355,7 +365,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <ol class="ck-areas" aria-label="What the check looks at">{"".join(f"<li><span>{i + 1:02}</span>{t}</li>" for i, t in enumerate(["Your data", "The workflow", "The number to move", "Who owns it", "Data rules", "Engineering"]))}</ol>
       <p class="ck-honest">{ico("shield", "ico ico-sm")}<span>A self-assessment, not an audit. It runs in your browser and sends nothing unless you choose to share the result.</span></p>
     </div>
-    <div class="check" id="check-app" aria-live="polite"><noscript><p>The check needs JavaScript. <a href="#contact">Tell us about your project</a> and an engineer will assess it with you.</p></noscript></div>
+    <div class="check" id="check-app"><noscript><p>The check needs JavaScript. <a href="#contact">Tell us about your project</a> and an engineer will assess it with you.</p></noscript></div>
   </div>
 </section>
 
@@ -700,4 +710,12 @@ with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
 with open(os.path.join(OUT, "site.webmanifest"), "w") as f:
     json.dump({"name": f"{BRAND} AI", "short_name": BRAND, "start_url": ".", "display": "browser", "background_color": "#F7F1E6", "theme_color": "#F7F1E6",
                "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, f, indent=2)
+# Icons follow the logo: render them when the tools are here, so a LOGO flip is one command.
+import shutil, subprocess
+if os.path.abspath(OUT) == os.path.join(os.path.dirname(TOOLS_DIR), "public") and shutil.which("rsvg-convert"):
+    subprocess.run(["sh", os.path.join(TOOLS_DIR, "make_icons.sh")], check=True)
+else:
+    print("icons not rendered: needs rsvg-convert and Pillow, and the output folder public/ (run tools/make_icons.sh)")
+if UNCONFIRMED:
+    print("Left off the site until confirmed (PROMISES_CONFIRMED in tools/build_pages.py):\n" + "\n".join("  - " + t for t in UNCONFIRMED))
 print("ok")

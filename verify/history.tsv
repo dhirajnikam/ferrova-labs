@@ -71,3 +71,42 @@ ts	id	event	commit	hash	note	result
 2026-12-09T05:46:30Z	check-handoff	run	2563901	49038d14389c4a59	exit 0, 1.6 s	holds
 2026-12-09T05:46:31Z	pilot-prefill	run	2563901	cfe92acfed60a824	exit 0, 1.6 s	holds
 2026-12-09T05:46:33Z	result-explains	run	2563901	8b6b0f53db24c5ad	exit 0, 0.3 s	holds
+2026-12-09T06:07:26Z	score-pre	run	a6187c0	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:07:26Z	score-post	run	a6187c0	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:07:26Z	score-mono	run	a6187c0	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:07:27Z	start-valid	run	a6187c0	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:07:27Z	summary-post	run	a6187c0	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:07:27Z	hand-cases	run	a6187c0	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:07:27Z	check-live	run	a6187c0	41336db220d127f3	exit 0, 3.6 s	holds
+2026-12-09T06:07:31Z	check-handoff	run	a6187c0	41336db220d127f3	exit 0, 1.9 s	holds
+2026-12-09T06:07:33Z	pilot-prefill	run	a6187c0	7cc8fb696f37ecac	exit 0, 1.7 s	holds
+2026-12-09T06:07:35Z	result-explains	run	a6187c0	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:07:44Z	score-pre	sync	a6187c0	6b1aad3e80da6f5e	round-1 fixes: band text neutral, start names match cards with card links, scoping step when data and process are fine, hasOwn area lookup; score, band cut-offs, gaps and summary format unchanged	holds
+2026-12-09T06:07:44Z	score-post	sync	a6187c0	6b1aad3e80da6f5e	round-1 fixes: band text neutral, start names match cards with card links, scoping step when data and process are fine, hasOwn area lookup; score, band cut-offs, gaps and summary format unchanged	holds
+2026-12-09T06:07:44Z	score-mono	sync	a6187c0	6b1aad3e80da6f5e	round-1 fixes: band text neutral, start names match cards with card links, scoping step when data and process are fine, hasOwn area lookup; score, band cut-offs, gaps and summary format unchanged	holds
+2026-12-09T06:07:44Z	start-valid	sync	a6187c0	6b1aad3e80da6f5e	round-1 fixes: band text neutral, start names match cards with card links, scoping step when data and process are fine, hasOwn area lookup; score, band cut-offs, gaps and summary format unchanged	holds
+2026-12-09T06:07:44Z	summary-post	sync	a6187c0	6b1aad3e80da6f5e	round-1 fixes: band text neutral, start names match cards with card links, scoping step when data and process are fine, hasOwn area lookup; score, band cut-offs, gaps and summary format unchanged	holds
+2026-12-09T06:07:45Z	hand-cases	sync	a6187c0	6b1aad3e80da6f5e	round-1 fixes: band text neutral, start names match cards with card links, scoping step when data and process are fine, hasOwn area lookup; score, band cut-offs, gaps and summary format unchanged	holds
+2026-12-09T06:07:45Z	result-explains	sync	a6187c0	6b1aad3e80da6f5e	round-1 fixes: band text neutral, start names match cards with card links, scoping step when data and process are fine, hasOwn area lookup; score, band cut-offs, gaps and summary format unchanged	holds
+2026-12-09T06:07:45Z	check-live	sync	a6187c0	41336db220d127f3	round-1 fixes: send appends to a typed message, Start again and later prefills clear the note, pilot over a summary adds 'Also interested in'; hand-off fields unchanged	holds
+2026-12-09T06:07:45Z	check-handoff	sync	a6187c0	41336db220d127f3	round-1 fixes: send appends to a typed message, Start again and later prefills clear the note, pilot over a summary adds 'Also interested in'; hand-off fields unchanged	holds
+2026-12-09T06:07:45Z	pilot-prefill	sync	a6187c0	7cc8fb696f37ecac	round-1 fixes: send appends to a typed message, Start again and later prefills clear the note, pilot over a summary adds 'Also interested in'; hand-off fields unchanged	holds
+2026-12-09T06:07:46Z	pilot-prefill	amend	a6187c0	7cc8fb696f37ecac	was {"property":"A starter pilot button sets its service and pilot engagement, and names the pilot only in an empty message","covers":"public/site.js","command":"node --test --test-name-pattern 'starter pilot' tests/site.test.mjs","level":"sampled"} evidence: round-1 F6: a pilot click over a check summary adds a line	unchecked
+2026-12-09T06:07:46Z	band-honest	add	a6187c0	6b1aad3e80da6f5e	Band text names no area, so it cannot contradict a listed gap; foundations steps follow data/process, then rules, then scoping; unknown areas fall back	unchecked
+2026-12-09T06:07:49Z	band-honest	mutate	a6187c0	6b1aad3e80da6f5e	killed 6, survived 9, invalid 0. 15 planted of 165 possible, seed 1. Report in verify/mutation/band-honest.txt	killed 6 of 15
+2026-12-09T06:07:49Z	static-send	add	a6187c0	7cc8fb696f37ecac	With no form endpoint on static hosting, submit builds a mailto to CONTACT_EMAIL with subject and every field, shows it as a step still to do, and offers the email link and a copy button	unchecked
+2026-12-09T06:08:02Z	static-send	mutate	a6187c0	7cc8fb696f37ecac	killed 1, survived 5, invalid 0. 6 planted of 353 possible, seed 1. Report in verify/mutation/static-send.txt	killed 1 of 6
+2026-12-09T06:08:02Z	score-pre	run	a6187c0	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:08:03Z	score-post	run	a6187c0	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:08:03Z	score-mono	run	a6187c0	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:08:03Z	start-valid	run	a6187c0	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:08:03Z	summary-post	run	a6187c0	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:08:04Z	hand-cases	run	a6187c0	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:08:04Z	check-live	run	a6187c0	41336db220d127f3	exit 0, 3.8 s	holds
+2026-12-09T06:08:08Z	check-handoff	run	a6187c0	41336db220d127f3	exit 0, 1.9 s	holds
+2026-12-09T06:08:10Z	pilot-prefill	run	a6187c0	7cc8fb696f37ecac	exit 0, 1.8 s	holds
+2026-12-09T06:08:11Z	result-explains	run	a6187c0	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:08:12Z	band-honest	run	a6187c0	6b1aad3e80da6f5e	exit 0, 0.3 s	holds
+2026-12-09T06:08:12Z	static-send	run	a6187c0	7cc8fb696f37ecac	exit 0, 2.5 s	holds
+2026-12-09T06:08:38Z	bad-url-404	add	a6187c0	f821b6ca17d4c43c	A path that cannot be decoded gets the 404 page with status 404, never a 500	unchecked
+2026-12-09T06:08:42Z	bad-url-404	mutate	a6187c0	f821b6ca17d4c43c	killed 8, survived 8, invalid 0. 16 planted. Report in verify/mutation/bad-url-404.txt	killed 8 of 16

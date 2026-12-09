@@ -555,3 +555,10 @@ p { margin: 0; }
 .ck-areas li { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); color: var(--ink); font-size: 15px; }
 .ck-areas span { font: 500 12px var(--mono); color: var(--accent-ink); }
 @media (max-width: 760px) { .ck-areas { display: none; } }
+.ck-start a { justify-self: start; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--on-dark); text-underline-offset: 4px; text-decoration-color: var(--accent-d); min-height: 32px; display: inline-flex; align-items: center; }
+.status-more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
+.status-more a { font-weight: 600; color: inherit; text-underline-offset: 4px; }
+.status-more .btn { min-height: 40px; padding: 0 16px; font-size: 14px; color: var(--ink); }
+/* narrow phones (280 px folds): grid children may shrink below their content */
+.check-grid > *, .name-grid > *, .contact-grid > *, .hero-grid > * { min-width: 0; }
+@media (max-width: 360px) { .deva { font-size: 72px; } .ck-head { grid-template-columns: 80px 1fr; gap: 14px; } .ck-dial { width: 80px; } .ck-dial b { font-size: 30px; } .check { padding: 20px 16px; } }

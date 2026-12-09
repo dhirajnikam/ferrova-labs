@@ -1,0 +1,35 @@
+# made by 100x verify mutate
+# command: node --test --test-name-pattern 'static hosting' tests/site.test.mjs
+# defect: public/site.js:55 arithmetic: + becomes -
+# exit: 1
+# digest: 40d1c4d2c5dc0b66
+FAIL  static-send. a planted defect made the check fail at public/site.js:55: arithmetic: + becomes - (exit 1)
+▶ in the browser
+  ✖ static hosting (no form endpoint): submit hands the request to email, says nothing is sent yet, and offers the email again and a copy (1518.491792ms)
+✖ in the browser (2794.797833ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2959.505958
+
+✖ failing tests:
+
+test at tests/site.test.mjs:450:3
+✖ static hosting (no form endpoint): submit hands the request to email, says nothing is sent yet, and offers the email again and a copy (1518.491792ms)
+  AssertionError [ERR_ASSERTION]: not shown as a success
+      at TestContext.<anonymous> (file://<project>/tests/site.test.mjs:457:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Promise.all (index 23)
+      at async Suite.run (node:internal/test_runner/test:1905:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'NaN',
+    expected: /bad/,
+    operator: 'match',
+    diff: 'simple'
+  }

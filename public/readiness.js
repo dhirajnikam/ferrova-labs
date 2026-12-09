@@ -39,18 +39,23 @@ export const QUESTIONS = [
 export const MAX_POINTS = QUESTIONS.length * 3;
 
 // Where each area starts once the basics are in place. Values are service ids in the contact form's select.
+// Names and card ids match the starter pilot cards on the page, so the suggestion links to what it involves.
 const START = {
-  documents: { name: "Document AI pilot", service: "ai" },
-  support: { name: "Support agent pilot", service: "ai" },
-  forecast: { name: "Forecasting pilot", service: "ml" },
-  knowledge: { name: "Knowledge assistant pilot", service: "ai" },
-  unsure: { name: "A pilot on your highest-volume workflow", service: "ai" },
+  documents: { name: "Document AI pilot", service: "ai", card: "p-docs" },
+  support: { name: "Support agent pilot", service: "ai", card: "p-support" },
+  forecast: { name: "Forecasting pilot", service: "ml", card: "p-forecast" },
+  knowledge: { name: "Knowledge assistant pilot", service: "ai", card: "p-knowledge" },
+  unsure: { name: "A pilot on your highest-volume workflow", service: "ai", card: "" },
 };
+const FOUNDATIONS = { name: "Data foundations sprint", service: "data", card: "p-foundations" };
+const GOVERNANCE = { name: "AI governance check", service: "compliance", card: "p-governance" };
+const SCOPING = { name: "Pilot scoping: owner, target and handover agreed first", service: "unsure", card: "" };
 
 export const BANDS = {
-  foundations: { min: 0, title: "Start with the foundations", text: "AI would struggle here today. A short foundations sprint fixes the gaps below first, so the pilot that follows can succeed." },
-  pilot: { min: 40, title: "Ready for a focused pilot", text: "You have enough in place to prove one use case on your own data. The points below are what stands between you and a higher score." },
-  scale: { min: 75, title: "Ready to pilot fast and scale", text: "Your data, process and ownership are in good shape. A pilot can move quickly to a go or no-go, with a plan to scale already in view." },
+  // Band text speaks about the score only, never about a named area, so it cannot contradict the gaps listed under it.
+  foundations: { min: 0, title: "Start with the foundations", text: "Some basics a pilot depends on are missing. Fixing them first gives the pilot that follows a fair chance." },
+  pilot: { min: 40, title: "Ready for a focused pilot", text: "Enough is in place to prove one use case in your business, and the pilot itself can close what is left." },
+  scale: { min: 75, title: "Ready to pilot fast and scale", text: "Most of what a pilot needs is in place. It can reach a go or no-go quickly, with a plan to scale in view." },
 };
 
 const isAnswer = v => Number.isInteger(v) && v >= 0 && v <= 3;
@@ -77,11 +82,10 @@ export function result(area, answers) {
   const weakRules = answers.rules <= 1;
   let start;
   if (b === "foundations") {
-    // Data and process gaps come before governance: you cannot govern data you have not gathered.
-    const dataFirst = answers.data <= 1 || answers.process <= 1 || !weakRules;
-    start = dataFirst ? { name: "Data and workflow foundations sprint", service: "data" } : { name: "AI governance and DPDP readiness check", service: "compliance" };
+    // Data and process gaps come first: you cannot govern data you have not gathered. With both in place the step is named after the gaps.
+    start = answers.data <= 1 || answers.process <= 1 ? FOUNDATIONS : weakRules ? GOVERNANCE : SCOPING;
   } else {
-    start = START[area] || START.unsure;
+    start = Object.hasOwn(START, area) ? START[area] : START.unsure;
   }
   return { score: s, band: b, title: BANDS[b].title, text: BANDS[b].text, gaps, next, start, engagement: b === "foundations" ? "project" : "pilot" };
 }
@@ -90,7 +94,7 @@ export function result(area, answers) {
 export function summary(area, answers) {
   const r = result(area, answers);
   if (!r) return "";
-  const areaLabel = (AREAS.find(x => x.id === area) || AREAS.at(-1)).label;
+  const areaLabel = (AREAS.find(x => x.id === area) ?? AREAS.at(-1)).label;
   const lines = [
     `AI readiness self-check: ${r.score}/100, ${r.title.toLowerCase()}.`,
     `Area: ${areaLabel}. Suggested start: ${r.start.name}.`,

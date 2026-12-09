@@ -1,0 +1,39 @@
+# made by 100x verify mutate
+# command: node --test --test-name-pattern 'malformed address' tests/site.test.mjs
+# defect: server.mjs:61 condition: url.pathname === "/api/contact" becomes true
+# exit: 1
+# digest: 8970463fab90deea
+FAIL  bad-url-404. a planted defect made the check fail at server.mjs:61: condition: url.pathname === "/api/contact" becomes true (exit 1)
+▶ pages and links
+  ✖ a malformed address gets the 404 page, not a server error (9.591167ms)
+✖ pages and links (17.210791ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 164.426125
+
+✖ failing tests:
+
+test at tests/site.test.mjs:55:3
+✖ a malformed address gets the 404 page, not a server error (9.591167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  405 !== 404
+  
+      at TestContext.<anonymous> (file://<project>/tests/site.test.mjs:59:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Promise.all (index 2)
+      at async Suite.run (node:internal/test_runner/test:1905:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 405,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,38 @@
+# made by 100x verify mutate
+# command: node --test --test-name-pattern 'band text names no area' tests/readiness.test.mjs
+# defect: public/readiness.js:51 word: "compliance" becomes "p-knowledge"
+# exit: 1
+# digest: 192d1f042af1ee79
+FAIL  band-honest. a planted defect made the check fail at public/readiness.js:51: word: "compliance" becomes "p-knowledge" (exit 1)
+✖ invariant: band text names no area, so it never contradicts a listed gap; low scores with data and process in place get a step named after the gaps (2.679042ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 144.369208
+
+✖ failing tests:
+
+test at tests/readiness.test.mjs:84:1
+✖ invariant: band text names no area, so it never contradicts a listed gap; low scores with data and process in place get a step named after the gaps (2.679042ms)
+  AssertionError [ERR_ASSERTION]: {"data":2,"process":2,"metric":0,"owner":0,"rules":0,"tech":0}
+  + actual - expected
+  
+  + 'p-knowledge'
+  - 'compliance'
+  
+      at TestContext.<anonymous> (file://<project>/tests/readiness.test.mjs:91:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'p-knowledge',
+    expected: 'compliance',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
