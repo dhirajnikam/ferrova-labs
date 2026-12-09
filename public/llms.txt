@@ -11,7 +11,7 @@ Key facts:
 - The recommended first step is a fixed-scope pilot on one workflow, scored on the client's real data, ending in a go or no-go decision.
 - After a pilot, clients continue with a fixed-milestone project or a dedicated team billed month to month.
 - We work on AWS, Azure and Google Cloud, including Indian regions (Mumbai, Hyderabad, Delhi) for data residency, and align to India's DPDP Act 2023 and DPDP Rules 2025, MeitY's India AI Governance Guidelines (November 2025), RBI's FREE-AI framework (August 2025), CERT-In's incident-reporting directions, ISO/IEC 42001, ISO/IEC 27001, the EU AI Act, GDPR and the OWASP Top 10 for LLM applications. Aligning to a framework is not a certification.
-- Contact is through the form on the website or by email at info@samadhanai.in; an engineer replies within one business day (IST).
+- Contact is through the form on the website or by email at info@samadhanai.in; an engineer, not a salesperson, reads and answers each request.
 
 ## Services
 
@@ -82,7 +82,7 @@ Key facts:
 
 ## Contact
 
-- [Start a project](https://samadhanai.in/index.html#contact): describe the work you want AI to take on, or the number you want to move. An engineer, not a salesperson, replies within one business day with questions and, if it fits, a pilot proposal (metric, data needed, cost and timeline).
+- [Start a project](https://samadhanai.in/index.html#contact): describe the work you want AI to take on, or the number you want to move. An engineer, not a salesperson, replies with questions and, if it fits, a pilot proposal (metric, data needed, cost and timeline).
 
 ## Optional
 

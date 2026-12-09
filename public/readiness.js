@@ -13,7 +13,7 @@ export const QUESTIONS = [
   { id: "data", q: "Where does the data for this work live today?",
     a: ["Paper, scans and inboxes", "Spreadsheets passed around", "In a system such as an ERP or CRM", "Clean, in one warehouse we query"],
     next: "Your data sits in a system but not in one place. Joining it into a warehouse is what lets a pilot become a product.",
-    gap: "Your data is scattered. A pilot will spend its first weeks collecting it, so we would start by bringing it into one place." },
+    gap: "Your data is scattered. Gathering it into one place takes the first weeks of any pilot, so plan for that time." },
   { id: "process", q: "How clearly is the workflow defined?",
     a: ["It changes from person to person", "Everyone knows it, nobody wrote it down", "It is documented", "It is documented and measured"],
     next: "The workflow is written down but not measured. Timing a sample of today’s cases gives the pilot its baseline.",

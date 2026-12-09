@@ -1,7 +1,0 @@
-Photographs from Unsplash (https://unsplash.com/license — free for commercial use; attribution is not required but is given here).
-
-ai-data       Vitaly Gariev         https://unsplash.com/photos/two-colleagues-discussing-charts-on-a-laptop-screen-JS5dEcIYpxI
-whiteboard    Kaleidico             https://unsplash.com/photos/two-people-drawing-on-whiteboard-26MJGnCM0Wc
-night-office  Vitaly Gariev         https://unsplash.com/photos/people-working-late-in-a-modern-office-at-night-_SGKGzupk3E
-
-A gentle colour grade (img.grade) is applied in CSS; the files themselves are unmodified.

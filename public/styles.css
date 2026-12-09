@@ -172,7 +172,8 @@ p { margin: 0; }
 .frameworks li { font-size: 16px; line-height: 1.6; color: var(--on-dark); }
 
 /* approach */
-.approach { display: grid; grid-template-columns: 0.85fr 1fr; gap: 80px; align-items: start; }
+.approach > div { display: grid; grid-template-columns: 0.85fr 1fr; gap: 80px; align-items: start; }
+.approach .sec-head { margin: 0; position: sticky; top: 104px; }
 .tall { margin: 0; position: sticky; top: 104px; }
 .tall img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-surface); filter: saturate(0.85); }
 .steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
@@ -248,7 +249,8 @@ p { margin: 0; }
 
 /* responsive */
 @media (max-width: 1060px) {
-  .hero-grid, .stack-grid, .approach, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-grid, .stack-grid, .approach > div, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .approach .sec-head { position: static; }
   .index { grid-template-columns: repeat(3, 1fr); }
   .svc summary { grid-template-columns: 44px 1fr 40px; }
   .svc .d { grid-column: 2; grid-row: 2; padding-top: 0; }
@@ -568,9 +570,15 @@ p { margin: 0; }
 .status-more .copied { flex-basis: 100%; font-size: 14px; }
 .ck-areas li.now { color: var(--accent-ink); font-weight: 600; }
 .ck-areas li.now span { color: var(--accent-ink); }
-.sec-ask { margin-top: 28px; }
+.sec-ask { margin-top: 28px; justify-self: start; }
 .dark .sec-ask { color: var(--on-dark); border-color: var(--line-d); }
 .dark .sec-ask:hover { border-color: var(--on-dark); }
 .field textarea[aria-invalid="true"] ~ .err { display: flex; }
 @media (pointer: coarse) { .ck-step-nav [data-ck="next"]:disabled { display: none; } }
 @media (max-width: 760px) { body:has(.mcta) { padding-bottom: 84px; } }
+@media (max-width: 760px) {
+  /* the first phone screen always holds the main button: buttons come straight after the headline */
+  .hero-side { display: flex; flex-direction: column; }
+  .hero-side .actions { order: -1; }
+}
+@media (max-height: 480px) and (orientation: landscape) { .hero-side { display: flex; flex-direction: column; } .hero-side .actions { order: -1; } .hero { padding-top: 24px; } .hero h1 { font-size: 48px; } .hero-grid { gap: 20px; } .eyebrow { margin: 0; } }

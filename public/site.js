@@ -8,6 +8,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 const menu = document.querySelector(".menu");
 if (menu) {
   menu.addEventListener("click", e => { if (e.target.closest("a")) menu.open = false; });
+  document.addEventListener("click", e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
   });
@@ -34,6 +35,10 @@ if (form) {
     const a = e.target.closest('a[href="#contact"][data-engagement]');
     if (!a) return;
     prefill("service", a.dataset.service || "unsure"); prefill("engagement", a.dataset.engagement);
+    // Land on the form itself, not the section heading a screen above it.
+    e.preventDefault();
+    form.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    form.elements.name.focus({ preventScroll: true });
     // A starter pilot's button names the pilot in an empty message, so the visitor does not have to.
     // A later choice replaces the "result attached" note, and a pilot over a check summary is added, not hidden.
     document.getElementById("form-note").className = "status note";
@@ -41,6 +46,12 @@ if (form) {
     if (a.dataset.ask && !msg.value.includes(a.dataset.ask)) msg.value = (msg.value.trim() ? msg.value.trim() + "\n" : "") + a.dataset.ask;
     if (a.dataset.pilot && !msg.value.trim()) msg.value = `We would like to scope the ${a.dataset.pilot}.`;
     else if (a.dataset.pilot && !msg.value.includes(a.dataset.pilot)) msg.value += `\nAlso interested in: ${a.dataset.pilot}.`;
+    if (a.dataset.pilot) {
+      const note = document.getElementById("form-note");
+      note.className = "status note show ok";
+      note.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><div><b></b><span>Add your name, work email and company, then send.</span></div>`;
+      note.querySelector("b").textContent = `The ${a.dataset.pilot} is in your message.`;
+    }
   });
 
   const submit = form.querySelector('button[type="submit"]');
@@ -102,6 +113,8 @@ if (form) {
       } else {
         form.reset();
         required.forEach(el => el.removeAttribute("aria-invalid"));
+        document.getElementById("form-note").className = "status note";
+        document.dispatchEvent(new Event("contact:sent"));
         show("ok", "Request received.", "Thank you — this is a preview site, so nothing was sent. Real submissions arrive once the site launches.");
       }
       submit.disabled = false;
@@ -123,7 +136,9 @@ if (form) {
       if (!res.ok) throw new Error("http " + res.status);
       form.reset();
       required.forEach(el => el.removeAttribute("aria-invalid"));
-      show("ok", "Request received.", "Thank you — a senior engineer will reply to your work email within one business day.");
+      document.getElementById("form-note").className = "status note";
+      document.dispatchEvent(new Event("contact:sent"));
+      show("ok", "Request received.", `Thank you. An engineer will reply to your work email${"replyFast" in form.dataset ? " within one business day" : ""}.`);
     } catch {
       show("bad", "Your request was not sent.", "We couldn’t reach the server. Check your connection and try again — your details are still in the form.");
     } finally {

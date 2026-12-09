@@ -9,9 +9,12 @@ if (root) {
   ];
   const state = { step: 0, area: null, answers: {} };
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const stripSummary = t => t.replace(/\n*AI readiness self-check:[\s\S]*$/, "").trim();
+  // The exact result text last put in the form: removing only that keeps whatever the visitor typed around it.
+  let inserted = "";
+  const stripSummary = t => (inserted && t.includes(inserted) ? t.replace(inserted, "") : t).replace(/\n{3,}/g, "\n\n").trim();
   // The phone bar points to the check until a result exists, then to the form.
   const mcta = document.querySelector(".mcta");
+  document.addEventListener("contact:sent", () => { inserted = ""; setMcta(false); });
   mcta?.addEventListener("click", () => { if (mcta.getAttribute("href") === "#contact") root.querySelector('[data-ck="send"]')?.click(); });
   const setMcta = done => { if (!mcta) return; mcta.setAttribute("href", done ? "#contact" : "#check-app"); mcta.firstChild.textContent = done ? "Send my result " : "Check your AI readiness "; };
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -86,10 +89,11 @@ if (root) {
       state.area = null; state.answers = {};
       // A restart takes the old result back out of the form, so a later send never carries a stale answer.
       const form = document.getElementById("contact-form"), note = document.getElementById("form-note");
-      if (note.classList.contains("show")) {
+      if (inserted && form.elements.message.value.includes(inserted)) {
         form.elements.message.value = stripSummary(form.elements.message.value);
         form.elements.service.value = "unsure"; form.elements.engagement.value = "unsure";
       }
+      inserted = "";
       note.className = "status note";
       setMcta(false);
       go(0);
@@ -107,9 +111,10 @@ if (root) {
       const room = 2000 - (typed ? typed.length + 2 : 0);
       if (full.length > room) { cut = true; full = full.split("\n").slice(0, 2).join("\n"); if (full.length > room) full = full.split("\n")[0]; if (full.length > room) full = ""; }
       form.elements.message.value = typed && full ? typed + "\n\n" + full : typed || full;
+      inserted = full;
       const status = document.getElementById("form-note");
       status.className = "status note show ok";
-      status.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><div><b>Your result is attached.</b><span>It is in the message box below${cut ? ", shortened to the score and first step to fit your message" : ""}. Add your name, work email and company, then send.</span></div>`;
+      status.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><div><b>${full ? "Your result is attached." : "Your message is full."}</b><span>${full ? `It is in the message box below${cut ? ", shortened to fit your message" : ""}. ` : "The result did not fit in the 2,000 characters, so it was not added. "}Add your name, work email and company, then send.</span></div>`;
       form.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       form.elements.name.focus({ preventScroll: true });
     }

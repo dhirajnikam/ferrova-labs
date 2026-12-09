@@ -27,23 +27,6 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 def ico(name, cls="ico"):
     return f'<svg class="{cls}" aria-hidden="true"><use href="#i-{name}"/></svg>'
 
-def _webp_size(path):
-    b = open(path, "rb").read(30)
-    kind = b[12:16]
-    if kind == b"VP8X": return 1 + int.from_bytes(b[24:27], "little"), 1 + int.from_bytes(b[27:30], "little")
-    if kind == b"VP8 ": return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
-    if kind == b"VP8L":
-        bits = int.from_bytes(b[21:25], "little"); return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
-    raise ValueError(path)
-
-def photo(name, alt="", cls="", sizes="100vw", eager=False):
-    """Responsive Unsplash photo from public/img (name-1000.webp / name-2000.webp). alt="" marks it decorative."""
-    w, h = _webp_size(os.path.join(OUT, "img", f"{name}-1000.webp"))
-    load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<img class="{cls}" src="img/{name}-1000.webp" srcset="img/{name}-1000.webp 1000w, img/{name}-2000.webp 2000w" '
-            f'sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" {load} decoding="async">')
-
-
 BRAND = "Samadhan"
 SITE_URL = "https://samadhanai.in/"
 # ponytail: until there is a form backend, the static site hands submissions to the visitor's email app.
@@ -164,7 +147,6 @@ LD = '<script type="application/ld+json">' + json.dumps({
 }) + "</script>"
 
 # Hero trust line: every item restates a commitment already made elsewhere on the page.
-PROOF = ["Fixed scope, agreed before we start", "Go or no-go on your own numbers", "Data hosted in India when it must stay here", "An engineer replies within one business day"]
 
 # ---------- industries: name, service to prefill, starting points (capabilities, not client claims) ----------
 INDUSTRIES = [
@@ -210,6 +192,11 @@ def promise(item, text):
     """Keep an unconfirmed promise out of the built site, and list it so the build says what is waiting."""
     if PROMISES_CONFIRMED: return item
     UNCONFIRMED.append(text); return None
+
+# How fast we reply is a promise too: the hero, the contact steps, llms.txt and the success message all use REPLY.
+REPLY_FAST = promise(True, "Reply time: an engineer replies within one business day (IST)")
+PROOF = ["Fixed scope, agreed before we start", "Go or no-go on your own numbers", "Data hosted in India when it must stay here",
+         "An engineer replies within one business day" if REPLY_FAST else "An engineer reads every request"]
 
 # ---------- security: how client data is handled ----------
 SECURITY = [x for x in [
@@ -281,7 +268,7 @@ def page(file, title, desc, body, home=True):
     <a class="brand" href="{foot_p or '#top'}" aria-label="{BRAND} AI home">{MARK}{WORDMARK}</a>
     <nav aria-label="Footer">{"".join(f'<a href="{foot_p}{h}">{t}</a>' for h, t in FOOT_NAV)}<a href="{foot_p}#about">About</a><a href="{foot_p}#contact">Contact</a></nav>
     {social_links("social")}
-    <p><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> · © <span id="year">2026</span> {BRAND} AI, India · <span lang="hi">समाधान</span> means solution · <a href="brand.html">Brand</a> · Photography via Unsplash</p>
+    <p><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> · © <span id="year">2026</span> {BRAND} AI, India · <span lang="hi">समाधान</span> means solution · <a href="brand.html">Brand</a></p>
   </div>
 </footer>
 {f'<a class="mcta btn btn-accent away" href="#check-app">Check your AI readiness {ico("arrow", "ico ico-sm")}</a>' if home else ""}
@@ -412,7 +399,6 @@ f"""<section class="hero" aria-labelledby="hero-title">
 
 <section class="sec" id="approach" aria-labelledby="approach-title">
   <div class="wrap approach">
-    <figure class="tall">{photo("whiteboard", "Two people sketching a plan on a whiteboard", sizes="(max-width: 900px) 100vw, 40vw")}</figure>
     <div>
       <div class="sec-head">
         {kicker("06", "Approach")}
@@ -500,7 +486,6 @@ f"""<section class="hero" aria-labelledby="hero-title">
 </section>
 
 <section class="sec dark contact" id="contact" aria-labelledby="contact-title">
-  {photo("night-office", cls="contact-bg")}
   <div class="wrap contact-grid">
     <div>
       {kicker("11", "Start a project")}
@@ -508,13 +493,13 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <p class="lede">Tell us the work you’d like AI to take on, or the number you want to move.</p>
       <ol class="next">
         <li><b>An engineer reads it</b><span>Someone who builds these systems, not a salesperson.</span></li>
-        <li><b>We reply within one business day (IST)</b><span>With questions, and a time to talk if it’s a fit.</span></li>
+        <li><b>{"We reply within one business day (IST)" if REPLY_FAST else "We reply by email"}</b><span>With questions, and a time to talk if it’s a fit.</span></li>
         <li><b>You get a pilot proposal</b><span>The metric, the data we need, cost and timeline.</span></li>
       </ol>
       <p class="alt-contact">{ico("mail")}<span>Prefer email? <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></span></p>
       {social_links("social social-contact")}
     </div>
-    <form class="form" id="contact-form" action="{FORM_ENDPOINT or "/api/contact"}" method="post" novalidate{f' data-endpoint' if FORM_ENDPOINT else ""}{f' data-email="{CONTACT_EMAIL}"' if CONTACT_EMAIL else ""}>
+    <form class="form" id="contact-form" action="{FORM_ENDPOINT or "/api/contact"}" method="post" novalidate{f' data-endpoint' if FORM_ENDPOINT else ""}{' data-reply-fast' if REPLY_FAST else ""}{f' data-email="{CONTACT_EMAIL}"' if CONTACT_EMAIL else ""}>
       <div class="status note" id="form-note" role="status"></div>
       <div class="field">
         <label for="f-name">Full name</label>
@@ -640,7 +625,7 @@ Key facts:
 - The recommended first step is a fixed-scope pilot on one workflow, scored on the client's real data, ending in a go or no-go decision.
 - After a pilot, clients continue with a fixed-milestone project or a dedicated team billed month to month.
 - We work on AWS, Azure and Google Cloud, including Indian regions (Mumbai, Hyderabad, Delhi) for data residency, and align to India's DPDP Act 2023 and DPDP Rules 2025, MeitY's India AI Governance Guidelines (November 2025), RBI's FREE-AI framework (August 2025), CERT-In's incident-reporting directions, ISO/IEC 42001, ISO/IEC 27001, the EU AI Act, GDPR and the OWASP Top 10 for LLM applications. Aligning to a framework is not a certification.
-- Contact is through the form on the website or by email at {CONTACT_EMAIL}{"".join(f", {n}: {u}" for n, u in SOCIAL)}; an engineer replies within one business day (IST).
+- Contact is through the form on the website or by email at {CONTACT_EMAIL}{"".join(f", {n}: {u}" for n, u in SOCIAL)}; an engineer{" replies within one business day (IST)" if REPLY_FAST else ", not a salesperson, reads and answers each request"}.
 
 ## Services
 
@@ -685,7 +670,7 @@ Key facts:
 
 ## Contact
 
-- [Start a project]({U}#contact): describe the work you want AI to take on, or the number you want to move. An engineer, not a salesperson, replies within one business day with questions and, if it fits, a pilot proposal (metric, data needed, cost and timeline).
+- [Start a project]({U}#contact): describe the work you want AI to take on, or the number you want to move. An engineer, not a salesperson, replies{" within one business day" if REPLY_FAST else ""} with questions and, if it fits, a pilot proposal (metric, data needed, cost and timeline).
 
 ## Optional
 

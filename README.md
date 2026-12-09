@@ -18,7 +18,7 @@ Edit content in `tools/build_pages.py`, never in `public/*.html`.
 ## Switches in tools/build_pages.py
 
 - `LOGO`: `"joined"` (two pieces put together, the default) or `"bindu"` (S with a saffron dot). Rebuild; the icons follow. Both are on `/brand.html`.
-- `PROMISES_CONFIRMED`: `False` keeps six client promises off the site (four security lines, the NDA sentence and the ownership FAQ). The build lists them. Set `True` only after checking each against your contracts.
+- `PROMISES_CONFIRMED`: `False` keeps seven client promises off the site (four security lines, the NDA sentence, the ownership FAQ and the one-business-day reply time). The build lists them. Set `True` only after checking each against your contracts.
 - `FORM_ENDPOINT`: empty means the form opens the visitor's email app addressed to `CONTACT_EMAIL`. Set a form service URL that accepts JSON POSTs and enquiries arrive directly.
 - `SOCIAL`: profile links; empty ones are left off.
 

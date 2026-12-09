@@ -446,7 +446,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     await page.js(`document.querySelector('#p-forecast a[href="#contact"]').click(); true`);
     msg = await page.js(`document.getElementById('f-msg').value`);
     assert.match(msg, /\nAlso interested in: Forecasting pilot\.$/);
-    assert.equal(await page.js(`document.getElementById('form-note').classList.contains('show')`), false, "a later prefill clears the note");
+    assert.equal(await page.js(`document.querySelector('#form-note b').textContent`), "The Forecasting pilot is in your message.", "a later prefill replaces the note with its own");
   });
 
   test("readiness check: the suggested step links to its pilot card", async () => {
@@ -496,6 +496,40 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     await page.js(`document.querySelector('[data-ck=send]').click(); true`);
     const r = await page.js(`({ len: document.getElementById('f-msg').value.length, lines: document.getElementById('f-msg').value.split('\\n').length, note: document.getElementById('form-note').textContent })`);
     assert.ok(r.len <= 2000, `message ${r.len} characters`);
-    assert.match(r.note, /shortened to the score and first step/);
+    assert.match(r.note, /shortened to fit your message/);
+    // a note typed under the result survives a second Send and a restart
+    await page.open(`${base}/index.html`);
+    for (const v of [0, 0, 0, 0, 0, 0, 0]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
+    await page.js(`document.querySelector('[data-ck=send]').click(); document.getElementById('f-msg').value += '\\n\\nCall me Tuesday.'; document.querySelector('[data-ck=send]').click(); true`);
+    let m = await page.js(`document.getElementById('f-msg').value`);
+    assert.equal(m.match(/AI readiness self-check/g).length, 1);
+    assert.match(m, /Call me Tuesday\./);
+    await page.js(`document.querySelector('#p-forecast a[href="#contact"]').click(); document.querySelector('[data-ck=again]').click(); true`);
+    m = await page.js(`document.getElementById('f-msg').value`);
+    assert.doesNotMatch(m, /AI readiness self-check/, "restart after a pilot click still removes the result");
+    assert.match(m, /Call me Tuesday\.\n+Also interested in: Forecasting pilot\./);
+  });
+
+  test("the main button is on the first screen of small and sideways phones, and the menu closes on an outside tap", async () => {
+    for (const [w, h] of [[280, 653], [320, 568], [360, 640], [640, 360], [844, 390]]) {
+      await page.viewport(w, h);
+      await page.open(`${base}/index.html`);
+      const b = await page.js(`document.querySelector('.hero .actions .btn').getBoundingClientRect().bottom`);
+      assert.ok(b <= h, `hero button bottom ${b} on a ${w}x${h} screen`);
+    }
+    await page.viewport(390, 844);
+    await page.open(`${base}/index.html`);
+    await page.js(`document.querySelector('.menu').open = true; document.querySelector('h1').click(); true`);
+    assert.equal(await page.js(`document.querySelector('.menu').open`), false);
+  });
+
+  test("after a successful send the attached note goes and the phone bar leads to the check again", async () => {
+    await page.viewport(390, 844);
+    await page.open(`${base}/index.html`);
+    for (const v of [0, 1, 2, 1, 0, 1, 2]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
+    await page.js(`document.querySelector('[data-ck=send]').click(); for (const [id, v] of [["f-name","Grace Hopper"],["f-email","grace@example.com"],["f-company","COBOL Ltd"]]) document.getElementById(id).value = v; document.getElementById("contact-form").requestSubmit(); true`);
+    await page.sleep(900);
+    const r = await page.js(`({ note: document.getElementById('form-note').classList.contains('show'), status: document.querySelector('#form-status b')?.textContent, bar: document.querySelector('.mcta').getAttribute('href') })`);
+    assert.deepEqual(r, { note: false, status: "Request received.", bar: "#check-app" });
   });
 });
