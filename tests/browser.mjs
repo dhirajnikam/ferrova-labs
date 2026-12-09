@@ -15,7 +15,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export async function launch() {
   const dir = await mkdtemp(join(tmpdir(), "tl-chrome-"));
-  const proc = spawn(chromePath, ["--headless=new", "--remote-debugging-port=0", "--hide-scrollbars", "--no-first-run", `--user-data-dir=${dir}`, "about:blank"], { stdio: "ignore" });
+  const proc = spawn(chromePath, ["--headless=new", "--enable-automation", "--remote-debugging-port=0", "--hide-scrollbars", "--no-first-run", `--user-data-dir=${dir}`, "about:blank"], { stdio: "ignore" });
   let port;
   for (let i = 0; i < 80 && !port; i++) {
     await sleep(100);

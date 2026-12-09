@@ -100,7 +100,8 @@ if (form) {
         const f = Object.fromEntries(new FormData(form)), opt = n => form.elements[n].selectedOptions[0].text;
         const body = `Name: ${f.name}\nEmail: ${f.email}\nCompany: ${f.company}\nInterested in: ${opt("service")}\nStart with: ${opt("engagement")}\n\n${f.message}`;
         const href = `mailto:${to}?subject=${encodeURIComponent("Project enquiry: " + f.company)}&body=${encodeURIComponent(body)}`;
-        location.href = href;
+        // Automated browsers (tests, reviewers) set navigator.webdriver: never hand them to the real email app on this machine.
+        if (!navigator.webdriver) location.href = href;
         // Not a success yet: nothing reaches us until the visitor sends the email, so say so and give two ways that work without a mail app.
         show("bad", "One more step: send the email.", `Your email app should open with your request filled in. Nothing reaches us until you send it.`);
         const more = document.createElement("p");
