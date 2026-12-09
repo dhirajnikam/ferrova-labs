@@ -373,10 +373,12 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.equal(await page.js(`document.querySelector('[data-ck=next]').disabled`), true, "Next waits for an answer");
     await pick(3); // area: finding answers in our files
     for (const v of [3, 2, 2, 2, 1, 3]) await pick(v); // 13 of 18 points = 72
-    const r = await page.js(`({ dial: document.querySelector('.ck-dial')?.getAttribute('aria-label'), band: document.querySelector('.ck-band')?.textContent, start: document.querySelector('.ck-start b')?.textContent, gaps: document.querySelectorAll('.ck-gaps li').length, focus: document.activeElement.className, round: getComputedStyle(document.querySelector('.ck-dial')).borderRadius, ring: getComputedStyle(document.querySelector('.ck-dial')).backgroundImage.includes('conic') })`);
+    const r = await page.js(`({ dial: document.querySelector('.ck-dial')?.getAttribute('aria-label'), band: document.querySelector('.ck-band')?.textContent, start: document.querySelector('.ck-start b')?.textContent, gaps: document.querySelectorAll('.ck-gaps li').length, focus: document.activeElement.classList.contains('ck-result'), round: getComputedStyle(document.querySelector('.ck-dial')).borderRadius, ring: getComputedStyle(document.querySelector('.ck-dial')).backgroundImage.includes('conic') })`);
     assert.deepEqual([r.round, r.ring], ["50%", true], "the score dial keeps its ring in every band");
     delete r.round; delete r.ring;
-    assert.deepEqual(r, { dial: "Score 72 out of 100", band: "Ready for a focused pilot", start: "Knowledge assistant pilot", gaps: 1, focus: "ck-result" });
+    await page.sleep(1200);
+    assert.equal(await page.js(`document.querySelector('.ck-dial b').textContent`), "72", "the count-up lands on the score");
+    assert.deepEqual(r, { dial: "Score 72 out of 100", band: "Ready for a focused pilot", start: "Knowledge assistant pilot", gaps: 1, focus: true });
     assert.deepEqual(page.errors, []);
   });
 

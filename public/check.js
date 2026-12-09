@@ -9,6 +9,7 @@ if (root) {
   ];
   const state = { step: 0, area: null, answers: {} };
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const valueOf = s => (s.id === "area" ? state.area : state.answers[s.id]);
 
   function renderStep() {
@@ -16,7 +17,7 @@ if (root) {
     root.innerHTML = `
       <div class="ck-top"><span class="ck-count">${n === 0 ? "Start" : `Question ${n} of ${total - 1}`}</span>
         <span class="ck-bar" aria-hidden="true"><i style="width:${Math.round((n / (total - 1)) * 100)}%"></i></span></div>
-      <fieldset class="ck-q"><legend tabindex="-1">${esc(s.q)}</legend>
+      <fieldset class="ck-q ck-in"><legend tabindex="-1">${esc(s.q)}</legend>
         <div class="ck-opts">${s.a.map((t, i) => `<label class="ck-opt"><input type="radio" name="ck-${s.id}" value="${i}"${chosen === s.values[i] ? " checked" : ""}><span class="ck-dot" aria-hidden="true"></span><span>${esc(t)}</span></label>`).join("")}</div>
       </fieldset>
       <div class="ck-nav">
@@ -29,9 +30,9 @@ if (root) {
     const r = result(state.area, state.answers);
     const deg = Math.round(r.score * 3.6);
     root.innerHTML = `
-      <div class="ck-result" tabindex="-1">
+      <div class="ck-result ck-in" tabindex="-1">
         <div class="ck-head">
-          <div class="ck-dial band-${r.band}" style="--deg:${deg}deg" role="img" aria-label="Score ${r.score} out of 100"><b>${r.score}</b><small>/100</small></div>
+          <div class="ck-dial band-${r.band}" style="--deg:0deg" role="img" aria-label="Score ${r.score} out of 100"><b aria-hidden="true">${calm ? r.score : 0}</b><small>/100</small></div>
           <div><p class="ck-band">${esc(r.title)}</p><p>${esc(r.text)}</p></div>
         </div>
         ${r.gaps.length ? `<h3>What to fix first</h3><ul class="ck-gaps">${r.gaps.map(g => `<li>${esc(g.text)}</li>`).join("")}</ul>` : `<p class="ck-none">No weak spots in your answers.</p>`}
@@ -42,6 +43,13 @@ if (root) {
         </div>
       </div>`;
     root.querySelector(".ck-result").focus();
+    // The payoff: the ring fills and the number counts up to the score together, about 0.9 s, skipped for reduced motion.
+    const dial = root.querySelector(".ck-dial"), num = dial.querySelector("b");
+    if (calm) { dial.style.setProperty("--deg", deg + "deg"); return; }
+    requestAnimationFrame(() => dial.style.setProperty("--deg", deg + "deg"));
+    const t0 = performance.now();
+    const tick = t => { const k = Math.min(1, (t - t0) / 900), e = 1 - (1 - k) ** 3; num.textContent = Math.round(r.score * e); if (k < 1 && num.isConnected) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
   }
 
   function go(step) {

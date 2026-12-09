@@ -52,9 +52,9 @@ Key facts:
 
 ## Security
 
-- [Your cloud, or India](https://samadhanai.in/index.html#security): We work inside your own cloud account, or in Indian regions such as Mumbai or Hyderabad when data must stay in India.
+- [Your cloud, or India](https://samadhanai.in/index.html#security): We work inside your own cloud account. When data must stay in India, we host it in Indian regions such as Mumbai or Hyderabad.
 - [Named people only](https://samadhanai.in/index.html#security): Only the people on your project get access, each with their own login, removed when the engagement ends.
-- [Not used to train models](https://samadhanai.in/index.html#security): We do not use your data to train models for anyone else, and we pick model APIs whose terms do not train on it.
+- [Not used to train models](https://samadhanai.in/index.html#security): We do not use your data to train models for anyone else. The model APIs we pick have terms that do not train on it.
 - [Less personal data](https://samadhanai.in/index.html#security): We mask or leave out personal data that a use case does not need, and map the rest under the DPDP Act.
 - [Logged and tested](https://samadhanai.in/index.html#security): Access is logged, and every change runs the test set built from your real cases before it ships.
 - [Deleted at the end](https://samadhanai.in/index.html#security): When the work is handed over, the copies of your data we hold are deleted, and we confirm it in writing.

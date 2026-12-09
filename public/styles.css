@@ -536,3 +536,19 @@ p { margin: 0; }
   .pilot { flex: 0 0 86%; scroll-snap-align: start; padding: 24px 20px; }
   .pl-swipe { display: block; margin: -20px 0 16px; font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 }
+
+/* readiness check motion: questions slide in, the result ring fills (registered angle so it can transition) */
+@property --deg { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.ck-dial { transition: --deg .9s cubic-bezier(.2, .7, .2, 1); }
+.ck-in { animation: ck-in .24s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes ck-in { from { opacity: 0; transform: translateY(8px); } }
+.ck-gaps li, .ck-start { animation: ck-in .3s cubic-bezier(.2, .7, .2, 1) both; }
+.ck-gaps li:nth-child(1) { animation-delay: .35s; } .ck-gaps li:nth-child(2) { animation-delay: .45s; } .ck-gaps li:nth-child(3) { animation-delay: .55s; }
+.ck-gaps li:nth-child(n+4) { animation-delay: .65s; } .ck-start { animation-delay: .7s; }
+/* pilot cards answer the pointer */
+.pilot { transition: border-color .2s, box-shadow .2s, transform .2s; }
+@media (hover: hover) { .pilot:hover { border-color: var(--line-strong); box-shadow: var(--shadow); transform: translateY(-2px); } }
+.ck-opt:active { transform: scale(.995); }
+.ck-areas { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; max-width: 440px; }
+.ck-areas li { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); color: var(--ink); font-size: 15px; }
+.ck-areas span { font: 500 12px var(--mono); color: var(--accent-ink); }

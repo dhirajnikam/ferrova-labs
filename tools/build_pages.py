@@ -202,9 +202,9 @@ TOOLS = [
 
 # ---------- security: how client data is handled ----------
 SECURITY = [
-  ("shield", "Your cloud, or India", "We work inside your own cloud account, or in Indian regions such as Mumbai or Hyderabad when data must stay in India."),
+  ("shield", "Your cloud, or India", "We work inside your own cloud account. When data must stay in India, we host it in Indian regions such as Mumbai or Hyderabad."),
   ("users", "Named people only", "Only the people on your project get access, each with their own login, removed when the engagement ends."),  # OWNER: confirm removal at end
-  ("brain", "Not used to train models", "We do not use your data to train models for anyone else, and we pick model APIs whose terms do not train on it."),  # OWNER: confirm before launch
+  ("brain", "Not used to train models", "We do not use your data to train models for anyone else. The model APIs we pick have terms that do not train on it."),  # OWNER: confirm before launch
   ("file", "Less personal data", "We mask or leave out personal data that a use case does not need, and map the rest under the DPDP Act."),  # OWNER: confirm
   ("check", "Logged and tested", "Access is logged, and every change runs the test set built from your real cases before it ships."),
   ("x", "Deleted at the end", "When the work is handed over, the copies of your data we hold are deleted, and we confirm it in writing."),  # OWNER: confirm before launch
@@ -351,6 +351,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       {kicker("02", "Readiness check")}
       <h2 id="check-title">Is your business <em>ready for AI?</em></h2>
       <p class="lede">Six questions, about a minute. You get a score, the gaps that would slow a pilot down, and the first step we would suggest.</p>
+      <ol class="ck-areas" aria-label="What the check looks at">{"".join(f"<li><span>{i + 1:02}</span>{t}</li>" for i, t in enumerate(["Your data", "The workflow", "The number to move", "Who owns it", "Data rules", "Engineering"]))}</ol>
       <p class="ck-honest">{ico("shield", "ico ico-sm")}<span>A self-assessment, not an audit. It runs in your browser and sends nothing unless you choose to share the result.</span></p>
     </div>
     <div class="check" id="check-app" aria-live="polite"><noscript><p>The check needs JavaScript. <a href="#contact">Tell us about your project</a> and an engineer will assess it with you.</p></noscript></div>
