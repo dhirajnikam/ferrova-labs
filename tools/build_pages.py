@@ -571,7 +571,7 @@ f"""<section class="hero brand-hero" aria-labelledby="page-title">
     <h2>The contact form</h2>
     <p>It asks for your name, work email and company, the kind of help you need and a message. {"It is sent to our form service and read by our team, only to reply to you." if FORM_ENDPOINT else "On this site it opens your own email app with the request written out, so it reaches us only if you press send there, and we read it only to reply to you."}</p>
     <h2>The readiness check</h2>
-    <p>It runs in your browser. Your answers are not sent anywhere unless you choose Send my result, which copies them into the form above.</p>
+    <p>It runs in your browser. Your answers are not sent anywhere unless you choose Send my result, which copies them into the contact form.</p>
     <h2>What else loads</h2>
     <p>The fonts, images and scripts come from this site. There are no analytics, advertising or tracking scripts, and no cookies.</p>
     <h2>Your data, your call</h2>
