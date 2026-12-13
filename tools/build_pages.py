@@ -48,6 +48,10 @@ def social_links(cls):
 # ponytail: static hosting has no server. Set a form service URL that accepts JSON POSTs (Formspree, Getform, a serverless function)
 # and enquiries arrive directly; empty = the form opens the visitor's email app, which loses webmail and phone users.
 FORM_ENDPOINT = ""
+# The contact form is off until a form service is set up: the contact section shows an email card, and the readiness check
+# emails its result. True brings the form (and its tests) back.
+CONTACT_FORM = False
+MAILTO = f"mailto:{CONTACT_EMAIL}?subject=" + "Project%20enquiry"
 NAV = [("#services", "Services"), ("#pilots", "Pilots"), ("#check", "Readiness check"), ("#industries", "Industries"), ("#security", "Security"), ("#faq", "FAQ")]
 FOOT_NAV = NAV[:5] + [("#approach", "Approach"), ("#engage", "Ways to work"), ("#faq", "FAQ")]
 CTA = "Get a pilot proposal"
@@ -300,6 +304,51 @@ pilot_cards = "".join(
 
 svc_opts = "".join(f'<option value="{v}">{esc(t)}</option>' for v, t in [("unsure", "Not sure yet"), *SERVICE_NAMES.items()])
 eng_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in [("unsure", "Not sure yet"), ("pilot", "Pilot"), ("project", "Project"), ("team", "Dedicated team")])
+# The contact block: the form, or an email card while the form is off.
+MAIL_CARD_HTML = f"""<div class="form mail-card" id="contact-mail">
+      <h3>Email an engineer</h3>
+      <p>Write a few lines: the work you want AI to take on or the number you want to move, your company, and the best way to reach you.</p>
+      <a class="btn btn-accent" href="{MAILTO}">{ico("mail")}{CONTACT_EMAIL}</a>
+      <small>{ico("shield", "ico ico-sm")}We use your details only to reply to you. <a href="privacy.html">How we handle them</a></small>
+    </div>"""
+CONTACT_FORM_HTML = f"""<form class="form" id="contact-form" action="{FORM_ENDPOINT or "/api/contact"}" method="post" novalidate{f' data-endpoint' if FORM_ENDPOINT else ""}{' data-reply-fast' if REPLY_FAST else ""}{f' data-email="{CONTACT_EMAIL}"' if CONTACT_EMAIL else ""}>
+      <div class="status note" id="form-note" role="status"></div>
+      <noscript><p class="field full">This form needs JavaScript. Write to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> instead.</p></noscript>
+      <div class="field">
+        <label for="f-name">Full name</label>
+        <input id="f-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="e-name">
+        <span class="err" id="e-name">{ico("alert", "ico ico-sm")}Enter your name.</span>
+      </div>
+      <div class="field">
+        <label for="f-email">Work email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="e-email">
+        <span class="err" id="e-email">{ico("alert", "ico ico-sm")}Enter a valid email, like name@company.com.</span>
+      </div>
+      <div class="field">
+        <label for="f-company">Company</label>
+        <input id="f-company" name="company" autocomplete="organization" maxlength="160" required aria-describedby="e-company">
+        <span class="err" id="e-company">{ico("alert", "ico ico-sm")}Enter your company name.</span>
+      </div>
+      <div class="field">
+        <label for="f-service">What are you interested in?</label>
+        <select id="f-service" name="service">{svc_opts}</select>
+      </div>
+      <div class="field full">
+        <label for="f-engagement">How would you like to start?</label>
+        <select id="f-engagement" name="engagement">{eng_opts}</select>
+      </div>
+      <div class="field full">
+        <label for="f-msg">What should AI improve? <span class="opt">(optional)</span></label>
+        <textarea id="f-msg" name="message" maxlength="2000" aria-describedby="e-msg"></textarea>
+        <span class="err" id="e-msg">{ico("alert", "ico ico-sm")}Shorten this to 2,000 characters.</span>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+      <div class="form-foot">
+        <button class="btn btn-accent" type="submit">Send my request</button>
+        <small>{ico("shield", "ico ico-sm")}We use these details only to reply to you. <a href="privacy.html">How we handle them</a></small>
+      </div>
+    </form>"""
 
 page("index.html", f"{BRAND} AI: AI services agency from India",
  f"{BRAND} AI is an AI services agency from India. Samadhan means solution: we build AI agents, machine learning, data platforms, cloud and software, and get AI ready for compliance, each tied to a measurable business outcome.",
@@ -327,7 +376,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <ol class="ck-areas" id="ck-areas" aria-label="What the check looks at">{"".join(f"<li><span>{i + 1:02}</span>{t}</li>" for i, t in enumerate(["Your data", "The workflow", "The number to move", "Who owns it", "Data rules", "Engineering"]))}</ol>
       <p class="ck-honest">{ico("shield", "ico ico-sm")}<span>A self-assessment, not an audit. It runs in your browser and sends nothing unless you choose to share the result.</span></p>
     </div>
-    <div class="check" id="check-app"><noscript><p>The check needs JavaScript. <a href="#contact">Tell us about your project</a> and an engineer will assess it with you.</p></noscript></div>
+    <div class="check" id="check-app"{"" if CONTACT_FORM else f' data-email="{CONTACT_EMAIL}"'}><noscript><p>The check needs JavaScript. <a href="#contact">Tell us about your project</a> and an engineer will assess it with you.</p></noscript></div>
   </div>
 </section>
 
@@ -453,7 +502,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
     <div class="sec-head">
       {kicker("09", "Questions")}
       <h2 id="faq-title">Before you <em>get in touch.</em></h2>
-      <p class="lede">Straight answers to what buyers ask us first. Anything else, ask in the form.</p>
+      <p class="lede">Straight answers to what buyers ask us first. Anything else, {"ask in the form" if CONTACT_FORM else "email us"}.</p>
     </div>
     <div class="faq">{"".join(f'<details class="qa"{" open" if i == 0 else ""}><summary>{q}<span class="pm" aria-hidden="true"></span></summary><p>{a}</p></details>' for i, (q, a) in enumerate(FAQ))}</div>
   </div>
@@ -495,47 +544,10 @@ f"""<section class="hero" aria-labelledby="hero-title">
         <li><b>{"We reply within one business day (IST)" if REPLY_FAST else "We reply by email"}</b><span>With questions, and a time to talk if it’s a fit.</span></li>
         <li><b>You get a pilot proposal</b><span>The metric, the data we need, cost and timeline.</span></li>
       </ol>
-      <p class="alt-contact">{ico("mail")}<span>Prefer email? <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></span></p>
+      {f'<p class="alt-contact">{ico("mail")}<span>Prefer email? <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></span></p>' if CONTACT_FORM else ""}
       {social_links("social social-contact")}
     </div>
-    <form class="form" id="contact-form" action="{FORM_ENDPOINT or "/api/contact"}" method="post" novalidate{f' data-endpoint' if FORM_ENDPOINT else ""}{' data-reply-fast' if REPLY_FAST else ""}{f' data-email="{CONTACT_EMAIL}"' if CONTACT_EMAIL else ""}>
-      <div class="status note" id="form-note" role="status"></div>
-      <noscript><p class="field full">This form needs JavaScript. Write to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> instead.</p></noscript>
-      <div class="field">
-        <label for="f-name">Full name</label>
-        <input id="f-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="e-name">
-        <span class="err" id="e-name">{ico("alert", "ico ico-sm")}Enter your name.</span>
-      </div>
-      <div class="field">
-        <label for="f-email">Work email</label>
-        <input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="e-email">
-        <span class="err" id="e-email">{ico("alert", "ico ico-sm")}Enter a valid email, like name@company.com.</span>
-      </div>
-      <div class="field">
-        <label for="f-company">Company</label>
-        <input id="f-company" name="company" autocomplete="organization" maxlength="160" required aria-describedby="e-company">
-        <span class="err" id="e-company">{ico("alert", "ico ico-sm")}Enter your company name.</span>
-      </div>
-      <div class="field">
-        <label for="f-service">What are you interested in?</label>
-        <select id="f-service" name="service">{svc_opts}</select>
-      </div>
-      <div class="field full">
-        <label for="f-engagement">How would you like to start?</label>
-        <select id="f-engagement" name="engagement">{eng_opts}</select>
-      </div>
-      <div class="field full">
-        <label for="f-msg">What should AI improve? <span class="opt">(optional)</span></label>
-        <textarea id="f-msg" name="message" maxlength="2000" aria-describedby="e-msg"></textarea>
-        <span class="err" id="e-msg">{ico("alert", "ico ico-sm")}Shorten this to 2,000 characters.</span>
-      </div>
-      <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
-      <div class="status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
-      <div class="form-foot">
-        <button class="btn btn-accent" type="submit">Send my request</button>
-        <small>{ico("shield", "ico ico-sm")}We use these details only to reply to you. <a href="privacy.html">How we handle them</a></small>
-      </div>
-    </form>
+    {CONTACT_FORM_HTML if CONTACT_FORM else MAIL_CARD_HTML}
   </div>
 </section>""")
 
@@ -563,15 +575,16 @@ def concept(name):
 def lockup(cls, top, bottom, tile):
     return (f'<div class="block {cls}"><span class="brand">{logo_svg(top=top, bottom=bottom, tile=tile).replace("<svg xmlns", "<svg class=\"mark\" aria-hidden=\"true\" xmlns")}{WORDMARK}</span></div>')
 SWATCHES = [("Indigo ink", INK_HEX, "Text, the tile, dark sections"), ("Ivory paper", IVORY_HEX, "Page background, the top piece"), ("Saffron", SAFFRON_HEX, "The one accent: the bottom piece, buttons"), ("Deep saffron", "#A84B00", "Saffron for text on ivory (4.5:1)"), ("Night", "#141838", "Footer and dark panels"), ("Leaf", "#0F5A1C", "Status only: ticks, done, success. Never decoration")]
+PRIVACY_CONTACT = ("It asks for your name, work email and company, the kind of help you need and a message. " + ("It is sent to our form service and read by our team, only to reply to you." if FORM_ENDPOINT else "On this site it opens your own email app with the request written out, so it reaches us only if you press send there, and we read it only to reply to you.")) if CONTACT_FORM else "When you email us, we read it only to reply to you. You choose what to write."
 page("privacy.html", f"Privacy: {BRAND} AI", f"What the {BRAND} AI website collects and how to reach us about it.",
 f"""<section class="hero brand-hero" aria-labelledby="page-title">
   <div class="wrap prose">
     <p class="eyebrow">Privacy</p>
     <h1 id="page-title">What this site <em>collects.</em></h1>
-    <h2>The contact form</h2>
-    <p>It asks for your name, work email and company, the kind of help you need and a message. {"It is sent to our form service and read by our team, only to reply to you." if FORM_ENDPOINT else "On this site it opens your own email app with the request written out, so it reaches us only if you press send there, and we read it only to reply to you."}</p>
+    <h2>{"The contact form" if CONTACT_FORM else "Email"}</h2>
+    <p>{PRIVACY_CONTACT}</p>
     <h2>The readiness check</h2>
-    <p>It runs in your browser. Your answers are not sent anywhere unless you choose Send this to an engineer, which copies them into the contact form.</p>
+    <p>It runs in your browser. Your answers are not sent anywhere unless you choose {"Send this to an engineer, which copies them into the contact form" if CONTACT_FORM else "Email this to an engineer, which opens your own email app with them written out, so they reach us only if you press send there"}.</p>
     <h2>What else loads</h2>
     <p>The fonts, images and scripts come from this site. There are no analytics, advertising or tracking scripts, and no cookies.</p>
     <h2>Your data, your call</h2>
@@ -641,7 +654,7 @@ Key facts:
 - The recommended first step is a short pilot on one workflow, scored on the client's real data, ending in a go or no-go decision.
 - After a pilot, clients continue with a fixed-milestone project or a dedicated team billed month to month.
 - We work on AWS, Azure and Google Cloud, including Indian regions (Mumbai, Hyderabad, Delhi) for data residency, and align to India's DPDP Act 2023 and DPDP Rules 2025, MeitY's India AI Governance Guidelines (November 2025), RBI's FREE-AI framework (August 2025), CERT-In's incident-reporting directions, ISO/IEC 42001, ISO/IEC 27001, the EU AI Act, GDPR and the OWASP Top 10 for LLM applications. Aligning to a framework is not a certification.
-- Contact is through the form on the website or by email at {CONTACT_EMAIL}{"".join(f", {n}: {u}" for n, u in SOCIAL)}; an engineer{" replies within one business day (IST)" if REPLY_FAST else ", not a salesperson, reads and answers each request"}.
+- Contact is {"through the form on the website or " if CONTACT_FORM else ""}by email at {CONTACT_EMAIL}{"".join(f", {n}: {u}" for n, u in SOCIAL)}; an engineer{" replies within one business day (IST)" if REPLY_FAST else ", not a salesperson, reads and answers each request"}.
 
 ## Services
 

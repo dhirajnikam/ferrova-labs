@@ -11,6 +11,9 @@ const { createSite, SERVICES, ENGAGEMENTS } = await import("../server.mjs");
 const { launch, chromePath } = await import("./browser.mjs");
 
 const PAGES = (await readdir(new URL("../public/", import.meta.url))).filter(f => f.endsWith(".html"));
+// CONTACT_FORM in tools/build_pages.py: while it is off the page shows an email card, and the form's tests wait for it.
+const FORM = (await readFile(new URL("../public/index.html", import.meta.url), "utf8")).includes('id="contact-form"');
+const NOFORM = !FORM && "the contact form is off (CONTACT_FORM in tools/build_pages.py)";
 let server, base;
 before(async () => {
   server = createSite();
@@ -80,7 +83,7 @@ describe("pages and links", () => {
     }
     assert.match(html, /A self-assessment, not an audit\. It runs in your browser and sends nothing/, "check states its limit");
     assert.match(html, /Tools we use, not partnerships or endorsements/, "tools row disclaims partnership");
-    for (const id of ["services", "check", "check-app", "pilots", "industries", "foundations", "approach", "engage", "security", "faq", "about", "contact", "contact-form"]) assert.match(html, new RegExp(`id="${id}"`), id);
+    for (const id of ["services", "check", "check-app", "pilots", "industries", "foundations", "approach", "engage", "security", "faq", "about", "contact", FORM ? "contact-form" : "contact-mail"]) assert.match(html, new RegExp(`id="${id}"`), id);
     const lost = await (await fetch(`${base}/404.html`)).text();
     assert.match(lost, /href="index\.html#contact"/, "404 links back into the page");
   });
@@ -223,7 +226,7 @@ describe("contact API", () => {
     assert.equal((await post({ ...VALID, message: "x".repeat(20000) })).status, 413);
   });
 
-  test("every option in the contact form is accepted by the server", async () => {
+  test("every option in the contact form is accepted by the server", { skip: NOFORM }, async () => {
     const html = await (await fetch(base + "/index.html")).text();
     const opts = name => [...html.split(`name="${name}"`)[1].split("</select>")[0].matchAll(/value="([^"]+)"/g)].map(m => m[1]);
     assert.deepEqual(opts("service").sort(), [...SERVICES].sort());
@@ -311,25 +314,25 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     const away = async y => { await page.js(`scrollTo({ top: ${y}, behavior: "instant" }); true`); await page.sleep(300); return page.js(`document.querySelector(".mcta").classList.contains("away")`); };
     assert.equal(await away(0), true, "hidden while hero buttons show");
     assert.equal(await away(`document.getElementById("industries").getBoundingClientRect().top + scrollY`), false, "shown mid-page");
-    assert.equal(await away(`document.getElementById("contact-form").getBoundingClientRect().top + scrollY`), true, "hidden over the form");
+    assert.equal(await away(`document.getElementById("${FORM ? "contact-form" : "contact-mail"}").getBoundingClientRect().top + scrollY`), true, "hidden over the form");
     assert.equal(await away(`document.getElementById("check-app").getBoundingClientRect().top + scrollY - 100`), true, "hidden over the check");
     assert.equal(await away(`document.getElementById("pilots").getBoundingClientRect().top + scrollY + 200`), true, "hidden over the pilots");
     assert.equal(await page.js(`document.querySelector(".mcta").getAttribute("href")`), "#check-app", "leads to the check first");
     for (const v of [0, 1, 2, 1, 0, 1, 2]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
-    assert.deepEqual(await page.js(`[document.querySelector(".mcta").getAttribute("href"), document.querySelector(".mcta").textContent.trim()]`), ["#contact", "Send my result"]);
+    assert.deepEqual(await page.js(`[document.querySelector(".mcta").getAttribute("href"), document.querySelector(".mcta").textContent.trim()]`), ["#contact", FORM ? "Send my result" : "Email my result"]);
     await page.viewport(1440, 900);
     await page.open(`${base}/index.html`);
     assert.equal(await page.js(`getComputedStyle(document.querySelector(".mcta")).display`), "none", "no bar on desktop");
   });
 
-  test("contact links prefill the form", async () => {
+  test("contact links prefill the form", { skip: NOFORM }, async () => {
     await page.open(`${base}/index.html?service=ml&engagement=team`);
     assert.deepEqual(await page.js(`[document.getElementById("f-service").value, document.getElementById("f-engagement").value]`), ["ml", "team"]);
     await page.open(`${base}/index.html?service=bogus`);
     assert.equal(await page.js(`document.getElementById("f-service").value`), "unsure", "ignores unknown values");
   });
 
-  test("a service's contact link prefills the form, and links to a service open its row", async () => {
+  test("a service's contact link prefills the form, and links to a service open its row", { skip: NOFORM }, async () => {
     await page.open(`${base}/index.html`);
     await page.js(`document.querySelector('a[data-service="cloud"]').click(); true`);
     assert.deepEqual(await page.js(`[document.getElementById("f-service").value, document.getElementById("f-engagement").value]`), ["cloud", "pilot"]);
@@ -338,7 +341,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.equal(await page.js(`document.getElementById("ml").open`), true);
   });
 
-  test("empty submit flags required fields; fixing them clears the errors", async () => {
+  test("empty submit flags required fields; fixing them clears the errors", { skip: NOFORM }, async () => {
     await page.open(`${base}/index.html`);
     await page.js(`document.getElementById("contact-form").requestSubmit()`);
     assert.deepEqual(await page.js(`[...document.querySelectorAll('[aria-invalid="true"]')].map(e => e.id)`), ["f-name", "f-email", "f-company"]);
@@ -347,7 +350,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.deepEqual(await page.js(`[...document.querySelectorAll('[aria-invalid="true"]')].map(e => e.id)`), []);
   });
 
-  test("a real submission reaches the server and shows success", async () => {
+  test("a real submission reaches the server and shows success", { skip: NOFORM }, async () => {
     const before = (await stored()).length;
     await page.open(`${base}/index.html?engagement=project`);
     await page.js(`for (const [id, v] of [["f-name","Grace Hopper"],["f-email","grace@example.com"],["f-company","COBOL Ltd"],["f-msg","Modernise a legacy system."]]) document.getElementById(id).value = v; document.getElementById("contact-form").requestSubmit(); true`);
@@ -359,7 +362,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.deepEqual([row.name, row.engagement, row.service], ["Grace Hopper", "project", "unsure"]);
   });
 
-  test("server-side rejection marks the field and keeps the input", async () => {
+  test("server-side rejection marks the field and keeps the input", { skip: NOFORM }, async () => {
     await page.open(`${base}/index.html`);
     await page.js(`const s = document.getElementById("f-service"); s.add(new Option("x", "tampered")); s.value = "tampered";
       for (const [id, v] of [["f-name","Ada"],["f-email","ada@example.com"],["f-company","AE"]]) document.getElementById(id).value = v;
@@ -370,7 +373,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.equal(await page.js(`document.getElementById("f-name").value`), "Ada");
   });
 
-  test("network failure shows a recoverable error and keeps the input", async () => {
+  test("network failure shows a recoverable error and keeps the input", { skip: NOFORM }, async () => {
     await page.open(`${base}/index.html`);
     await page.js(`window.fetch = () => Promise.reject(new TypeError("offline"));
       for (const [id, v] of [["f-name","Ada"],["f-email","ada@example.com"],["f-company","AE"]]) document.getElementById(id).value = v;
@@ -406,7 +409,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.equal(await page.js(`document.querySelector('[data-ck=back]').hidden`), true, "no Back on the first step");
   });
 
-  test("readiness check: Send this to an engineer fills the service, engagement and message in the form", async () => {
+  test("readiness check: Send this to an engineer fills the service, engagement and message in the form", { skip: NOFORM }, async () => {
     await page.viewport(1440, 900);
     await page.open(`${base}/index.html`);
     for (const v of [0, 1, 2, 1, 0, 1, 2]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
@@ -419,7 +422,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.match(await page.js(`document.getElementById('form-note').textContent`), /Your result is attached/);
   });
 
-  test("every starter pilot's button prefills its service", async () => {
+  test("every starter pilot's button prefills its service", { skip: NOFORM }, async () => {
     await page.viewport(1440, 900);
     await page.open(`${base}/index.html`);
     const msg = await page.js(`document.querySelector('#p-docs a[href="#contact"]').click(); document.getElementById('f-msg').value`);
@@ -428,7 +431,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.deepEqual(got, [["p-docs", "ai", "pilot"], ["p-support", "ai", "pilot"], ["p-knowledge", "ai", "pilot"], ["p-forecast", "ml", "pilot"], ["p-foundations", "data", "project"], ["p-governance", "compliance", "project"]]);
   });
 
-  test("readiness check: Send keeps a message the visitor already typed, and a later pilot click is added, not hidden", async () => {
+  test("readiness check: Send keeps a message the visitor already typed, and a later pilot click is added, not hidden", { skip: NOFORM }, async () => {
     await page.viewport(1440, 900);
     await page.open(`${base}/index.html`);
     await page.js(`document.getElementById('f-msg').value = 'Our invoices take 4 days.'; true`);
@@ -457,7 +460,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.ok(await page.js(`!!document.querySelector('#p-foundations')`));
   });
 
-  test("static hosting (no form endpoint): submit hands the request to email, says nothing is sent yet, and offers the email again and a copy", async () => {
+  test("static hosting (no form endpoint): submit hands the request to email, says nothing is sent yet, and offers the email again and a copy", { skip: NOFORM }, async () => {
     await page.viewport(390, 844);
     await page.open(`${base}/index.html?static`);
     await page.js(`for (const [id, v] of [["f-name","Grace Hopper"],["f-email","grace@example.com"],["f-company","COBOL Ltd"],["f-msg","Modernise a legacy system."]]) document.getElementById(id).value = v; document.getElementById("contact-form").requestSubmit(); true`);
@@ -472,7 +475,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.match(u.searchParams.get("body"), /^Name: Grace Hopper\nEmail: grace@example\.com\nCompany: COBOL Ltd\n[\s\S]*Modernise a legacy system\.$/);
   });
 
-  test("after Send my request the answer is on screen and focused, at phone and laptop sizes", async () => {
+  test("after Send my request the answer is on screen and focused, at phone and laptop sizes", { skip: NOFORM }, async () => {
     for (const [w, h] of [[390, 844], [1280, 720]]) {
       await page.viewport(w, h);
       await page.open(`${base}/index.html?static`);
@@ -484,7 +487,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     }
   });
 
-  test("readiness check: Start again takes the old result out of the form, and a long message keeps only the score lines", async () => {
+  test("readiness check: Start again takes the old result out of the form, and a long message keeps only the score lines", { skip: NOFORM }, async () => {
     await page.viewport(1440, 900);
     await page.open(`${base}/index.html`);
     await page.js(`document.getElementById('f-msg').value = 'Hello.'; true`);
@@ -523,7 +526,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.equal(await page.js(`document.querySelector('.menu').open`), false);
   });
 
-  test("after a successful send the attached note goes and the phone bar leads to the check again", async () => {
+  test("after a successful send the attached note goes and the phone bar leads to the check again", { skip: NOFORM }, async () => {
     await page.viewport(390, 844);
     await page.open(`${base}/index.html`);
     for (const v of [0, 1, 2, 1, 0, 1, 2]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
@@ -537,8 +540,26 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     for (const f of PAGES) assert.doesNotMatch(await readFile(new URL(`../public/${f}`, import.meta.url), "utf8"), /fonts\.googleapis|fonts\.gstatic/, f);
     await page.viewport(1440, 900);
     await page.open(`${base}/index.html?static`);
-    assert.equal(await page.js(`document.querySelector('#contact-form button[type=submit]').textContent.trim()`), "Write the email for me");
+    if (FORM) assert.equal(await page.js(`document.querySelector('#contact-form button[type=submit]').textContent.trim()`), "Write the email for me");
     assert.equal(await page.js(`[...document.querySelectorAll('a[href="privacy.html"]')].length >= 2`), true);
     assert.equal(await page.js(`performance.getEntriesByType('resource').filter(e => !e.name.startsWith(location.origin)).length`), 0);
+  });
+  test("with the form off, the contact section is an email card and the check emails its result without opening a mail app here", { skip: FORM && "the contact form is on" }, async () => {
+    await page.viewport(390, 844);
+    await page.open(`${base}/index.html`);
+    const card = await page.js(`document.querySelector('#contact-mail a.btn').getAttribute('href')`);
+    assert.equal(card, "mailto:info@samadhanai.in?subject=Project%20enquiry");
+    for (const v of [3, 3, 2, 2, 2, 1, 3]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
+    assert.equal(await page.js(`document.querySelector('[data-ck=send]').textContent.trim()`), "Email this to an engineer");
+    await page.js(`document.querySelector('[data-ck=send]').click(); true`);
+    const r = await page.js(`({ href: document.querySelector('.ck-mail').dataset.href, said: document.querySelector('.ck-mail').textContent, url: location.href })`);
+    const u = new URL(r.href);
+    assert.equal(u.protocol + u.pathname, "mailto:info@samadhanai.in");
+    assert.equal(u.searchParams.get("subject"), "AI readiness check: 72/100");
+    assert.match(u.searchParams.get("body"), /^AI readiness self-check: 72\/100[\s\S]*Suggested start: Knowledge assistant pilot[\s\S]*Name:\nCompany:/);
+    assert.match(r.said, /Nothing reaches us until you send it/);
+    assert.ok(!r.url.startsWith("mailto:"), "the test browser stays on the page");
+    await page.js(`document.querySelector('[data-ck=again]').click(); true`);
+    assert.deepEqual(page.errors, []);
   });
 });

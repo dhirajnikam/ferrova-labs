@@ -597,3 +597,12 @@ p { margin: 0; }
 @media (max-width: 900px) { .sec-compact .wrap { grid-template-columns: 1fr; gap: 32px; } }
 @media (max-width: 560px) { .sec-compact .secs { grid-template-columns: 1fr; } }
 @media (max-height: 380px) and (orientation: landscape) { .ck-head { grid-template-columns: 56px 1fr; } .ck-dial { width: 56px; } .ck-dial b { font-size: 20px; } .ck-start { margin-top: 8px; padding: 8px 14px; } .ck-head { padding-bottom: 8px; } .ck-result .ck-nav { margin-top: 8px; } }
+
+/* Email card: stands in for the contact form while the form is off. */
+.mail-card { grid-template-columns: 1fr; align-content: start; }
+.contact .mail-card h3 { font: 300 32px/1.1 var(--serif); letter-spacing: -0.02em; color: var(--ink); }
+.mail-card p { margin: 0; }
+.mail-card .btn { justify-self: start; max-width: 100%; overflow-wrap: anywhere; }
+.mail-card small { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.ck-mail:empty { display: none; }
+.ck-mail { margin-top: 16px; font-size: 15px; text-align: right; }

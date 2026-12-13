@@ -18,8 +18,11 @@ if (root) {
   const mcta = document.querySelector(".mcta");
   document.addEventListener("contact:sent", () => { inserted = ""; setMcta(false); });
   mcta?.addEventListener("click", e => { if (mcta.getAttribute("href") === "#contact") { e.preventDefault(); root.querySelector('[data-ck="send"]')?.click(); } });
-  const setMcta = done => { if (!mcta) return; mcta.setAttribute("href", done ? "#contact" : "#check-app"); mcta.firstChild.textContent = done ? "Send my result " : "Check your AI readiness "; };
+  const setMcta = done => { if (!mcta) return; mcta.setAttribute("href", done ? "#contact" : "#check-app"); mcta.firstChild.textContent = done ? (mailTo ? "Email my result " : "Send my result ") : "Check your AI readiness "; };
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // With the contact form off, the build puts the email address here and Send writes the result into an email instead.
+  const mailTo = root.dataset.email;
+  const mailHref = () => `mailto:${mailTo}?subject=${encodeURIComponent(`AI readiness check: ${result(state.area, state.answers).score}/100`)}&body=${encodeURIComponent(summary(state.area, state.answers) + "\n\nName:\nCompany:\n")}`;
   const valueOf = s => (s.id === "area" ? state.area : state.answers[s.id]);
 
   function renderStep() {
@@ -49,9 +52,10 @@ if (root) {
         </div>
         <div class="ck-start"><span>Suggested first step</span><b>${esc(r.start.name)}</b>${r.start.card ? `<a href="#${r.start.card}">What it involves</a>` : ""}</div>
         <div class="ck-nav">
-          <button type="button" class="btn btn-accent" data-ck="send">Send this to an engineer</button>
+          <button type="button" class="btn btn-accent" data-ck="send">${mailTo ? "Email this to an engineer" : "Send this to an engineer"}</button>
           <button type="button" class="btn btn-line" data-ck="again">Start again</button>
         </div>
+        ${mailTo ? `<p class="ck-mail" role="status"></p>` : ""}
         ${r.gaps.length ? `<h3>What to fix first</h3><ul class="ck-gaps">${r.gaps.map(g => `<li>${esc(g.text)}</li>`).join("")}</ul>`
           : r.next.length ? `<h3>What would raise your score</h3><ul class="ck-gaps">${r.next.map(g => `<li>${esc(g.text)}</li>`).join("")}</ul>`
           : `<p class="ck-none">Full marks on every question. You are ready to pilot fast.</p>`}
@@ -91,14 +95,22 @@ if (root) {
       state.area = null; state.answers = {};
       // A restart takes the old result back out of the form, so a later send never carries a stale answer.
       const form = document.getElementById("contact-form"), note = document.getElementById("form-note");
-      if (inserted && form.elements.message.value.includes(inserted)) {
+      if (form && inserted && form.elements.message.value.includes(inserted)) {
         form.elements.message.value = stripSummary(form.elements.message.value).replace(/^Also interested in: (.+)\.$/, "We would like to scope the $1.");
         if (!/^We would like to scope/.test(form.elements.message.value)) { form.elements.service.value = "unsure"; form.elements.engagement.value = "unsure"; }
       }
       inserted = "";
-      note.className = "status note";
+      if (note) note.className = "status note";
       setMcta(false);
       go(0);
+    }
+    else if (act === "send" && mailTo) {
+      // Automated browsers (tests, reviewers) set navigator.webdriver: never hand them to the real email app on this machine.
+      const href = mailHref();
+      if (!navigator.webdriver) location.href = href;
+      const said = root.querySelector(".ck-mail");
+      said.innerHTML = `Your email app should open with your result written out. Nothing reaches us until you send it. No email app? Write to <a href="mailto:${esc(mailTo)}">${esc(mailTo)}</a>.`;
+      said.dataset.href = href;
     }
     else if (act === "send") {
       const form = document.getElementById("contact-form");

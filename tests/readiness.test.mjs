@@ -1,7 +1,6 @@
 // Properties of the readiness score (public/readiness.js), checked over every possible set of answers: 5 areas x 4^6 answer sets.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { AREAS, QUESTIONS, BANDS, MAX_POINTS, score, band, result, summary } from "../public/readiness.js";
 
 const ids = QUESTIONS.map(q => q.id);
@@ -12,8 +11,9 @@ function* allAnswers() {
     yield a;
   }
 }
-const formServices = [...readFileSync(new URL("../public/index.html", import.meta.url), "utf8")
-  .split('name="service"')[1].split("</select>")[0].matchAll(/value="([^"]+)"/g)].map(m => m[1]);
+// The services the server accepts; site.test.mjs checks the form offers exactly these whenever the form is on.
+const { SERVICES } = await import("../server.mjs");
+const formServices = [...SERVICES];
 
 test("hand-worked cases: all lowest 0, all highest 100, a mixed set 39 and 72", () => {
   const all = v => Object.fromEntries(ids.map(id => [id, v]));

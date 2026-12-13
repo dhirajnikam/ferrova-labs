@@ -82,7 +82,7 @@
       <ol class="ck-areas" id="ck-areas" aria-label="What the check looks at"><li><span>01</span>Your data</li><li><span>02</span>The workflow</li><li><span>03</span>The number to move</li><li><span>04</span>Who owns it</li><li><span>05</span>Data rules</li><li><span>06</span>Engineering</li></ol>
       <p class="ck-honest"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-shield"/></svg><span>A self-assessment, not an audit. It runs in your browser and sends nothing unless you choose to share the result.</span></p>
     </div>
-    <div class="check" id="check-app"><noscript><p>The check needs JavaScript. <a href="#contact">Tell us about your project</a> and an engineer will assess it with you.</p></noscript></div>
+    <div class="check" id="check-app" data-email="info@samadhanai.in"><noscript><p>The check needs JavaScript. <a href="#contact">Tell us about your project</a> and an engineer will assess it with you.</p></noscript></div>
   </div>
 </section>
 
@@ -208,7 +208,7 @@
     <div class="sec-head">
       <p class="kicker"><span>09</span>Questions</p>
       <h2 id="faq-title">Before you <em>get in touch.</em></h2>
-      <p class="lede">Straight answers to what buyers ask us first. Anything else, ask in the form.</p>
+      <p class="lede">Straight answers to what buyers ask us first. Anything else, email us.</p>
     </div>
     <div class="faq"><details class="qa" open><summary>How much does a pilot cost?<span class="pm" aria-hidden="true"></span></summary><p>It depends on the workflow and the data involved, so we don’t publish a rate card. You get a written proposal with the scope, cost and timeline to agree before any work starts, and nothing beyond it is billed without your approval.</p></details><details class="qa"><summary>How long does it take?<span class="pm" aria-hidden="true"></span></summary><p>A pilot covers one workflow, so it is measured in weeks, not quarters. Your proposal fixes the exact dates before work starts.</p></details><details class="qa"><summary>Do we need clean data, or a lot of it?<span class="pm" aria-hidden="true"></span></summary><p>No. We start with the data you have and measure its quality in the first weeks. If it isn’t good enough, you learn that early, along with what it would take to fix.</p></details><details class="qa"><summary>Where does our data go?<span class="pm" aria-hidden="true"></span></summary><p>Where your security team agrees. We can work in your own cloud account or in Indian regions such as Mumbai or Hyderabad, and the access rules are set with your security team. We sign your NDA before you share any data.</p></details><details class="qa"><summary>Who owns what you build?<span class="pm" aria-hidden="true"></span></summary><p>You do. The code, models trained on your data, prompts and documentation are handed over to your team at the end of the engagement.</p></details><details class="qa"><summary>What if the pilot misses the number?<span class="pm" aria-hidden="true"></span></summary><p>Then you get a clear no-go, with the reasons and what would have to change, before you spend on a full build. That is why we start small.</p></details><details class="qa"><summary>Do you work with startups and smaller teams?<span class="pm" aria-hidden="true"></span></summary><p>Yes. A pilot on one workflow suits a ten-person startup as well as an enterprise team.</p></details><details class="qa"><summary>Which languages can the AI work in?<span class="pm" aria-hidden="true"></span></summary><p>English, Hindi, Marathi, Tamil and other Indian languages, for chat, documents and search.</p></details></div>
   </div>
@@ -250,47 +250,15 @@
         <li><b>We reply within one business day (IST)</b><span>With questions, and a time to talk if it’s a fit.</span></li>
         <li><b>You get a pilot proposal</b><span>The metric, the data we need, cost and timeline.</span></li>
       </ol>
-      <p class="alt-contact"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>Prefer email? <a href="mailto:info@samadhanai.in">info@samadhanai.in</a></span></p>
+      
       
     </div>
-    <form class="form" id="contact-form" action="/api/contact" method="post" novalidate data-reply-fast data-email="info@samadhanai.in">
-      <div class="status note" id="form-note" role="status"></div>
-      <noscript><p class="field full">This form needs JavaScript. Write to <a href="mailto:info@samadhanai.in">info@samadhanai.in</a> instead.</p></noscript>
-      <div class="field">
-        <label for="f-name">Full name</label>
-        <input id="f-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="e-name">
-        <span class="err" id="e-name"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-alert"/></svg>Enter your name.</span>
-      </div>
-      <div class="field">
-        <label for="f-email">Work email</label>
-        <input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="e-email">
-        <span class="err" id="e-email"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-alert"/></svg>Enter a valid email, like name@company.com.</span>
-      </div>
-      <div class="field">
-        <label for="f-company">Company</label>
-        <input id="f-company" name="company" autocomplete="organization" maxlength="160" required aria-describedby="e-company">
-        <span class="err" id="e-company"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-alert"/></svg>Enter your company name.</span>
-      </div>
-      <div class="field">
-        <label for="f-service">What are you interested in?</label>
-        <select id="f-service" name="service"><option value="unsure">Not sure yet</option><option value="ai">AI agents &amp; generative AI</option><option value="ml">Machine learning</option><option value="compliance">AI governance &amp; compliance</option><option value="data">Data engineering</option><option value="software">Software development</option><option value="cloud">Cloud &amp; DevOps</option></select>
-      </div>
-      <div class="field full">
-        <label for="f-engagement">How would you like to start?</label>
-        <select id="f-engagement" name="engagement"><option value="unsure">Not sure yet</option><option value="pilot">Pilot</option><option value="project">Project</option><option value="team">Dedicated team</option></select>
-      </div>
-      <div class="field full">
-        <label for="f-msg">What should AI improve? <span class="opt">(optional)</span></label>
-        <textarea id="f-msg" name="message" maxlength="2000" aria-describedby="e-msg"></textarea>
-        <span class="err" id="e-msg"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-alert"/></svg>Shorten this to 2,000 characters.</span>
-      </div>
-      <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
-      <div class="status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
-      <div class="form-foot">
-        <button class="btn btn-accent" type="submit">Send my request</button>
-        <small><svg class="ico ico-sm" aria-hidden="true"><use href="#i-shield"/></svg>We use these details only to reply to you. <a href="privacy.html">How we handle them</a></small>
-      </div>
-    </form>
+    <div class="form mail-card" id="contact-mail">
+      <h3>Email an engineer</h3>
+      <p>Write a few lines: the work you want AI to take on or the number you want to move, your company, and the best way to reach you.</p>
+      <a class="btn btn-accent" href="mailto:info@samadhanai.in?subject=Project%20enquiry"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>info@samadhanai.in</a>
+      <small><svg class="ico ico-sm" aria-hidden="true"><use href="#i-shield"/></svg>We use your details only to reply to you. <a href="privacy.html">How we handle them</a></small>
+    </div>
   </div>
 </section>
 </main>
