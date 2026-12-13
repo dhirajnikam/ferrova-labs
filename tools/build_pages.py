@@ -186,7 +186,7 @@ TOOLS = [
 # ---------- promises the owner has not confirmed yet ----------
 # Each line below is a commitment to clients. They stay off the page, the FAQ and llms.txt until the owner confirms them:
 # set PROMISES_CONFIRMED = True (after checking each line against your contracts) and rebuild.
-PROMISES_CONFIRMED = False
+PROMISES_CONFIRMED = True
 UNCONFIRMED = []
 def promise(item, text):
     """Keep an unconfirmed promise out of the built site, and list it so the build says what is waiting."""
