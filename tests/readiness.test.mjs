@@ -1,7 +1,7 @@
 // Properties of the readiness score (public/readiness.js), checked over every possible set of answers: 5 areas x 4^6 answer sets.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { AREAS, QUESTIONS, BANDS, MAX_POINTS, score, band, result, summary } from "../public/readiness.js";
+import { AREAS, QUESTIONS, BANDS, SETTLE, MAX_POINTS, score, band, result, summary } from "../public/readiness.js";
 
 const ids = QUESTIONS.map(q => q.id);
 function* allAnswers() {
@@ -83,11 +83,13 @@ test("postcondition: a result always explains itself: gaps when any answer is 0 
 
 test("invariant: band text names no area, so it never contradicts a listed gap; low scores with data and process in place get a step named after the gaps", () => {
   const areaWords = /data|process|workflow|owner|rules|engineer/i;
-  for (const b of Object.values(BANDS)) assert.doesNotMatch(b.text, areaWords, b.title);
+  for (const b of [...Object.values(BANDS), SETTLE]) assert.doesNotMatch(b.text, areaWords, b.title);
   for (const a of allAnswers()) {
     const r = result("documents", a);
     if (r.band !== "foundations") continue;
-    const want = a.data <= 1 || a.process <= 1 ? "data" : a.rules <= 1 ? "compliance" : "unsure";
+    const settle = band(r.score) !== "foundations";  // forced down by the number or the owner alone
+    const want = settle || !(a.data <= 1 || a.process <= 1 || a.rules <= 1) ? "unsure" : a.data <= 1 || a.process <= 1 ? "data" : "compliance";
+    if (settle) assert.equal(r.title, "One thing to settle before a pilot", JSON.stringify(a));
     assert.equal(r.start.service, want, JSON.stringify(a));
   }
   assert.equal(result("constructor", Object.fromEntries(ids.map(id => [id, 3]))).start.service, "ai", "an unknown area falls back");

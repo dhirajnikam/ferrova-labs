@@ -48,7 +48,7 @@ Key facts:
 
 ## AI readiness check
 
-- [Readiness check](https://samadhanai.in/index.html#check): six questions in the browser (data, workflow, the number to move, ownership, data rules, engineering) give a score out of 100, the gaps to fix first and a suggested first step. It is a self-assessment, not an audit, and sends nothing unless the visitor chooses to share the result through the contact form.
+- [Readiness check](https://samadhanai.in/index.html#check): six questions in the browser (data, workflow, the number to move, ownership, data rules, engineering) give a score out of 100, the gaps to fix first and a suggested first step. It is a self-assessment, not an audit, and sends nothing unless the visitor chooses to share the result by email.
 
 ## Security
 

@@ -116,7 +116,13 @@ if (root) {
       said.querySelector(".ck-copy").addEventListener("click", async e => {
         const note = said.querySelector(".ck-copied");
         try { await navigator.clipboard.writeText(`To: ${mailTo}\n\n${summary(state.area, state.answers)}\n\nName:\nCompany:\n`); e.target.textContent = "Copied"; note.textContent = `Paste it into an email to ${mailTo}.`; }
-        catch { note.textContent = `Copy did not work here. Write to ${mailTo}.`; }
+        catch {
+          // No clipboard (an http page, an in-app browser, a refused permission): show the result itself, selected, to copy by hand.
+          note.textContent = `Copy did not work here. Select the text below and send it to ${mailTo}.`;
+          const box = Object.assign(document.createElement("textarea"), { className: "ck-text", readOnly: true, rows: 8, value: `${summary(state.area, state.answers)}\n\nName:\nCompany:` });
+          box.setAttribute("aria-label", "Your result");
+          said.querySelector(".ck-text")?.remove(); said.append(box); box.focus(); box.select();
+        }
       });
       // The answer shows wherever the click came from (the phone bar sits sections away), on the smallest screens too.
       said.scrollIntoView({ block: "center", behavior: "instant" });

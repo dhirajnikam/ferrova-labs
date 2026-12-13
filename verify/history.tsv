@@ -322,3 +322,31 @@ ts	id	event	commit	hash	note	result
 2026-12-13T04:13:11Z	summary-post	sync	0110a89	aa0ad1bbcbab91b1	read the 2026-12-13 change: readiness.js gap text per answer, check.js email path and copy fallback; scores, bands and the check flow unchanged; check passes	holds
 2026-12-13T04:13:12Z	hand-cases	sync	0110a89	aa0ad1bbcbab91b1	read the 2026-12-13 change: readiness.js gap text per answer, check.js email path and copy fallback; scores, bands and the check flow unchanged; check passes	holds
 2026-12-13T04:13:12Z	check-live	sync	0110a89	e6e571dff84bf339	read the 2026-12-13 change: readiness.js gap text per answer, check.js email path and copy fallback; scores, bands and the check flow unchanged; check passes	holds
+2026-12-13T04:37:21Z	band-honest	amend	fba7fbd	58414faee4a0f0fd	was {"property":"Band text names no area, so it cannot contradict a listed gap; foundations steps follow data/process, then rules, then scoping; unknown areas fall back","covers":"public/readiness.js","command":"node --test --test-name-pattern 'band text names no area' tests/readiness.test.mjs","level":"exhaustive"} evidence: round 7 F2/F3: a pilot-range score held back only by the number or the owner gets its own title and the scoping step	unchecked
+2026-12-13T04:37:22Z	band-honest	run	fba7fbd	58414faee4a0f0fd	exit 0, 0.3 s	holds
+2026-12-13T04:37:31Z	score-pre	run	fba7fbd	58414faee4a0f0fd	exit 0, 0.3 s	holds
+2026-12-13T04:37:32Z	score-post	run	fba7fbd	58414faee4a0f0fd	exit 0, 0.3 s	holds
+2026-12-13T04:37:32Z	score-mono	run	fba7fbd	58414faee4a0f0fd	exit 0, 0.3 s	holds
+2026-12-13T04:37:32Z	start-valid	run	fba7fbd	58414faee4a0f0fd	exit 0, 0.3 s	holds
+2026-12-13T04:37:33Z	summary-post	run	fba7fbd	58414faee4a0f0fd	exit 0, 0.3 s	holds
+2026-12-13T04:37:33Z	hand-cases	run	fba7fbd	58414faee4a0f0fd	exit 0, 0.3 s	holds
+2026-12-13T04:37:33Z	check-live	run	fba7fbd	c76c4476114a758a	exit 0, 3.1 s	holds
+2026-12-13T04:37:36Z	check-handoff	run	fba7fbd	c76c4476114a758a	exit 0, 1.8 s	holds
+2026-12-13T04:37:38Z	pilot-prefill	run	fba7fbd	6e460f3d2bb5f3ca	exit 0, 1.7 s	holds
+2026-12-13T04:37:40Z	result-explains	run	fba7fbd	58414faee4a0f0fd	exit 0, 0.3 s	holds
+2026-12-13T04:37:40Z	band-honest	run	fba7fbd	58414faee4a0f0fd	exit 0, 0.3 s	holds
+2026-12-13T04:37:40Z	bad-url-404	run	fba7fbd	0cc99f517edf7548	exit 0, 0.3 s	holds
+2026-12-13T04:37:41Z	no-target-no-pilot	run	fba7fbd	58414faee4a0f0fd	exit 0, 0.3 s	holds
+2026-12-13T04:37:41Z	gap-per-answer	run	fba7fbd	58414faee4a0f0fd	exit 0, 0.3 s	holds
+2026-12-13T04:37:42Z	score-pre	sync	fba7fbd	58414faee4a0f0fd	read round 7 change: readiness.js adds the settle title and scoping step for held-back pilot scores; check.js manual-copy fallback; site.js email bar; scoring and gap lines unchanged; check passes	holds
+2026-12-13T04:37:42Z	score-post	sync	fba7fbd	58414faee4a0f0fd	read round 7 change: readiness.js adds the settle title and scoping step for held-back pilot scores; check.js manual-copy fallback; site.js email bar; scoring and gap lines unchanged; check passes	holds
+2026-12-13T04:37:42Z	score-mono	sync	fba7fbd	58414faee4a0f0fd	read round 7 change: readiness.js adds the settle title and scoping step for held-back pilot scores; check.js manual-copy fallback; site.js email bar; scoring and gap lines unchanged; check passes	holds
+2026-12-13T04:37:42Z	start-valid	sync	fba7fbd	58414faee4a0f0fd	read round 7 change: readiness.js adds the settle title and scoping step for held-back pilot scores; check.js manual-copy fallback; site.js email bar; scoring and gap lines unchanged; check passes	holds
+2026-12-13T04:37:42Z	summary-post	sync	fba7fbd	58414faee4a0f0fd	read round 7 change: readiness.js adds the settle title and scoping step for held-back pilot scores; check.js manual-copy fallback; site.js email bar; scoring and gap lines unchanged; check passes	holds
+2026-12-13T04:37:43Z	hand-cases	sync	fba7fbd	58414faee4a0f0fd	read round 7 change: readiness.js adds the settle title and scoping step for held-back pilot scores; check.js manual-copy fallback; site.js email bar; scoring and gap lines unchanged; check passes	holds
+2026-12-13T04:37:43Z	check-live	sync	fba7fbd	c76c4476114a758a	read round 7 change: readiness.js adds the settle title and scoping step for held-back pilot scores; check.js manual-copy fallback; site.js email bar; scoring and gap lines unchanged; check passes	holds
+2026-12-13T04:37:43Z	check-handoff	sync	fba7fbd	c76c4476114a758a	read round 7 change: readiness.js adds the settle title and scoping step for held-back pilot scores; check.js manual-copy fallback; site.js email bar; scoring and gap lines unchanged; check passes	holds
+2026-12-13T04:37:43Z	pilot-prefill	sync	fba7fbd	6e460f3d2bb5f3ca	read round 7 change: readiness.js adds the settle title and scoping step for held-back pilot scores; check.js manual-copy fallback; site.js email bar; scoring and gap lines unchanged; check passes	holds
+2026-12-13T04:37:43Z	result-explains	sync	fba7fbd	58414faee4a0f0fd	read round 7 change: readiness.js adds the settle title and scoping step for held-back pilot scores; check.js manual-copy fallback; site.js email bar; scoring and gap lines unchanged; check passes	holds
+2026-12-13T04:37:44Z	no-target-no-pilot	sync	fba7fbd	58414faee4a0f0fd	read round 7 change: readiness.js adds the settle title and scoping step for held-back pilot scores; check.js manual-copy fallback; site.js email bar; scoring and gap lines unchanged; check passes	holds
+2026-12-13T04:37:44Z	gap-per-answer	sync	fba7fbd	58414faee4a0f0fd	read round 7 change: readiness.js adds the settle title and scoping step for held-back pilot scores; check.js manual-copy fallback; site.js email bar; scoring and gap lines unchanged; check passes	holds

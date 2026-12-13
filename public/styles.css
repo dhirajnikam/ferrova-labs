@@ -609,3 +609,13 @@ p { margin: 0; }
 .ck-mail { display: grid; gap: 12px; margin-top: 16px; font-size: 15px; }
 .ck-mail-more { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .ck-mail-more .btn { min-height: 44px; }
+
+/* The answer to an email button: fixed at the bottom, above the phone bar. */
+.mailbar { position: fixed; left: 50%; bottom: 16px; z-index: 60; transform: translate(-50%, 140%); width: min(640px, calc(100% - 24px)); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 16px 14px 20px; background: var(--ink); color: var(--on-dark, #F7F1E6); border-radius: var(--r-surface, 16px); box-shadow: 0 20px 40px -12px rgba(0,0,0,.5); transition: transform .2s; font-size: 15px; }
+.mailbar.show { transform: translate(-50%, 0); }
+.mailbar p { flex: 1 1 260px; margin: 0; }
+.mailbar a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+.mailbar .btn { min-height: 44px; }
+.mb-close { width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 24px; cursor: pointer; }
+.ck-text { width: 100%; font: 14px/1.5 var(--mono); padding: 12px; border: 1px solid var(--line, #ccc); border-radius: 8px; resize: vertical; }
+@media (prefers-reduced-motion: reduce) { .mailbar { transition: none; } }

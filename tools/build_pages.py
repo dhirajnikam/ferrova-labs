@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """One-off generator for the Samadhan AI static pages (output: public/*.html)."""
-import urllib.parse
+import urllib.parse, html as html_lib
 import sys, os, re, json
 OUT = sys.argv[1]
 
@@ -288,7 +288,9 @@ def page(file, title, desc, body, home=True):
 {'<script type="module" src="check.js"></script>' if home else ""}
 </body>
 </html>"""
-    if home and not CONTACT_FORM: html = mail_links(html)
+    if not CONTACT_FORM: html = mail_links(html)
+    # The 404 page is served at any depth (/a/b), so its own files and links start at the site root.
+    if file == "404.html": html = re.sub(r'(href|src)="(?![/#]|https?:|mailto:|data:)([^"]+)"', r'\1="/\2"', html)
     with open(os.path.join(OUT, file), "w") as f:
         f.write(html)
 
@@ -297,8 +299,10 @@ def page(file, title, desc, body, home=True):
 ENGAGE_SUBJECT = {"pilot": "Pilot proposal", "project": "Project enquiry", "team": "Dedicated team enquiry"}
 def mail_href(attrs):
     get = lambda k: (re.search(f'data-{k}="([^"]*)"', attrs) or [None, None])[1]
-    pilot, service, ask, eng = get("pilot"), get("service"), get("ask"), get("engagement")
-    if pilot: subject, line = pilot, f"We would like to scope the {pilot}."
+    pilot, service, ask, eng, industry = get("pilot"), get("service"), get("ask"), get("engagement"), get("industry")
+    industry = industry and html_lib.unescape(industry)
+    if industry: subject, line = f"{industry}: use case", f"We would like to discuss an AI use case in {industry.lower()}."
+    elif pilot: subject, line = pilot, f"We would like to scope the {pilot}."
     elif ask: subject, line = "Security questions", ask
     elif service in SERVICE_NAMES: subject, line = f"{SERVICE_NAMES[service]}: pilot proposal", f"We would like a pilot proposal for {SERVICE_NAMES[service]}."
     else: subject = ENGAGE_SUBJECT.get(eng, "Pilot proposal"); line = f"We would like to talk about a {subject.split()[0].lower()}{' team' if eng == 'team' else ''}."
@@ -309,8 +313,8 @@ def mail_links(html):
     def sub(m):
         tag = m.group(0)
         if "class=" not in tag: return tag
-        return tag.replace('href="#contact"', f'href="{mail_href(tag)}" data-mail')
-    return re.sub(r'<a [^>]*href="#contact"[^>]*>', sub, html)
+        return re.sub(r'href="(?:index\.html)?#contact"', f'href="{mail_href(tag)}" data-mail', tag)
+    return re.sub(r'<a [^>]*href="(?:index\.html)?#contact"[^>]*>', sub, html)
 
 def kicker(n, text): return f'<p class="kicker"><span>{n}</span>{text}</p>'
 def to_contact(label, service="", engagement="pilot", cls="link"):
@@ -442,7 +446,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <h2 id="ind-title">Where AI pays off <em>in your business.</em></h2>
       <p class="lede">Common starting points we build for. Each one can become a pilot, with the number it has to move agreed up front.</p>
     </div>
-    <div class="inds">{"".join(f'<article class="ind"><p class="tag">{i + 1:02}</p><h3>{esc(name)}</h3><ul>' + "".join(f"<li>{t}</li>" for t in items) + f'</ul>{to_contact("Discuss your use case", sid)}</article>' for i, (name, sid, items) in enumerate(INDUSTRIES))}</div>
+    <div class="inds">{"".join(f'<article class="ind"><p class="tag">{i + 1:02}</p><h3>{esc(name)}</h3><ul>' + "".join(f"<li>{t}</li>" for t in items) + f'</ul>{to_contact("Discuss your use case", sid).replace(" data-service=", f' data-industry="{esc(name)}" data-service=')}</article>' for i, (name, sid, items) in enumerate(INDUSTRIES))}</div>
   </div>
 </section>
 
@@ -706,7 +710,7 @@ Key facts:
 
 ## AI readiness check
 
-- [Readiness check]({U}#check): six questions in the browser (data, workflow, the number to move, ownership, data rules, engineering) give a score out of 100, the gaps to fix first and a suggested first step. It is a self-assessment, not an audit, and sends nothing unless the visitor chooses to share the result through the contact form.
+- [Readiness check]({U}#check): six questions in the browser (data, workflow, the number to move, ownership, data rules, engineering) give a score out of 100, the gaps to fix first and a suggested first step. It is a self-assessment, not an audit, and sends nothing unless the visitor chooses to share the result {"through the contact form" if CONTACT_FORM else "by email"}.
 
 ## Security
 

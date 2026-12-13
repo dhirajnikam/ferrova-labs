@@ -64,6 +64,9 @@ export const BANDS = {
   scale: { min: 75, title: "Ready to pilot fast and scale", text: "Most of what a pilot needs is in place. Close the points below inside the pilot and it can move fast." },
 };
 
+// Shown instead of the foundations band when the score is in pilot range but the number to move or the owner is missing.
+export const SETTLE = { title: "One thing to settle before a pilot", text: "The score is in pilot range, but nobody can call a pilot a success without a person who decides and a number to move. Settle that first, then the pilot can start." };
+
 const isAnswer = v => Number.isInteger(v) && v >= 0 && v <= 3;
 
 /** Score out of 100, or null until all six questions have a valid answer. */
@@ -82,20 +85,24 @@ export function result(area, answers) {
   const s = score(answers);
   if (s === null) return null;
   // No number to move or no owner means nobody can call the pilot a success, whatever the total: start before the pilot.
-  const b = answers.metric === 0 || answers.owner === 0 ? "foundations" : band(s);
+  const held = answers.metric === 0 || answers.owner === 0;
+  const b = held ? "foundations" : band(s);
+  // A pilot-range score held back only by the number or the owner says so, and its first step settles exactly that.
+  const settle = held && band(s) !== "foundations";
   const gaps = QUESTIONS.filter(({ id }) => answers[id] <= 1).map(({ id, gap }) => ({ id, text: gap[answers[id]] }));
   // With no weak spots, the answers worth 2 say what would lift the score, so a middle score never goes unexplained.
   const next = gaps.length ? [] : QUESTIONS.filter(({ id }) => answers[id] === 2).map(({ id, next }) => ({ id, text: next }));
   const weakRules = answers.rules <= 1;
   let start;
-  if (b === "foundations") {
+  if (settle) start = SCOPING;
+  else if (b === "foundations") {
     // Data and process gaps come first: you cannot govern data you have not gathered. With both in place the step is named after the gaps.
     start = answers.data <= 1 || answers.process <= 1 ? FOUNDATIONS : weakRules ? GOVERNANCE : SCOPING;
   } else {
     start = Object.hasOwn(START, area) ? START[area] : START.unsure;
   }
-  const text = b === "scale" && !gaps.length ? "Most of what a pilot needs is in place, so it can move fast." : BANDS[b].text;
-  return { score: s, band: b, title: BANDS[b].title, text, gaps, next, start, engagement: b === "foundations" ? "project" : "pilot" };
+  const text = settle ? SETTLE.text : b === "scale" && !gaps.length ? "Most of what a pilot needs is in place, so it can move fast." : BANDS[b].text;
+  return { score: s, band: b, title: settle ? SETTLE.title : BANDS[b].title, text, gaps, next, start, engagement: b === "foundations" ? "project" : "pilot" };
 }
 
 /** The message placed in the contact form when the visitor chooses to send the result. */

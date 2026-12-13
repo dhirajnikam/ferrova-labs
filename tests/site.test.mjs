@@ -46,7 +46,7 @@ describe("pages and links", () => {
       for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
         if (/^(https?:|mailto:|tel:)/.test(href)) continue;
         const [pathAndQuery, hash] = href.replace(/&amp;/g, "&").split("#");
-        const target = pathAndQuery.split("?")[0] || p;
+        const target = pathAndQuery.split("?")[0].replace(/^\//, "") || p;
         if (/\.svg$/.test(target)) { if (!(await fetch(`${base}/${target}`)).ok) broken.push(`${p} → ${href} (no file)`); continue; }
         if (!ids[target]) { broken.push(`${p} → ${href} (no page)`); continue; }
         if (hash && !ids[target].has(hash)) broken.push(`${p} → ${href} (no #${hash})`);
@@ -85,7 +85,7 @@ describe("pages and links", () => {
     assert.match(html, /Tools we use, not partnerships or endorsements/, "tools row disclaims partnership");
     for (const id of ["services", "check", "check-app", "pilots", "industries", "foundations", "approach", "engage", "security", "faq", "about", "contact", FORM ? "contact-form" : "contact-mail"]) assert.match(html, new RegExp(`id="${id}"`), id);
     const lost = await (await fetch(`${base}/404.html`)).text();
-    assert.match(lost, /href="index\.html#contact"/, "404 links back into the page");
+    assert.match(lost, /href="\/index\.html#contact"/, "404 links back into the page");
   });
 
   test("services lead with impact: six rows, AI first, each with use cases, a preview, a metric and a contact link", async () => {
@@ -113,7 +113,7 @@ describe("pages and links", () => {
     assert.equal(cards.length, 6, "six industries");
     for (const [card] of cards) {
       assert.equal(card.match(/<li>/g)?.length, 3, "three starting points per industry");
-      assert.match(card, FORM ? /href="#contact" data-service="(ai|ml|compliance|data|software|cloud)" data-engagement="pilot"/ : /href="mailto:[^"]+" data-mail data-service="(ai|ml|compliance|data|software|cloud)" data-engagement="pilot"/, "industry links name a real service");
+      assert.match(card, FORM ? /href="#contact" data-service="(ai|ml|compliance|data|software|cloud)" data-engagement="pilot"/ : /href="mailto:[^"]+" data-mail data-industry="[^"]+" data-service="(ai|ml|compliance|data|software|cloud)" data-engagement="pilot"/, "industry links name a real service");
     }
     assert.equal(html.match(/<details class="qa"/g)?.length, html.match(/"@type": "Question"/g)?.length, "every FAQ is in the FAQPage data");
     const faq = JSON.parse(html.match(/<script type="application\/ld\+json">(\{"@context": "https:\/\/schema.org", "@type": "FAQPage"[\s\S]*?)<\/script>/)[1]);
@@ -152,7 +152,7 @@ describe("pages and links", () => {
     }
     for (const p of PAGES) {
       const html = await (await fetch(`${base}/${p}`)).text();
-      for (const href of ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest"]) assert.ok(html.includes(`href="${href}?v=4"`), `${p} missing ${href}`);
+      for (const href of ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest"]) assert.ok(html.includes(`href="${p === "404.html" ? "/" : ""}${href}?v=4"`), `${p} missing ${href}`);
       assert.match(html, /og:image" content="https:\/\/[^"]+\/og\.png"/, p);
     }
     for (const icon of JSON.parse(await (await fetch(`${base}/site.webmanifest`)).text()).icons) assert.equal((await fetch(`${base}/${icon.src}`)).status, 200, icon.src);
@@ -559,6 +559,9 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.match(u.searchParams.get("body"), /^AI readiness self-check: 72\/100[\s\S]*Suggested start: Knowledge assistant pilot[\s\S]*Name:\nCompany:/);
     assert.match(r.said, /Nothing reaches us until you send it/);
     assert.equal(await page.js(`document.querySelector('.ck-mail .ck-copy')?.textContent`), "Copy my result", "a fallback for webmail users");
+    await page.js(`navigator.clipboard.writeText = () => Promise.reject(new Error("no clipboard")); document.querySelector('.ck-mail .ck-copy').click(); true`);
+    await page.sleep(100);
+    assert.match(await page.js(`document.querySelector('.ck-mail .ck-text')?.value || ""`), /^AI readiness self-check: 72\/100/, "with no clipboard the result shows, to copy by hand");
     for (const [w, h] of [[320, 568], [844, 390]]) {
       await page.viewport(w, h);
       await page.js(`scrollTo(0, 0); document.querySelector('[data-ck=send]').click(); true`);
@@ -590,5 +593,20 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     await page.js(`document.querySelector('#p-forecast a[data-mail]').click(); true`);
     assert.equal(await page.js(`scrollY`), y, "the click does not travel the page");
     assert.equal(await page.js(`location.protocol`), "http:", "the test browser stays on the page");
+    const bar = await page.js(`(() => { const b = document.querySelector('.mailbar.show'); if (!b) return null; const r = b.getBoundingClientRect(); return { text: b.innerText, top: r.top, bottom: r.bottom }; })()`);
+    assert.ok(bar, "the click answers on the page");
+    assert.match(bar.text, /No email app\? Write to info@samadhanai\.in/);
+    assert.match(bar.text, /Copy address/);
+    assert.ok(bar.top >= 0 && bar.bottom <= 844, `bar on screen: ${bar.top}-${bar.bottom}`);
+    const industry = await page.js(`document.querySelector('.ind a[data-mail]').getAttribute('href')`);
+    assert.match(decodeURIComponent(industry.replaceAll("&amp;", "&")), /subject=Banking, NBFC & insurance: use case/, "industry buttons name the industry");
+  });
+
+  test("the 404 page keeps its styles and links at any depth", async () => {
+    const res = await fetch(`${base}/a/b/c`);
+    assert.equal(res.status, 404);
+    const html = await res.text();
+    assert.match(html, /href="\/styles\.css"/);
+    assert.doesNotMatch(html, /(href|src)="(?![\/#]|https?:|mailto:|data:)/, "no relative links left");
   });
 });
