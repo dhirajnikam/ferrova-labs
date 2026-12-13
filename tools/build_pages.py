@@ -56,14 +56,21 @@ NAV = [("#services", "Services"), ("#pilots", "Pilots"), ("#check", "Readiness c
 FOOT_NAV = NAV[:5] + [("#approach", "Approach"), ("#engage", "Ways to work"), ("#faq", "FAQ")]
 CTA = "Get a pilot proposal"
 
-# Logo. Two concepts behind one switch; LOGO picks the one the whole site, the icons and the social card use.
+# Logo. Three concepts behind one switch; LOGO picks the one the whole site, the icons and the social card use.
 #  "joined": an S made of two identical pieces put together, ivory and saffron, on an indigo tile. Samadhan comes from
 #            sam + ā + dhā, "to put together": the mark is the name. Point-symmetric, so it sits square at any size.
 #  "bindu":  one heavy S whose top bar ends in a saffron dot, the bindu, the point where the problem resolves.
-LOGO = "joined"
+#  "trace":  the S as a circuit trace, from an open ring (the problem) to a solid saffron dot (solved): AI engineering
+#            that runs from a question to an answer. The default since 2026-12-13.
+LOGO = "trace"
+LOGOS = ("trace", "joined", "bindu")
 INK_HEX, IVORY_HEX, SAFFRON_HEX = "#1A1F4B", "#F7F1E6", "#F28C1E"
 def logo_paths(name=LOGO, top=IVORY_HEX, bottom=SAFFRON_HEX):
     """The mark's strokes on a 48-unit grid, without the tile."""
+    if name == "trace":
+        return (f'<path d="M31.5 11H17.5L13 15.5V19.5L17.5 24H30.5L35 28.5V32.5L30.5 37H18" fill="none" stroke="{top}" stroke-width="5" stroke-linejoin="round"/>'
+                f'<circle cx="35.5" cy="11" r="3.6" fill="none" stroke="{top}" stroke-width="3"/>'
+                f'<circle cx="13.5" cy="37" r="5" fill="{bottom}"/>')
     if name == "joined":
         return (f'<path d="M36 10H18a7 7 0 0 0 0 14h5.4" fill="none" stroke="{top}" stroke-width="7.5"/>'
                 f'<path d="M24.6 24h5.4a7 7 0 0 1 0 14H12" fill="none" stroke="{bottom}" stroke-width="7.5"/>')
@@ -563,8 +570,8 @@ f"""<section class="hero lost" aria-labelledby="page-title">
 </section>""", home=False)
 
 # ---------- brand sheet: both logo concepts, lockups, clear space, colours (noindex) ----------
-ALT = "bindu" if LOGO == "joined" else "joined"
-LOGO_NOTES = {"joined": ("Joined S", "Two identical pieces put together into one S. Samadhan comes from <i>sam + ā + dhā</i>, to put together, so the mark is the name. It turns 180° onto itself, so it sits square at every size."),
+LOGO_NOTES = {"trace": ("Trace S", "The S drawn as a circuit trace. It starts at an open ring, the problem, and ends in a solid saffron dot, the problem solved: AI engineering that runs from a question to a working answer."),
+              "joined": ("Joined S", "Two identical pieces put together into one S. Samadhan comes from <i>sam + ā + dhā</i>, to put together, so the mark is the name. It turns 180° onto itself, so it sits square at every size."),
               "bindu": ("Bindu S", "One heavy S whose top bar ends in a saffron dot, the bindu: the point where a problem resolves.")}
 def concept(name):
     title, note = LOGO_NOTES[name]
@@ -598,7 +605,7 @@ f"""<section class="hero brand-hero" aria-labelledby="page-title">
     <p class="eyebrow">Brand</p>
     <h1 id="page-title">The mark, <em>put together.</em></h1>
     <p class="lede">The {BRAND} AI logo, the colours around it and the few rules that keep it looking the same everywhere.</p>
-    <div class="bconcepts">{concept(LOGO)}{concept(ALT)}</div>
+    <div class="bconcepts">{"".join(concept(n) for n in (LOGO, *[x for x in LOGOS if x != LOGO]))}</div>
   </div>
 </section>
 <section class="sec alt" aria-labelledby="use-title">
@@ -627,7 +634,7 @@ f"""<section class="hero brand-hero" aria-labelledby="page-title">
 </section>""", home=False)
 
 # Icon sources follow the logo switch, so tools/make_icons.sh renders whichever mark is in use.
-for name in ("joined", "bindu"):
+for name in LOGOS:
     with open(os.path.join(OUT, f"logo-{name}.svg"), "w") as f: f.write(logo_svg(name) + "\n")
 with open(os.path.join(OUT, "favicon.svg"), "w") as f: f.write(logo_svg(rx=10) + "\n")
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
