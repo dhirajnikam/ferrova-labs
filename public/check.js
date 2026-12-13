@@ -109,8 +109,17 @@ if (root) {
       const href = mailHref();
       if (!navigator.webdriver) location.href = href;
       const said = root.querySelector(".ck-mail");
-      said.innerHTML = `Your email app should open with your result written out. Nothing reaches us until you send it. No email app? Write to <a href="mailto:${esc(mailTo)}">${esc(mailTo)}</a>.`;
+      // Webmail users get no email app: the copy button carries the whole result, so it is never lost.
+      said.innerHTML = `<span>Your email app should open with your result written out. Nothing reaches us until you send it.</span>
+        <span class="ck-mail-more"><button type="button" class="btn btn-line ck-copy">Copy my result</button><span class="ck-copied">No email app? Copy it and send it to <a href="mailto:${esc(mailTo)}">${esc(mailTo)}</a>.</span></span>`;
       said.dataset.href = href;
+      said.querySelector(".ck-copy").addEventListener("click", async e => {
+        const note = said.querySelector(".ck-copied");
+        try { await navigator.clipboard.writeText(`To: ${mailTo}\n\n${summary(state.area, state.answers)}\n\nName:\nCompany:\n`); e.target.textContent = "Copied"; note.textContent = `Paste it into an email to ${mailTo}.`; }
+        catch { note.textContent = `Copy did not work here. Write to ${mailTo}.`; }
+      });
+      // The answer shows wherever the click came from (the phone bar sits sections away), on the smallest screens too.
+      said.scrollIntoView({ block: "center", behavior: "instant" });
     }
     else if (act === "send") {
       const form = document.getElementById("contact-form");

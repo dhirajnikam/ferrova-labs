@@ -13,27 +13,33 @@ export const QUESTIONS = [
   { id: "data", q: "Where does the data for this work live today?",
     a: ["Paper, scans and inboxes", "Spreadsheets passed around", "In a system such as an ERP or CRM", "Clean, in one warehouse we query"],
     next: "Your data sits in a system but not in one place. Joining it into a warehouse is what lets a pilot become a product.",
-    gap: "Your data is scattered. Gathering it into one place takes the first weeks of any pilot, so plan for that time." },
+    // One line per weak answer (0, 1), so a gap never says something the visitor did not answer.
+    gap: ["Your data is on paper, in scans and inboxes. Turning it into usable records takes the first weeks of any pilot, so plan for that time.", "Your data is in spreadsheets passed around. Gathering it into one place takes the first weeks of a pilot, so plan for that time."] },
   { id: "process", q: "How clearly is the workflow defined?",
     a: ["It changes from person to person", "Everyone knows it, nobody wrote it down", "It is documented", "It is documented and measured"],
     next: "The workflow is written down but not measured. Timing a sample of today’s cases gives the pilot its baseline.",
-    gap: "The workflow is not written down. AI copies a process, so we would map it with the people who do it before building." },
+    // One line per weak answer (0, 1), so a gap never says something the visitor did not answer.
+    gap: ["The workflow changes from person to person. AI copies a process, so we would agree one version with the people who do it before building.", "Everyone knows the workflow but nobody wrote it down. AI copies a process, so we would write it down with the people who do it before building."] },
   { id: "metric", q: "Do you know the number this should move?",
     a: ["Not yet", "A rough idea", "A metric we track", "A metric with a baseline and a target"],
     next: "You track the metric but have no target. Agreeing the number a pilot must reach makes the go or no-go call easy.",
-    gap: "There is no agreed number yet. Without one nobody can say the pilot worked, so we would agree it and measure today’s baseline first." },
+    // One line per weak answer (0, 1), so a gap never says something the visitor did not answer.
+    gap: ["There is no agreed number yet. Without one nobody can say the pilot worked, so we would agree it and measure today’s baseline first.", "You have a rough idea of the number. We would agree the exact one and measure today’s baseline in the first week."] },
   { id: "owner", q: "Who would own the result inside your company?",
     a: ["No one yet", "Someone, part-time", "A named owner", "A named owner with a budget"],
     next: "There is an owner but no budget yet. Setting aside the cost to scale avoids a stall after a good pilot.",
-    gap: "Nobody owns it yet. Pilots without an owner stall after the demo, so name one person who decides go or no-go." },
+    // One line per weak answer (0, 1), so a gap never says something the visitor did not answer.
+    gap: ["Nobody owns it yet. Pilots without an owner stall after the demo, so name one person who decides go or no-go.", "The owner is part-time. Pilots stall when nobody has the time to decide, so give them the hours to call go or no-go."] },
   { id: "rules", q: "What rules do you have for data and AI?",
     a: ["None", "Informal habits", "A written policy", "A policy, mapped to the DPDP Act and reviewed"],
     next: "There is a written policy. Mapping it to the DPDP Act before personal data moves keeps the pilot clear of trouble.",
-    gap: "Data rules are informal. Personal data in a pilot falls under the DPDP Act, so we would map what data is used and who sees it before it moves." },
+    // One line per weak answer (0, 1), so a gap never says something the visitor did not answer.
+    gap: ["There are no data rules yet. Personal data in a pilot falls under the DPDP Act, so we would map what data is used and who sees it before it moves.", "Data rules are informal. Personal data in a pilot falls under the DPDP Act, so we would map what data is used and who sees it before it moves."] },
   { id: "tech", q: "How do you run software today?",
     a: ["Off-the-shelf tools, no IT team", "A small IT team or one vendor", "Our own engineers", "Our own engineers, on the cloud, with automated releases"],
     next: "You have engineers but no automated releases. A release pipeline keeps the system safe to change after handover.",
-    gap: "There is little in-house engineering. We would plan the handover and support from day one, so the system keeps running after we leave." },
+    // One line per weak answer (0, 1), so a gap never says something the visitor did not answer.
+    gap: ["There is no IT team in-house. We would plan the handover and support from day one, so the system keeps running after we leave.", "A small IT team or one vendor runs your software. We would plan the handover and support with them from day one, so the system keeps running after we leave."] },
 ];
 
 export const MAX_POINTS = QUESTIONS.length * 3;
@@ -77,7 +83,7 @@ export function result(area, answers) {
   if (s === null) return null;
   // No number to move or no owner means nobody can call the pilot a success, whatever the total: start before the pilot.
   const b = answers.metric === 0 || answers.owner === 0 ? "foundations" : band(s);
-  const gaps = QUESTIONS.filter(({ id }) => answers[id] <= 1).map(({ id, gap }) => ({ id, text: gap }));
+  const gaps = QUESTIONS.filter(({ id }) => answers[id] <= 1).map(({ id, gap }) => ({ id, text: gap[answers[id]] }));
   // With no weak spots, the answers worth 2 say what would lift the score, so a middle score never goes unexplained.
   const next = gaps.length ? [] : QUESTIONS.filter(({ id }) => answers[id] === 2).map(({ id, next }) => ({ id, text: next }));
   const weakRules = answers.rules <= 1;

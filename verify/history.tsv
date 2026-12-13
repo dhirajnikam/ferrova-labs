@@ -272,3 +272,53 @@ ts	id	event	commit	hash	note	result
 2026-12-09T09:24:02Z	static-send	run	2cd516a	effeca94404a36f5	exit 0, 2.5 s	holds
 2026-12-09T09:24:04Z	bad-url-404	run	2cd516a	0cc99f517edf7548	exit 0, 0.3 s	holds
 2026-12-09T09:24:04Z	no-target-no-pilot	run	2cd516a	ec34495de357f9c8	exit 0, 0.3 s	holds
+2026-12-13T04:11:40Z	score-pre	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:11:40Z	score-post	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:11:40Z	score-mono	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:11:41Z	start-valid	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:11:41Z	summary-post	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:11:41Z	hand-cases	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:11:41Z	check-live	run	0110a89	e6e571dff84bf339	exit 0, 3 s	holds
+2026-12-13T04:11:44Z	check-handoff	run	0110a89	e6e571dff84bf339	exit 0, 1.1 s	holds
+2026-12-13T04:11:46Z	pilot-prefill	run	0110a89	ea105bfeac8e707a	exit 0, 1 s	holds
+2026-12-13T04:11:47Z	result-explains	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:11:47Z	band-honest	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:11:47Z	static-send	run	0110a89	ea105bfeac8e707a	exit 0, 1.5 s	holds
+2026-12-13T04:11:49Z	bad-url-404	run	0110a89	0cc99f517edf7548	exit 0, 0.3 s	holds
+2026-12-13T04:11:49Z	no-target-no-pilot	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:11:53Z	score-pre	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:11:54Z	score-post	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:11:54Z	score-mono	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:11:54Z	start-valid	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:11:54Z	summary-post	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:11:55Z	hand-cases	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:11:55Z	check-live	run	0110a89	e6e571dff84bf339	exit 0, 3 s	holds
+2026-12-13T04:11:58Z	check-handoff	run	0110a89	e6e571dff84bf339	exit 0, 1.2 s	holds
+2026-12-13T04:11:59Z	pilot-prefill	run	0110a89	ea105bfeac8e707a	exit 0, 1.1 s	holds
+2026-12-13T04:12:00Z	result-explains	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:12:01Z	band-honest	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:12:01Z	static-send	run	0110a89	ea105bfeac8e707a	exit 0, 1.5 s	holds
+2026-12-13T04:12:02Z	bad-url-404	run	0110a89	0cc99f517edf7548	exit 0, 0.3 s	holds
+2026-12-13T04:12:03Z	no-target-no-pilot	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:12:17Z	result-explains	sync	0110a89	aa0ad1bbcbab91b1	read the change in public/readiness.js: gap text is now per answer (gap[answers[id]]); scoring, bands and gap ids unchanged; check passes	holds
+2026-12-13T04:12:17Z	band-honest	sync	0110a89	aa0ad1bbcbab91b1	read the change in public/readiness.js: gap text is now per answer (gap[answers[id]]); scoring, bands and gap ids unchanged; check passes	holds
+2026-12-13T04:12:18Z	no-target-no-pilot	sync	0110a89	aa0ad1bbcbab91b1	read the change in public/readiness.js: gap text is now per answer (gap[answers[id]]); scoring, bands and gap ids unchanged; check passes	holds
+2026-12-13T04:12:18Z	check-handoff	amend	0110a89	e6e571dff84bf339	was {"property":"Send this to an engineer sets the form's service to the first step, engagement to the result's engagement (project for foundations, else pilot) and the message to the summary, and focuses the name field","covers":"public/check.js","command":"node --test --test-name-pattern 'Send this to an engineer' tests/site.test.mjs","level":"sampled"} evidence: owner turned the contact form off on 2026-12-13; the hand-off is now the check's email, with copy fallback	unchecked
+2026-12-13T04:12:18Z	pilot-prefill	amend	0110a89	ea105bfeac8e707a	was {"property":"A starter pilot button sets its service and engagement (project for the sprint and governance check, else pilot), names the pilot in an empty message, adds 'Also interested in' over other text, and clears the attached note","covers":"public/site.js","command":"node --test --test-name-pattern 'starter pilot' tests/site.test.mjs","level":"sampled"} evidence: contact form off on 2026-12-13; each pilot and service button is now its own email	unchecked
+2026-12-13T04:12:18Z	static-send	retire	0110a89		the contact form is off since 2026-12-13 (CONTACT_FORM = False); re-add with the form, its test still exists and skips	retired
+2026-12-13T04:12:18Z	gap-per-answer	add	0110a89	aa0ad1bbcbab91b1	Each weak answer (0 or 1) gets its own gap line; 'Nobody owns' and 'no agreed number' appear only for the lowest answer	unchecked
+2026-12-13T04:12:23Z	gap-per-answer	run	0110a89	aa0ad1bbcbab91b1	exit 0, 0.3 s	holds
+2026-12-13T04:12:23Z	check-handoff	run	0110a89	e6e571dff84bf339	exit 0, 1.7 s	holds
+2026-12-13T04:12:25Z	pilot-prefill	run	0110a89	ea105bfeac8e707a	exit 0, 1.5 s	holds
+2026-12-13T04:12:29Z	gap-per-answer	mutate	0110a89	aa0ad1bbcbab91b1	killed 1, survived 5, invalid 0. 6 planted of 262 possible, seed 1. Report in verify/mutation/gap-per-answer.txt	killed 1 of 6
+2026-12-13T04:12:42Z	check-handoff	run	0110a89	e6e571dff84bf339	exit 0, 1.6 s	holds
+2026-12-13T04:12:44Z	pilot-prefill	run	0110a89	ea105bfeac8e707a	exit 0, 1.5 s	holds
+2026-12-13T04:13:02Z	check-handoff	run	0110a89	e6e571dff84bf339	exit 0, 1.9 s	holds
+2026-12-13T04:13:04Z	pilot-prefill	run	0110a89	ea105bfeac8e707a	exit 0, 1.6 s	holds
+2026-12-13T04:13:11Z	score-pre	sync	0110a89	aa0ad1bbcbab91b1	read the 2026-12-13 change: readiness.js gap text per answer, check.js email path and copy fallback; scores, bands and the check flow unchanged; check passes	holds
+2026-12-13T04:13:11Z	score-post	sync	0110a89	aa0ad1bbcbab91b1	read the 2026-12-13 change: readiness.js gap text per answer, check.js email path and copy fallback; scores, bands and the check flow unchanged; check passes	holds
+2026-12-13T04:13:11Z	score-mono	sync	0110a89	aa0ad1bbcbab91b1	read the 2026-12-13 change: readiness.js gap text per answer, check.js email path and copy fallback; scores, bands and the check flow unchanged; check passes	holds
+2026-12-13T04:13:11Z	start-valid	sync	0110a89	aa0ad1bbcbab91b1	read the 2026-12-13 change: readiness.js gap text per answer, check.js email path and copy fallback; scores, bands and the check flow unchanged; check passes	holds
+2026-12-13T04:13:11Z	summary-post	sync	0110a89	aa0ad1bbcbab91b1	read the 2026-12-13 change: readiness.js gap text per answer, check.js email path and copy fallback; scores, bands and the check flow unchanged; check passes	holds
+2026-12-13T04:13:12Z	hand-cases	sync	0110a89	aa0ad1bbcbab91b1	read the 2026-12-13 change: readiness.js gap text per answer, check.js email path and copy fallback; scores, bands and the check flow unchanged; check passes	holds
+2026-12-13T04:13:12Z	check-live	sync	0110a89	e6e571dff84bf339	read the 2026-12-13 change: readiness.js gap text per answer, check.js email path and copy fallback; scores, bands and the check flow unchanged; check passes	holds

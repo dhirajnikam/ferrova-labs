@@ -1,12 +1,11 @@
-# made by 100x verify mutate
-# command: node --test --test-name-pattern 'starter pilot' tests/site.test.mjs
-# defect: public/site.js:31 word: "engagement" becomes "year"
+# typed by hand
+# command: node --test --test-name-pattern 'every contact button is its own email' tests/site.test.mjs
+# defect: public/index.html: the Forecasting pilot button's subject changed to Project enquiry
 # exit: 1
-# digest: 31d173dec28cf652
-FAIL  pilot-prefill. a planted defect made the check fail at public/site.js:31: word: "engagement" becomes "year" (exit 1)
+FAIL  pilot-prefill. a seeded defect made the check fail: the pilot button no longer names its pilot (exit 1)
 ▶ in the browser
-  ✖ every starter pilot's button prefills its service (1039.632875ms)
-✖ in the browser (2635.293291ms)
+  ✖ with the form off, every contact button is its own email naming the pilot, service or ask it carries (17.614375ms)
+✖ in the browser (843.789583ms)
 ℹ tests 1
 ℹ suites 1
 ℹ pass 0
@@ -14,27 +13,28 @@ FAIL  pilot-prefill. a planted defect made the check fail at public/site.js:31: 
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2786.960208
+ℹ duration_ms 991.110292
 
 ✖ failing tests:
 
-test at tests/site.test.mjs:402:3
-✖ every starter pilot's button prefills its service (1039.632875ms)
+test at tests/site.test.mjs:573:3
+✖ with the form off, every contact button is its own email naming the pilot, service or ask it carries (17.614375ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
   + actual - expected
   
-  + ''
-  - 'We would like to scope the Document AI pilot.'
+  + 'Project enquiry'
+  - 'Forecasting pilot'
   
-      at TestContext.<anonymous> (file://<project>/tests/site.test.mjs:406:12)
+      at TestContext.<anonymous> (file:///Users/dhirajnikam/Desktop/company_website/tests/site.test.mjs:584:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.run (node:internal/test_runner/test:1409:7)
-      at async Promise.all (index 19)
+      at async Promise.all (index 30)
       at async Suite.run (node:internal/test_runner/test:1905:7)
       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
     generatedMessage: true,
     code: 'ERR_ASSERTION',
-    actual: '',
-    expected: 'We would like to scope the Document AI pilot.',
+    actual: 'Project enquiry',
+    expected: 'Forecasting pilot',
     operator: 'strictEqual',
     diff: 'simple'
   }

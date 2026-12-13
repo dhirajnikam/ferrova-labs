@@ -603,6 +603,9 @@ p { margin: 0; }
 .contact .mail-card h3 { font: 300 32px/1.1 var(--serif); letter-spacing: -0.02em; color: var(--ink); }
 .mail-card p { margin: 0; }
 .mail-card .btn { justify-self: start; max-width: 100%; overflow-wrap: anywhere; }
-.mail-card small { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.mail-card small { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.mail-card small a { display: inline-flex; align-items: center; min-height: 44px; flex-basis: 100%; }
 .ck-mail:empty { display: none; }
-.ck-mail { margin-top: 16px; font-size: 15px; text-align: right; }
+.ck-mail { display: grid; gap: 12px; margin-top: 16px; font-size: 15px; }
+.ck-mail-more { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ck-mail-more .btn { min-height: 44px; }

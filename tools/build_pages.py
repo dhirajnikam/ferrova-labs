@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """One-off generator for the Samadhan AI static pages (output: public/*.html)."""
+import urllib.parse
 import sys, os, re, json
 OUT = sys.argv[1]
 
@@ -65,12 +66,13 @@ CTA = "Get a pilot proposal"
 LOGO = "trace"
 LOGOS = ("trace", "joined", "bindu")
 INK_HEX, IVORY_HEX, SAFFRON_HEX = "#1A1F4B", "#F7F1E6", "#F28C1E"
-def logo_paths(name=LOGO, top=IVORY_HEX, bottom=SAFFRON_HEX):
+def logo_paths(name=LOGO, top=IVORY_HEX, bottom=SAFFRON_HEX, small=False):
     """The mark's strokes on a 48-unit grid, without the tile."""
     if name == "trace":
+        # At favicon size the ring's hole closes into a smudge, so there the ring is a solid end cap.
+        ring = f'<circle cx="35.5" cy="11" r="4.6" fill="{top}"/>' if small else f'<circle cx="35.5" cy="11" r="3.6" fill="none" stroke="{top}" stroke-width="3"/>'
         return (f'<path d="M31.5 11H17.5L13 15.5V19.5L17.5 24H30.5L35 28.5V32.5L30.5 37H18" fill="none" stroke="{top}" stroke-width="5" stroke-linejoin="round"/>'
-                f'<circle cx="35.5" cy="11" r="3.6" fill="none" stroke="{top}" stroke-width="3"/>'
-                f'<circle cx="13.5" cy="37" r="5" fill="{bottom}"/>')
+                + ring + f'<circle cx="13.5" cy="37" r="5" fill="{bottom}"/>')
     if name == "joined":
         return (f'<path d="M36 10H18a7 7 0 0 0 0 14h5.4" fill="none" stroke="{top}" stroke-width="7.5"/>'
                 f'<path d="M24.6 24h5.4a7 7 0 0 1 0 14H12" fill="none" stroke="{bottom}" stroke-width="7.5"/>')
@@ -286,8 +288,29 @@ def page(file, title, desc, body, home=True):
 {'<script type="module" src="check.js"></script>' if home else ""}
 </body>
 </html>"""
+    if home and not CONTACT_FORM: html = mail_links(html)
     with open(os.path.join(OUT, file), "w") as f:
         f.write(html)
+
+# With the form off, every button that would have prefilled the form becomes its own email, written for what was clicked,
+# so the visitor never travels the page to a blank one. Plain text links to #contact (footer "Contact") still jump there.
+ENGAGE_SUBJECT = {"pilot": "Pilot proposal", "project": "Project enquiry", "team": "Dedicated team enquiry"}
+def mail_href(attrs):
+    get = lambda k: (re.search(f'data-{k}="([^"]*)"', attrs) or [None, None])[1]
+    pilot, service, ask, eng = get("pilot"), get("service"), get("ask"), get("engagement")
+    if pilot: subject, line = pilot, f"We would like to scope the {pilot}."
+    elif ask: subject, line = "Security questions", ask
+    elif service in SERVICE_NAMES: subject, line = f"{SERVICE_NAMES[service]}: pilot proposal", f"We would like a pilot proposal for {SERVICE_NAMES[service]}."
+    else: subject = ENGAGE_SUBJECT.get(eng, "Pilot proposal"); line = f"We would like to talk about a {subject.split()[0].lower()}{' team' if eng == 'team' else ''}."
+    body = f"{line}\n\n{'' if ask else 'What we would like AI to improve:' + chr(10) + chr(10)}Name:\nCompany:\n"
+    q = lambda t: urllib.parse.quote(t, safe="")
+    return f"mailto:{CONTACT_EMAIL}?subject={q(subject)}&amp;body={q(body)}"
+def mail_links(html):
+    def sub(m):
+        tag = m.group(0)
+        if "class=" not in tag: return tag
+        return tag.replace('href="#contact"', f'href="{mail_href(tag)}" data-mail')
+    return re.sub(r'<a [^>]*href="#contact"[^>]*>', sub, html)
 
 def kicker(n, text): return f'<p class="kicker"><span>{n}</span>{text}</p>'
 def to_contact(label, service="", engagement="pilot", cls="link"):
@@ -497,7 +520,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
     <div class="sec-head">
       {kicker("08", "Security")}
       <h2 id="security-title">Your cloud, <em>your rules.</em></h2>
-      <p class="lede">Where your data lives and who decides how it is handled. The rest is agreed in writing with your security team.</p>
+      <p class="lede">{"What we do on every engagement." if PROMISES_CONFIRMED else "Where your data lives and who decides how it is handled."} Anything else is agreed in writing with your security team.</p>
       <a class="btn btn-line sec-ask" href="#contact" data-engagement="unsure" data-ask="Please send your answers to our security questionnaire.">Ask for our security answers</a>
     </div>
     <div class="secs">{"".join(f'<div>{ico(i)}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in SECURITY)}</div>
@@ -581,7 +604,7 @@ def concept(name):
             f'<a class="link" href="logo-{name}.svg" download>Download SVG {ico("arrow", "ico ico-sm")}</a></article>')
 def lockup(cls, top, bottom, tile):
     return (f'<div class="block {cls}"><span class="brand">{logo_svg(top=top, bottom=bottom, tile=tile).replace("<svg xmlns", "<svg class=\"mark\" aria-hidden=\"true\" xmlns")}{WORDMARK}</span></div>')
-SWATCHES = [("Indigo ink", INK_HEX, "Text, the tile, dark sections"), ("Ivory paper", IVORY_HEX, "Page background, the top piece"), ("Saffron", SAFFRON_HEX, "The one accent: the bottom piece, buttons"), ("Deep saffron", "#A84B00", "Saffron for text on ivory (4.5:1)"), ("Night", "#141838", "Footer and dark panels"), ("Leaf", "#0F5A1C", "Status only: ticks, done, success. Never decoration")]
+SWATCHES = [("Indigo ink", INK_HEX, "Text, the tile, dark sections"), ("Ivory paper", IVORY_HEX, "Page background, the trace and ring"), ("Saffron", SAFFRON_HEX, "The one accent: the dot, buttons"), ("Deep saffron", "#A84B00", "Saffron for text on ivory (4.5:1)"), ("Night", "#141838", "Footer and dark panels"), ("Leaf", "#0F5A1C", "Status only: ticks, done, success. Never decoration")]
 PRIVACY_CONTACT = ("It asks for your name, work email and company, the kind of help you need and a message. " + ("It is sent to our form service and read by our team, only to reply to you." if FORM_ENDPOINT else "On this site it opens your own email app with the request written out, so it reaches us only if you press send there, and we read it only to reply to you.")) if CONTACT_FORM else "When you email us, we read it only to reply to you. You choose what to write."
 page("privacy.html", f"Privacy: {BRAND} AI", f"What the {BRAND} AI website collects and how to reach us about it.",
 f"""<section class="hero brand-hero" aria-labelledby="page-title">
@@ -593,7 +616,7 @@ f"""<section class="hero brand-hero" aria-labelledby="page-title">
     <h2>The readiness check</h2>
     <p>It runs in your browser. Your answers are not sent anywhere unless you choose {"Send this to an engineer, which copies them into the contact form" if CONTACT_FORM else "Email this to an engineer, which opens your own email app with them written out, so they reach us only if you press send there"}.</p>
     <h2>What else loads</h2>
-    <p>The fonts, images and scripts come from this site. There are no analytics, advertising or tracking scripts, and no cookies.</p>
+    <p>The fonts, images and scripts come from this site. There are no analytics, advertising or tracking scripts, and no cookies. The site is hosted on GitHub Pages, which keeps its own access logs.</p>
     <h2>Your data, your call</h2>
     <p>To see, correct or delete what you sent us, write to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
   </div>
@@ -603,7 +626,7 @@ page("brand.html", f"Brand: {BRAND} AI", f"The {BRAND} AI logo, colours and how 
 f"""<section class="hero brand-hero" aria-labelledby="page-title">
   <div class="wrap">
     <p class="eyebrow">Brand</p>
-    <h1 id="page-title">The mark, <em>put together.</em></h1>
+    <h1 id="page-title">From problem <em>to solved.</em></h1>
     <p class="lede">The {BRAND} AI logo, the colours around it and the few rules that keep it looking the same everywhere.</p>
     <div class="bconcepts">{"".join(concept(n) for n in (LOGO, *[x for x in LOGOS if x != LOGO]))}</div>
   </div>
@@ -620,7 +643,7 @@ f"""<section class="hero brand-hero" aria-labelledby="page-title">
       <li><b>Clear space</b>Keep a quarter of the tile’s width empty on every side.</li>
       <li><b>Smallest size</b>16 px on screen, 6 mm in print. Below that, use the name alone.</li>
       <li><b>One colour</b>Ivory on indigo, or indigo on ivory, when saffron cannot print.</li>
-      <li><b>Never</b>Stretch it, recolour the pieces, add shadows or put it on a busy photo.</li>
+      <li><b>Never</b>Stretch it, recolour the ring, trace or dot, add shadows or put it on a busy photo.</li>
     </ul>
     <div class="sizes" aria-label="The mark at 64, 32 and 16 pixels">{"".join(f'<span>{logo_svg(size=px)}<small>{px} px</small></span>' for px in (64, 32, 16))}</div>
   </div>
@@ -636,7 +659,7 @@ f"""<section class="hero brand-hero" aria-labelledby="page-title">
 # Icon sources follow the logo switch, so tools/make_icons.sh renders whichever mark is in use.
 for name in LOGOS:
     with open(os.path.join(OUT, f"logo-{name}.svg"), "w") as f: f.write(logo_svg(name) + "\n")
-with open(os.path.join(OUT, "favicon.svg"), "w") as f: f.write(logo_svg(rx=10) + "\n")
+with open(os.path.join(OUT, "favicon.svg"), "w") as f: f.write(logo_svg(rx=10, small=True) + "\n")
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(TOOLS_DIR, "icon.svg"), "w") as f: f.write(logo_svg(rx=0) + "\n")
 og_path = os.path.join(TOOLS_DIR, "og.svg")

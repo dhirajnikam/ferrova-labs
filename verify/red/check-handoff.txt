@@ -1,12 +1,11 @@
-# made by 100x verify mutate
-# command: node --test --test-name-pattern 'Send this to an engineer' tests/site.test.mjs
-# defect: public/check.js:4 word: "check-app" becomes "legend"
+# typed by hand
+# command: node --test --test-name-pattern 'with the form off, the contact section' tests/site.test.mjs
+# defect: public/check.js: the scrollIntoView after Email this to an engineer removed
 # exit: 1
-# digest: 9223dcde3cec1d29
-FAIL  check-handoff. a planted defect made the check fail at public/check.js:4: word: "check-app" becomes "legend" (exit 1)
+FAIL  check-handoff. a seeded defect made the check fail: status off screen at 320x568 (exit 1)
 ▶ in the browser
-  ✖ readiness check: Send this to an engineer fills the service, pilot and message in the form (955.753959ms)
-✖ in the browser (2242.683083ms)
+  ✖ with the form off, the contact section is an email card and the check emails its result without opening a mail app here (548.476417ms)
+✖ in the browser (1416.960542ms)
 ℹ tests 1
 ℹ suites 1
 ℹ pass 0
@@ -14,17 +13,22 @@ FAIL  check-handoff. a planted defect made the check fail at public/check.js:4: 
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2403.238833
+ℹ duration_ms 1567.747583
 
 ✖ failing tests:
 
-test at tests/site.test.mjs:390:3
-✖ readiness check: Send this to an engineer fills the service, pilot and message in the form (955.753959ms)
-  Error: TypeError: Cannot read properties of undefined (reading 'click')
-      at <anonymous>:1:49
-      at Object.js (file://<project>/tests/browser.mjs:42:44)
-      at async TestContext.<anonymous> (file://<project>/tests/site.test.mjs:393:44)
+test at tests/site.test.mjs:547:3
+✖ with the form off, the contact section is an email card and the check emails its result without opening a mail app here (548.476417ms)
+  AssertionError [ERR_ASSERTION]: status on screen at 320x568: 2501.453125,2689.453125
+      at TestContext.<anonymous> (file:///Users/dhirajnikam/Desktop/company_website/tests/site.test.mjs:566:14)
       at async Test.run (node:internal/test_runner/test:1409:7)
-      at async Promise.all (index 18)
+      at async Promise.all (index 29)
       at async Suite.run (node:internal/test_runner/test:1905:7)
-      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

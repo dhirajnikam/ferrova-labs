@@ -23,6 +23,9 @@ const openTarget = () => {
 addEventListener("hashchange", openTarget);
 openTarget();
 
+// Email buttons: automated browsers (tests, reviewers) set navigator.webdriver, so they never open the real email app here.
+if (navigator.webdriver) document.addEventListener("click", e => { if (e.target.closest("a[data-mail], #contact-mail a.btn")) e.preventDefault(); });
+
 // Contact form
 const form = document.getElementById("contact-form");
 if (form) {

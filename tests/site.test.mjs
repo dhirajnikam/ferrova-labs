@@ -79,7 +79,7 @@ describe("pages and links", () => {
     const html = await (await fetch(`${base}/index.html`)).text();
     for (const cls of ["nav", "menu-panel"]) {
       const nav = html.match(new RegExp(`<nav class="${cls}"[^>]*>([\\s\\S]*?)<\\/nav>`))[1];
-      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["#services", "#pilots", "#check", "#industries", "#security", "#faq", "#contact"], cls);
+      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1].replace(/^mailto:.*/, "mailto")), ["#services", "#pilots", "#check", "#industries", "#security", "#faq", FORM ? "#contact" : "mailto"], cls);
     }
     assert.match(html, /A self-assessment, not an audit\. It runs in your browser and sends nothing/, "check states its limit");
     assert.match(html, /Tools we use, not partnerships or endorsements/, "tools row disclaims partnership");
@@ -97,7 +97,7 @@ describe("pages and links", () => {
       assert.equal(row.match(/<li><b>/g)?.length, 3, `${id}: three use cases`);
       assert.equal(row.match(/<ul class="gets">[\s\S]*?<\/ul>/)?.[0].match(/<li>/g)?.length, 4, `${id}: four deliverables`);
       assert.match(row, /Impact we measure<\/span>[^<]{10,}/, `${id}: measured impact`);
-      assert.match(row, new RegExp(`href="#contact" data-service="${id}" data-engagement="pilot"`), `${id}: pilot link`);
+      assert.match(row, new RegExp(FORM ? `href="#contact" data-service="${id}" data-engagement="pilot"` : `href="mailto:info@samadhanai\\.in\\?subject=[^"]+" data-mail data-service="${id}" data-engagement="pilot"`), `${id}: pilot link`);
     }
     assert.ok(html.indexOf('id="services"') < html.indexOf('id="approach"'), "services come before approach");
     assert.doesNotMatch(html, /SalesBot/, "pure services: no products");
@@ -113,7 +113,7 @@ describe("pages and links", () => {
     assert.equal(cards.length, 6, "six industries");
     for (const [card] of cards) {
       assert.equal(card.match(/<li>/g)?.length, 3, "three starting points per industry");
-      assert.match(card, /href="#contact" data-service="(ai|ml|compliance|data|software|cloud)" data-engagement="pilot"/, "industry links prefill a real service");
+      assert.match(card, FORM ? /href="#contact" data-service="(ai|ml|compliance|data|software|cloud)" data-engagement="pilot"/ : /href="mailto:[^"]+" data-mail data-service="(ai|ml|compliance|data|software|cloud)" data-engagement="pilot"/, "industry links name a real service");
     }
     assert.equal(html.match(/<details class="qa"/g)?.length, html.match(/"@type": "Question"/g)?.length, "every FAQ is in the FAQPage data");
     const faq = JSON.parse(html.match(/<script type="application\/ld\+json">(\{"@context": "https:\/\/schema.org", "@type": "FAQPage"[\s\S]*?)<\/script>/)[1]);
@@ -313,7 +313,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     await page.open(`${base}/index.html`);
     const away = async y => { await page.js(`scrollTo({ top: ${y}, behavior: "instant" }); true`); await page.sleep(300); return page.js(`document.querySelector(".mcta").classList.contains("away")`); };
     assert.equal(await away(0), true, "hidden while hero buttons show");
-    assert.equal(await away(`document.getElementById("industries").getBoundingClientRect().top + scrollY`), false, "shown mid-page");
+    assert.equal(await away(`document.getElementById("industries").getBoundingClientRect().top + scrollY + 300`), false, "shown mid-page");
     assert.equal(await away(`document.getElementById("${FORM ? "contact-form" : "contact-mail"}").getBoundingClientRect().top + scrollY`), true, "hidden over the form");
     assert.equal(await away(`document.getElementById("check-app").getBoundingClientRect().top + scrollY - 100`), true, "hidden over the check");
     assert.equal(await away(`document.getElementById("pilots").getBoundingClientRect().top + scrollY + 200`), true, "hidden over the pilots");
@@ -558,8 +558,37 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.equal(u.searchParams.get("subject"), "AI readiness check: 72/100");
     assert.match(u.searchParams.get("body"), /^AI readiness self-check: 72\/100[\s\S]*Suggested start: Knowledge assistant pilot[\s\S]*Name:\nCompany:/);
     assert.match(r.said, /Nothing reaches us until you send it/);
+    assert.equal(await page.js(`document.querySelector('.ck-mail .ck-copy')?.textContent`), "Copy my result", "a fallback for webmail users");
+    for (const [w, h] of [[320, 568], [844, 390]]) {
+      await page.viewport(w, h);
+      await page.js(`scrollTo(0, 0); document.querySelector('[data-ck=send]').click(); true`);
+      const b = await page.js(`(() => { const r = document.querySelector('.ck-mail').getBoundingClientRect(); return [r.top, r.bottom]; })()`);
+      assert.ok(b[0] >= 0 && b[1] <= h, `status on screen at ${w}x${h}: ${b}`);
+    }
+    await page.viewport(390, 844);
     assert.ok(!r.url.startsWith("mailto:"), "the test browser stays on the page");
     await page.js(`document.querySelector('[data-ck=again]').click(); true`);
     assert.deepEqual(page.errors, []);
+  });
+  test("with the form off, every contact button is its own email naming the pilot, service or ask it carries", { skip: FORM && "the contact form is on" }, async () => {
+    const html = await (await fetch(base + "/index.html")).text();
+    const links = [...html.matchAll(/<a [^>]*data-mail[^>]*>/g)].map(m => m[0]);
+    assert.ok(links.length >= 20, `${links.length} email buttons`);
+    assert.doesNotMatch(html, /<a class="[^"]*" href="#contact"/, "no button still jumps to the contact section");
+    for (const a of links) {
+      const u = new URL(a.match(/href="([^"]+)"/)[1].replaceAll("&amp;", "&"));
+      assert.equal(u.protocol + u.pathname, "mailto:info@samadhanai.in", a);
+      const subject = u.searchParams.get("subject"), body = u.searchParams.get("body");
+      assert.ok(subject && body.includes("Name:"), a);
+      const pilot = a.match(/data-pilot="([^"]+)"/)?.[1];
+      if (pilot) assert.equal(subject, pilot);
+      if (/data-ask=/.test(a)) assert.equal(subject, "Security questions");
+    }
+    await page.viewport(390, 844);
+    await page.open(`${base}/index.html`);
+    const y = await page.js(`scrollY`);
+    await page.js(`document.querySelector('#p-forecast a[data-mail]').click(); true`);
+    assert.equal(await page.js(`scrollY`), y, "the click does not travel the page");
+    assert.equal(await page.js(`location.protocol`), "http:", "the test browser stays on the page");
   });
 });

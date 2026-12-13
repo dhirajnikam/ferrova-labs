@@ -121,3 +121,19 @@ test("the band text never points at points below when there are none", () => {
     if (!r.gaps.length && !r.next.length) assert.doesNotMatch(r.text, /below/, JSON.stringify(answers));
   }
 });
+
+test("invariant: a gap line speaks for the answer given: 'Nobody' or 'no agreed number' only for the lowest answer, and every weak answer has its own line", () => {
+  for (const q of QUESTIONS) {
+    assert.equal(q.gap.length, 2, q.id);
+    assert.notEqual(q.gap[0], q.gap[1], q.id);
+  }
+  for (const a of allAnswers()) {
+    for (const g of result("documents", a).gaps) {
+      assert.equal(g.text, QUESTIONS.find(q => q.id === g.id).gap[a[g.id]]);
+      if (/^Nobody owns|no agreed number/.test(g.text)) assert.equal(a[g.id], 0, `${g.id}=${a[g.id]}: ${g.text}`);
+    }
+  }
+  // Round 5's case: a part-time owner and a rough number are named as such.
+  const r = result("documents", { data: 3, process: 3, metric: 1, owner: 1, rules: 0, tech: 0 });
+  assert.deepEqual(r.gaps.map(g => g.text.split(".")[0]), ["You have a rough idea of the number", "The owner is part-time", "There are no data rules yet", "There is no IT team in-house"]);
+});
