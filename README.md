@@ -1,6 +1,6 @@
 # samadhanai.in
 
-The one-page site for Samadhan AI, an AI services agency from India. Static HTML, served by GitHub Pages from `public/`.
+The one-page site for Samadhan AI, an AI engineering company in Pune and Mumbai. Static HTML, served by GitHub Pages from `public/`.
 
 ## Build
 
@@ -17,7 +17,11 @@ Edit content in `tools/build_pages.py`, never in `public/*.html`.
 
 ## Switches in tools/build_pages.py
 
-- `LOGO`: `"trace"` (the S as a circuit trace, open ring to saffron dot, the default), `"joined"` (two pieces put together) or `"bindu"` (S with a saffron dot). Rebuild; the icons follow. All three are on `/brand.html`.
+- `TAGLINE`: `"ambition"` (Your ambition, engineered., the default), `"next"` (Build what’s next, with AI that works.) or `"future"` (Shape the future your data points to.). The hero, meta, structured data, llms.txt and the social card follow.
+- `HERO`: `"light"` (off-white, the default) or `"dark"` (night-blue hero with an indigo and saffron glow).
+- `LOCATIONS`: the cities shown in the hero, contact section, footer, privacy page and structured data. City names only.
+
+- `LOGO`: `"trace"` (the S as a circuit trace, open ring to saffron dot, the default), `"joined"` (two pieces put together) or `"dot"` (S with a saffron dot). Rebuild; the icons follow. All three are on `/brand.html`.
 - `CONTACT_FORM`: `False` (now) shows an "Email an engineer" card instead of the form; every contact button becomes its own pre-filled email and the readiness check emails its result. `True` brings the form and its browser tests back.
 - `PROMISES_CONFIRMED`: `True` (confirmed by the owner on 2026-12-13). `False` keeps client promises off the site (the build prints the current list, eleven lines: reply time, two hero lines, five security lines and three FAQ answers). The build lists them. Set `True` only after checking each against your contracts.
 - `FORM_ENDPOINT`: used only with `CONTACT_FORM = True`. Empty means the form opens the visitor's email app addressed to `CONTACT_EMAIL`. Set a form service URL that accepts JSON POSTs and enquiries arrive directly.

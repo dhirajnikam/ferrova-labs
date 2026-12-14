@@ -17,8 +17,9 @@ if (root) {
   // The phone bar points to the check until a result exists, then to the form.
   const mcta = document.querySelector(".mcta");
   document.addEventListener("contact:sent", () => { inserted = ""; setMcta(false); });
-  mcta?.addEventListener("click", e => { if (mcta.getAttribute("href") === "#contact") { e.preventDefault(); root.querySelector('[data-ck="send"]')?.click(); } });
-  const setMcta = done => { if (!mcta) return; mcta.setAttribute("href", done ? "#contact" : "#check-app"); mcta.firstChild.textContent = done ? (mailTo ? "Email my result " : "Send my result ") : "Check your AI readiness "; };
+  // After a result the bar reopens the check and sends from there, so the answer shows where the visitor can see it.
+  mcta?.addEventListener("click", e => { if (mcta.getAttribute("href") === "#contact") { e.preventDefault(); window.openCheck?.(); root.querySelector('[data-ck="send"]')?.click(); } });
+  const setMcta = done => { if (!mcta) return; mcta.setAttribute("href", done ? "#contact" : "#check"); mcta.firstChild.textContent = done ? (mailTo ? "Email my result " : "Send my result ") : "Check your AI readiness "; };
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // With the contact form off, the build puts the email address here and Send writes the result into an email instead.
   const mailTo = root.dataset.email;
@@ -26,7 +27,6 @@ if (root) {
   const valueOf = s => (s.id === "area" ? state.area : state.answers[s.id]);
 
   function renderStep() {
-    document.querySelectorAll("#ck-areas li").forEach((li, i) => li.classList.toggle("now", i === state.step - 1));
     const s = steps[state.step], n = state.step, total = steps.length, chosen = valueOf(s);
     root.innerHTML = `
       <div class="ck-top"><span class="ck-count">${n === 0 ? "Start" : `Question ${n} of ${total - 1}`}</span>
@@ -41,7 +41,6 @@ if (root) {
   }
 
   function renderResult() {
-    document.querySelectorAll("#ck-areas li").forEach(li => li.classList.remove("now"));
     const r = result(state.area, state.answers);
     const deg = Math.round(r.score * 3.6);
     root.innerHTML = `
@@ -62,7 +61,7 @@ if (root) {
       </div>`;
     root.querySelector(".ck-result").focus({ preventScroll: true });
     setMcta(true);
-    if (root.getBoundingClientRect().top < 80 || root.getBoundingClientRect().top > innerHeight * 0.5) root.scrollIntoView({ block: "start" });
+    root.closest("dialog")?.scrollTo(0, 0);
     // The payoff: the ring fills and the number counts up to the score together, about 0.9 s, skipped for reduced motion.
     const dial = root.querySelector(".ck-dial"), num = dial.querySelector("b");
     if (calm) { dial.style.setProperty("--deg", deg + "deg"); return; }

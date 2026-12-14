@@ -1,11 +1,11 @@
 # Samadhan AI
 
-> Samadhan AI is an AI services agency based in India. The name comes from samadhan (समाधान), Hindi and Marathi for "solution". We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as India's DPDP Act and the EU AI Act. We are based in India and work with clients in India. Every engagement is tied to a business metric agreed at the start.
+> Samadhan AI is an AI engineering company based in Pune and Mumbai, India. We design, build and run AI agents, generative AI and machine learning systems, together with the data engineering, cloud infrastructure and software development they depend on, and we help clients make AI systems ready for regulation such as India's DPDP Act and the EU AI Act. We work with clients across India. Every engagement is tied to a business metric agreed at the start.
 
 Key facts:
 
-- The name: samadhan means a solution in Hindi; in Marathi it also means contentment, the calm when something is properly resolved; its Sanskrit root (sam + ā + dhā) means to put together. Our principles follow from it: problem first, solved means running in production, settled not just shipped.
-
+- Locations: Pune (Maharashtra, India), Mumbai (Maharashtra, India).
+- Tagline: Your ambition, engineered.
 - We sell services (consulting and engineering), not software products or licences.
 - We build AI that works in English and Indian languages, for documents such as GST invoices and KYC records.
 - The recommended first step is a short pilot on one workflow, scored on the client's real data, ending in a go or no-go decision.
@@ -24,9 +24,9 @@ Key facts:
 
 ## How we work
 
-- [Approach](https://samadhanai.in/index.html#approach): three steps. Find: pick one workflow, measure it today and agree the number it has to move. Prove: a working system on real data, scored against that number, ending in go or no-go. Scale: production on solid data and cloud foundations, with impact reported monthly.
-- [Safeguards](https://samadhanai.in/index.html#approach): access controls, logging and hosting chosen with the client's security team; test sets built from real cases to score each pilot; human approvals wherever a mistake would matter.
-- [Foundations](https://samadhanai.in/index.html#foundations): AI is built on software, cloud and data layers, with governance across all of them.
+- [How we work](https://samadhanai.in/index.html#approach): three steps. Find: pick one workflow, measure it today and agree the number it has to move. Prove: a working system on real data, scored against that number, ending in go or no-go. Scale: production on solid data and cloud foundations, with impact reported monthly.
+- [Safeguards](https://samadhanai.in/index.html#security): access controls, logging and hosting chosen with the client's security team; test sets built from real cases to score each pilot; human approvals wherever a mistake would matter.
+- Foundations: AI is built on software, cloud and data layers, with governance across all of them.
 
 ## Industries
 
@@ -48,7 +48,7 @@ Key facts:
 
 ## AI readiness check
 
-- [Readiness check](https://samadhanai.in/index.html#check): six questions in the browser (data, workflow, the number to move, ownership, data rules, engineering) give a score out of 100, the gaps to fix first and a suggested first step. It is a self-assessment, not an audit, and sends nothing unless the visitor chooses to share the result by email.
+- [Readiness check](https://samadhanai.in/index.html#check): opens over the page; six questions in the browser (data, workflow, the number to move, ownership, data rules, engineering) give a score out of 100, the gaps to fix first and a suggested first step. It is a self-assessment, not an audit, and sends nothing unless the visitor chooses to share the result by email.
 
 ## Security
 
@@ -83,7 +83,7 @@ Key facts:
 - [Who owns what you build?](https://samadhanai.in/index.html#faq) You do. The code, models trained on your data, prompts and documentation are handed over to your team at the end of the engagement.
 - [What if the pilot misses the number?](https://samadhanai.in/index.html#faq) Then you get a clear no-go, with the reasons and what would have to change, before you spend on a full build. That is why we start small.
 - [Do you work with startups and smaller teams?](https://samadhanai.in/index.html#faq) Yes. A pilot on one workflow suits a ten-person startup as well as an enterprise team.
-- [Which languages can the AI work in?](https://samadhanai.in/index.html#faq) English, Hindi, Marathi, Tamil and other Indian languages, for chat, documents and search.
+- [Which languages can the AI work in?](https://samadhanai.in/index.html#faq) English and the major Indian languages, for chat, documents and search.
 
 ## Contact
 

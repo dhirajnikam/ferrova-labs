@@ -79,20 +79,22 @@ describe("pages and links", () => {
     const html = await (await fetch(`${base}/index.html`)).text();
     for (const cls of ["nav", "menu-panel"]) {
       const nav = html.match(new RegExp(`<nav class="${cls}"[^>]*>([\\s\\S]*?)<\\/nav>`))[1];
-      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1].replace(/^mailto:.*/, "mailto")), ["#services", "#pilots", "#check", "#industries", "#security", "#faq", FORM ? "#contact" : "mailto"], cls);
+      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1].replace(/^mailto:.*/, "mailto")), ["#services", "#pilots", "#industries", "#approach", "#security", "#faq", FORM ? "#contact" : "mailto"], cls);
     }
     assert.match(html, /A self-assessment, not an audit\. It runs in your browser and sends nothing/, "check states its limit");
     assert.match(html, /Tools we use, not partnerships or endorsements/, "tools row disclaims partnership");
-    for (const id of ["services", "check", "check-app", "pilots", "industries", "foundations", "approach", "engage", "security", "faq", "about", "contact", FORM ? "contact-form" : "contact-mail"]) assert.match(html, new RegExp(`id="${id}"`), id);
+    for (const id of ["services", "check", "check-app", "pilots", "industries", "approach", "engage", "security", "faq", "contact", FORM ? "contact-form" : "contact-mail"]) assert.match(html, new RegExp(`id="${id}"`), id);
+    assert.match(html, /<dialog class="check-dlg" id="check"/, "the readiness check is a dialog");
     const lost = await (await fetch(`${base}/404.html`)).text();
     assert.match(lost, /href="\/index\.html#contact"/, "404 links back into the page");
   });
 
-  test("services lead with impact: six rows, AI first, each with use cases, a preview, a metric and a contact link", async () => {
+  test("services lead with impact: six tabs, AI first, each panel with use cases, deliverables, a metric and a contact link", async () => {
     const html = await (await fetch(`${base}/index.html`)).text();
-    const rows = [...html.matchAll(/<details class="svc" id="([\w-]+)"[^>]*>([\s\S]*?)<\/details>/g)];
+    const svc = html.match(/<div class="tabs svc-tabs"[\s\S]*?<\/section>/)[0];
+    const rows = [...svc.matchAll(/<div class="panel" role="tabpanel" id="([\w-]+)"[^>]*>([\s\S]*?)(?=<div class="panel"|<\/section>)/g)];
     assert.deepEqual(rows.map(m => m[1]), SOLUTIONS);
-    assert.match(rows[0][0], /<details class="svc" id="ai" open>/, "first service starts open");
+    assert.match(svc, /<button type="button" role="tab" id="tab-ai" aria-controls="ai" aria-selected="true">/, "first service selected");
     for (const [, id, row] of rows) {
       assert.equal(row.match(/<li><b>/g)?.length, 3, `${id}: three use cases`);
       assert.equal(row.match(/<ul class="gets">[\s\S]*?<\/ul>/)?.[0].match(/<li>/g)?.length, 4, `${id}: four deliverables`);
@@ -105,10 +107,10 @@ describe("pages and links", () => {
     assert.doesNotMatch(html.replace(/<[^>]*>/g, " "), /\d+\s?%/, "no unproven percentage claims in visible text");
   });
 
-  test("buyers see industries, pilot contents and answers before the form, and the name story sits last", async () => {
+  test("buyers see industries, pilot contents and answers before the contact section", async () => {
     const html = await (await fetch(`${base}/index.html`)).text();
     const at = id => html.indexOf(`id="${id}"`);
-    assert.ok(at("services") < at("industries") && at("engage") < at("faq") && at("faq") < at("about") && at("about") < at("contact"), "section order");
+    assert.ok(at("services") < at("industries") && at("engage") < at("faq") && at("faq") < at("contact"), "section order");
     const cards = [...html.matchAll(/<article class="ind">([\s\S]*?)<\/article>/g)];
     assert.equal(cards.length, 6, "six industries");
     for (const [card] of cards) {
@@ -120,6 +122,51 @@ describe("pages and links", () => {
     assert.ok(faq.mainEntity.length >= 6 && faq.mainEntity.every(q => q.name.endsWith("?") && q.acceptedAnswer.text.length > 40));
     assert.match(html, /class="includes"[\s\S]*?<ul class="gets">(\s*<li>[\s\S]*?<\/li>){6}/, "pilot contents listed");
     assert.match(html, /<ul class="proof"/, "hero trust line");
+  });
+
+  test("no Hindi on the site: no Devanagari, no Hindi name story, no Hindi font", async () => {
+    const files = [...PAGES, "llms.txt", "fonts.css", "site.webmanifest"];
+    for (const f of files) {
+      const t = await (await fetch(`${base}/${f}`)).text();
+      assert.doesNotMatch(t, /[\u0900-\u097F]/, `${f}: Devanagari text`);
+      assert.doesNotMatch(t, /Hindi|samadhan means|means solution|dhā|Tiro Devanagari|lang="hi"/i, `${f}: Hindi left`);
+    }
+    assert.ok(!(await readdir(new URL("../public/fonts/", import.meta.url))).some(f => /Tiro|Devanagari/.test(f)), "Hindi font file removed");
+  });
+
+  test("the tagline inspires: no problem/samadhan slogan, the same line in the hero, meta and structured data", async () => {
+    const html = await (await fetch(`${base}/index.html`)).text();
+    const h1 = html.match(/<h1 id="hero-title">([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, "");
+    assert.doesNotMatch(h1, /problem|samadhan|behind|struggl|fail/i);
+    const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(\{"@context": "https:\/\/schema.org", "@type": "ProfessionalService"[\s\S]*?)<\/script>/)[1]);
+    assert.equal(ld.slogan.replace(/\s+/g, " "), h1.replace(/\s+/g, " ").trim());
+    assert.match(html, new RegExp(`og:image:alt" content="[^"]*${h1.trim().split(" ")[0]}`));
+    for (const p of PAGES) assert.doesNotMatch(await (await fetch(`${base}/${p}`)).text(), /Your problem|Our samadhan|A demo is not a samadhan/i, p);
+  });
+
+  test("Pune and Mumbai are named in the hero, the contact section, the footer, the structured data, privacy and llms.txt", async () => {
+    const html = await (await fetch(`${base}/index.html`)).text();
+    const cities = s => ["Pune", "Mumbai"].every(c => s.includes(c));
+    assert.ok(cities(html.match(/<p class="eyebrow loc">[\s\S]*?<\/p>/)[0]), "hero");
+    assert.ok(cities(html.match(/<ul class="locs"[\s\S]*?<\/ul>/)[0]), "contact");
+    assert.ok(cities(html.match(/<p class="foot-loc">[\s\S]*?<\/p>/)[0]), "footer");
+    const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(\{"@context": "https:\/\/schema.org", "@type": "ProfessionalService"[\s\S]*?)<\/script>/)[1]);
+    assert.deepEqual(ld.address.map(a => a.addressLocality), ["Pune", "Mumbai"]);
+    assert.ok(cities(await (await fetch(`${base}/privacy.html`)).text()), "privacy");
+    assert.ok(cities(await (await fetch(`${base}/llms.txt`)).text()), "llms.txt");
+    assert.doesNotMatch(html, /\+91[\s\d]{8,}|Road|Floor|Tower/, "no invented address or phone");
+  });
+
+  test("nothing honest was lost in the shorter page: every service, pilot, industry, security line and FAQ is still there", async () => {
+    const html = await (await fetch(`${base}/index.html`)).text();
+    assert.equal(html.match(/<article class="pilot" id="p-/g)?.length, 6, "six pilots");
+    assert.equal(html.match(/<article class="ind">/g)?.length, 6, "six industries");
+    assert.equal(html.match(/role="tabpanel" id="(ai|ml|compliance|data|software|cloud)"/g)?.length, 6, "six services");
+    assert.equal(html.match(/<details class="qa"/g)?.length, 8, "eight FAQ answers");
+    assert.equal((html.match(/<div class="secs">([\s\S]*?)<\/div><\/div>\s*<div class="frameworks">/)?.[1].match(/<h3>/g) || []).length, 8, "seven security practices and the questionnaire tile");
+    assert.match(html, /class="model main"[\s\S]*?class="model"[\s\S]*?class="model"/, "three ways to work");
+    assert.match(html, /<li>DPDP Act &amp; Rules 2025<\/li>/, "frameworks row");
+    assert.match(html, /Example run/, "the hero console says it is an example");
   });
 
   test("every image exists, has alt text and a responsive srcset", async () => {
@@ -140,7 +187,7 @@ describe("pages and links", () => {
     assert.match(r.headers.get("content-type"), /text\/plain/);
     const txt = await r.text();
     assert.match(txt, /^# Samadhan AI\n\n> /, "llmstxt.org format: H1 then a summary blockquote");
-    for (const id of [...SOLUTIONS, "approach", "engage", "contact"]) assert.ok(txt.includes(`index.html#${id})`), `llms.txt missing #${id}`);
+    for (const id of [...SOLUTIONS, "approach", "engage", "security", "contact"]) assert.ok(txt.includes(`index.html#${id})`), `llms.txt missing #${id}`);
     assert.doesNotMatch(txt, /most famous|world'?s best|#1|number one|leading|certified/i, "no unverifiable claims");
   });
 
@@ -242,6 +289,11 @@ test("Chrome is available for the browser tests, or SKIP_BROWSER=1 says to skip 
 describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_PATH)" }, () => {
   let page;
   before(async () => { page = await launch(); });
+  const openCheck = async () => {
+    await page.js(`document.querySelector('.hero a[data-open-check]').click(); true`);
+    assert.equal(await page.js(`document.getElementById("check").open`), true, "the hero button opens the check");
+  };
+
   after(async () => { await page?.close(); });
 
   // Phone, large phone, tablet, iPad landscape / small laptop, desktop, large desktop.
@@ -250,11 +302,11 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
       await page.viewport(w, h);
       for (const p of PAGES) {
         await page.open(`${base}/${p}`);
-        const r = await page.js(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, font: document.fonts.check('300 16px "Fraunces"'), h1: !!document.querySelector("h1"),
+        const r = await page.js(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, font: [...document.fonts].some(f => f.family.replace(/"/g, "") === "Hanken Grotesk" && f.status === "loaded"), h1: !!document.querySelector("h1"),
           // text that sits flush against the screen edge (lost page margin)
           edge: [...document.querySelectorAll("main h1, main h2, main h3, main p, main a, main li, footer a, footer p")].filter(el => {
             const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
-            return r.width && r.height && cs.visibility !== "hidden" && el.closest(".hp") === null && el.closest(".pilots") === null && (r.left < 12 || r.right > innerWidth - 12);
+            return r.width && r.height && cs.visibility !== "hidden" && el.closest(".hp") === null && el.closest(".cards, .marquee, .secs, .tabbar") === null && (r.left < 12 || r.right > innerWidth - 12);
           }).slice(0, 3).map(el => el.tagName + ' "' + el.textContent.trim().slice(0, 30) + '"') })`);
         assert.ok(r.sw <= r.iw, `${p} overflows at ${w}px (${r.sw} > ${r.iw})`);
         assert.deepEqual(r.edge, [], `${p} has text touching the screen edge at ${w}px`);
@@ -308,18 +360,26 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.equal(await page.js(`document.querySelector(".menu").open`), false);
   });
 
-  test("on phones the call-to-action bar waits until the hero buttons are passed, hides over the check, pilots and form, and leads to the check until a result exists", async () => {
+  test("on phones the call-to-action bar waits until the hero buttons are passed, hides over the swipe rows and the contact section, and opens the check until a result exists", async () => {
     await page.viewport(390, 844);
     await page.open(`${base}/index.html`);
     const away = async y => { await page.js(`scrollTo({ top: ${y}, behavior: "instant" }); true`); await page.sleep(300); return page.js(`document.querySelector(".mcta").classList.contains("away")`); };
     assert.equal(await away(0), true, "hidden while hero buttons show");
-    assert.equal(await away(`document.getElementById("industries").getBoundingClientRect().top + scrollY + 300`), false, "shown mid-page");
+    assert.equal(await away(`document.getElementById("approach").getBoundingClientRect().top + scrollY + 300`), false, "shown mid-page");
     assert.equal(await away(`document.getElementById("${FORM ? "contact-form" : "contact-mail"}").getBoundingClientRect().top + scrollY`), true, "hidden over the form");
-    assert.equal(await away(`document.getElementById("check-app").getBoundingClientRect().top + scrollY - 100`), true, "hidden over the check");
     assert.equal(await away(`document.getElementById("pilots").getBoundingClientRect().top + scrollY + 200`), true, "hidden over the pilots");
-    assert.equal(await page.js(`document.querySelector(".mcta").getAttribute("href")`), "#check-app", "leads to the check first");
+    await away(`document.getElementById("approach").getBoundingClientRect().top + scrollY + 300`);
+    assert.equal(await page.js(`document.querySelector(".mcta").getAttribute("href")`), "#check", "leads to the check first");
+    await page.js(`document.querySelector(".mcta").click(); true`);
+    assert.equal(await page.js(`document.getElementById("check").open`), true, "the bar opens the check");
     for (const v of [0, 1, 2, 1, 0, 1, 2]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
     assert.deepEqual(await page.js(`[document.querySelector(".mcta").getAttribute("href"), document.querySelector(".mcta").textContent.trim()]`), ["#contact", FORM ? "Send my result" : "Email my result"]);
+    await page.js(`document.getElementById("check").close(); document.querySelector(".mcta").click(); true`);
+    if (!FORM) {
+      assert.equal(await page.js(`document.getElementById("check").open`), true, "Email my result reopens the check");
+      const r = await page.js(`(() => { const b = document.querySelector('.ck-mail').getBoundingClientRect(); return [b.height > 0, b.top >= 0 && b.bottom <= innerHeight]; })()`);
+      assert.deepEqual(r, [true, true], "the emailed result shows on screen");
+    }
     await page.viewport(1440, 900);
     await page.open(`${base}/index.html`);
     assert.equal(await page.js(`getComputedStyle(document.querySelector(".mcta")).display`), "none", "no bar on desktop");
@@ -387,6 +447,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
   test("readiness check: six keyboard answers give the hand-worked score, and the result appears with no extra action after the last Next", async () => {
     await page.viewport(390, 844);
     await page.open(`${base}/index.html`);
+    await openCheck();
     const pick = i => page.js(`(() => { const r = document.querySelectorAll('#check-app input[type=radio]')[${i}]; r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); document.querySelector('[data-ck=next]').click(); return true; })()`);
     assert.equal(await page.js(`document.querySelector('[data-ck=next]').disabled`), true, "Next waits for an answer");
     await pick(3); // area: finding answers in our files
@@ -403,6 +464,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
   test("readiness check: Back keeps earlier answers, and Start again clears them", async () => {
     await page.viewport(1440, 900);
     await page.open(`${base}/index.html`);
+    await openCheck();
     await page.js(`document.querySelectorAll('#check-app input')[1].click(); document.querySelector('[data-ck=next]').click(); document.querySelectorAll('#check-app input')[2].click(); document.querySelector('[data-ck=next]').click(); document.querySelector('[data-ck=back]').click(); true`);
     assert.equal(await page.js(`document.querySelectorAll('#check-app input')[2].checked`), true, "answer kept after Back");
     await page.js(`document.querySelector('[data-ck=back]').click(); true`);
@@ -455,9 +517,15 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
   test("readiness check: the suggested step links to its pilot card", async () => {
     await page.viewport(1440, 900);
     await page.open(`${base}/index.html`);
+    await openCheck();
     for (const v of [0, 0, 1, 1, 1, 1, 1]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
     assert.deepEqual(await page.js(`[document.querySelector('.ck-start b').textContent, document.querySelector('.ck-start a')?.getAttribute('href')]`), ["Data foundations sprint", "#p-foundations"]);
     assert.ok(await page.js(`!!document.querySelector('#p-foundations')`));
+    await page.js(`document.querySelector('.ck-start a').click(); true`);
+    await page.sleep(400);
+    const r = await page.js(`[document.getElementById('check').open, !document.getElementById('pilot-list').hidden, document.querySelector('#p-foundations .pl-more').open, document.getElementById('p-foundations').getBoundingClientRect().top]`);
+    assert.deepEqual(r.slice(0, 3), [false, true, true], "the check closes, the pilots tab shows and the card opens");
+    assert.ok(r[3] >= 0 && r[3] < 900, `the card is on screen (${r[3]})`);
   });
 
   test("static hosting (no form endpoint): submit hands the request to email, says nothing is sent yet, and offers the email again and a copy", { skip: NOFORM }, async () => {
@@ -547,6 +615,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
   test("with the form off, the contact section is an email card and the check emails its result without opening a mail app here", { skip: FORM && "the contact form is on" }, async () => {
     await page.viewport(390, 844);
     await page.open(`${base}/index.html`);
+    await openCheck();
     const card = await page.js(`document.querySelector('#contact-mail a.btn').getAttribute('href')`);
     assert.equal(card, "mailto:info@samadhanai.in?subject=Project%20enquiry");
     for (const v of [3, 3, 2, 2, 2, 1, 3]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
@@ -566,7 +635,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
       await page.viewport(w, h);
       await page.js(`scrollTo(0, 0); document.querySelector('[data-ck=send]').click(); true`);
       const b = await page.js(`(() => { const r = document.querySelector('.ck-mail').getBoundingClientRect(); return [r.top, r.bottom]; })()`);
-      assert.ok(b[0] >= 0 && b[1] <= h, `status on screen at ${w}x${h}: ${b}`);
+      assert.ok(b[0] >= 0 && b[1] <= h && b[1] > b[0], `status on screen at ${w}x${h}: ${b}`);
     }
     await page.viewport(390, 844);
     assert.ok(!r.url.startsWith("mailto:"), "the test browser stays on the page");
@@ -600,6 +669,41 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.ok(bar.top >= 0 && bar.bottom <= 844, `bar on screen: ${bar.top}-${bar.bottom}`);
     const industry = await page.js(`document.querySelector('.ind a[data-mail]').getAttribute('href')`);
     assert.match(decodeURIComponent(industry.replaceAll("&amp;", "&")), /subject=Banking, NBFC & insurance: use case/, "industry buttons name the industry");
+  });
+
+  test("the readiness check dialog closes on Escape and gives focus back to the button that opened it, and #check opens it on arrival", async () => {
+    await page.viewport(1440, 900);
+    await page.open(`${base}/index.html`);
+    await openCheck();
+    await page.js(`document.querySelector('#check-app input').focus(); document.getElementById('check').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); document.getElementById('check').requestClose ? document.getElementById('check').requestClose() : document.getElementById('check').close(); true`);
+    await page.sleep(100);
+    assert.deepEqual(await page.js(`[document.getElementById('check').open, document.activeElement.matches('.hero a[data-open-check]')]`), [false, true]);
+    await page.open(`${base}/index.html#check`);
+    assert.equal(await page.js(`document.getElementById('check').open`), true, "a #check link from elsewhere opens it");
+    await page.js(`document.querySelector('[data-close-check]').click(); true`);
+    assert.equal(await page.js(`document.getElementById('check').open`), false, "the close button closes it");
+    await page.open(`${base}/index.html#industries`);
+    assert.equal(await page.js(`document.getElementById('industries').hidden`), false, "a link to a tab panel shows it");
+    await page.open(`${base}/index.html#cloud`);
+    assert.equal(await page.js(`document.getElementById('cloud').hidden`), false, "a link to a service shows its tab");
+    assert.deepEqual(page.errors, []);
+  });
+
+  test("tabs work by keyboard: arrows move between tabs and show their panel", async () => {
+    await page.viewport(1440, 900);
+    await page.open(`${base}/index.html`);
+    const r = await page.js(`(() => { document.getElementById('tab-ai').focus(); document.querySelector('.svc-tabs [role=tablist]').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+      return [document.activeElement.id, document.getElementById('ml').hidden, document.getElementById('ai').hidden]; })()`);
+    assert.deepEqual(r, ["tab-ml", false, true]);
+  });
+
+  test("the home page is short: at most 7 screens on a laptop and 12 on a phone", async () => {
+    for (const [w, h, max] of [[1440, 900, 7], [390, 844, 12]]) {
+      await page.viewport(w, h);
+      await page.open(`${base}/index.html`);
+      const screens = await page.js(`document.documentElement.scrollHeight`) / h;
+      assert.ok(screens <= max, `${screens.toFixed(1)} screens at ${w}x${h}, at most ${max}`);
+    }
   });
 
   test("the 404 page keeps its styles and links at any depth", async () => {

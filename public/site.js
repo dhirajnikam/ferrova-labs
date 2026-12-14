@@ -14,14 +14,61 @@ if (menu) {
   });
 }
 
-// Services: opening a link to a service (#ai, #ml…) expands its row
-const openTarget = () => {
-  const el = location.hash && document.getElementById(location.hash.slice(1));
-  if (el?.tagName === "DETAILS") el.open = true;
-  el?.querySelector?.(".pl-more")?.setAttribute("open", "");
+document.documentElement.classList.add("js");
+
+// Tabs (services, where to start): without JavaScript every panel shows; here only the chosen one does.
+const select = (tabs, id, focus) => tabs.querySelectorAll('[role="tab"]').forEach(t => {
+  const on = t.getAttribute("aria-controls") === id;
+  t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+  document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  if (on && focus) t.focus();
+});
+document.querySelectorAll("[data-tabs]").forEach(tabs => {
+  tabs.classList.add("js");
+  const list = [...tabs.querySelectorAll('[role="tab"]')];
+  select(tabs, list[0].getAttribute("aria-controls"));
+  tabs.addEventListener("click", e => { const t = e.target.closest('[role="tab"]'); if (t) select(tabs, t.getAttribute("aria-controls")); });
+  tabs.querySelector('[role="tablist"]').addEventListener("keydown", e => {
+    const i = list.indexOf(document.activeElement), k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (i < 0 || !k) return;
+    e.preventDefault(); select(tabs, list[(i + k + list.length) % list.length].getAttribute("aria-controls"), true);
+  });
+});
+
+// A link to anything inside a tab panel (#ai, #industries, #p-docs) shows that panel, opens its details and scrolls to it.
+const reveal = (id, scroll) => {
+  const el = id && document.getElementById(id);
+  if (!el || el.tagName === "DIALOG") return;
+  const panel = el.closest('[role="tabpanel"]');
+  if (panel) select(panel.closest("[data-tabs]"), panel.id);
+  el.querySelector?.(".pl-more")?.setAttribute("open", "");
+  if (el.tagName === "DETAILS") el.open = true;
+  if (scroll && panel) el.scrollIntoView({ block: el === panel ? "start" : "center" });
 };
-addEventListener("hashchange", openTarget);
-openTarget();
+addEventListener("hashchange", () => reveal(location.hash.slice(1), true));
+reveal(location.hash.slice(1), true);
+
+// Readiness check: a dialog, opened from any "#check" link; focus goes back to the opener when it closes.
+const dlg = document.getElementById("check");
+if (dlg?.showModal) {
+  let opener;
+  const open = from => { if (dlg.open) return; opener = from || document.activeElement; dlg.showModal(); };
+  dlg.addEventListener("close", () => { if (opener?.isConnected && !location.hash.startsWith("#p-")) opener.focus({ preventScroll: true }); });
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href="#check"]');
+    if (a) { e.preventDefault(); open(a); }
+  });
+  dlg.addEventListener("click", e => {
+    if (e.target === dlg || e.target.closest("[data-close-check]")) dlg.close();
+    // A link inside the check (the suggested step) closes it, then the page goes to the card.
+    const a = e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute("href").length > 1) { dlg.close(); if (location.hash === a.getAttribute("href")) reveal(location.hash.slice(1), true); }
+  });
+  const fromHash = () => { if (location.hash === "#check") { history.replaceState(null, "", location.pathname + location.search); open(); } };
+  addEventListener("hashchange", fromHash);
+  fromHash();
+  window.openCheck = open;
+}
 
 // Email buttons: automated browsers (tests, reviewers) set navigator.webdriver, so they never open the real email app here.
 if (navigator.webdriver) document.addEventListener("click", e => { if (e.target.closest("a[data-mail], #contact-mail a.btn")) e.preventDefault(); });
@@ -179,19 +226,16 @@ if (form) {
   });
 }
 
-// Starter pilots: on phones the details start folded, so six cards stay short
-if (matchMedia("(max-width: 760px)").matches) document.querySelectorAll(".pl-more").forEach(d => { d.open = false; });
-
-// Mobile call-to-action bar: shows once the hero buttons have scrolled past, and stays away over the check, the pilots and the form
+// Mobile call-to-action bar: shows once the hero buttons have scrolled past, and stays away over the swipe rows and the contact section
 const mcta = document.querySelector(".mcta");
 if (mcta) {
   const heroActions = document.querySelector(".hero .actions");
-  const zones = [...document.querySelectorAll("#check, #pilots, #contact")];
+  const zones = [...document.querySelectorAll("#pilots, #security, #contact")];
   let queued = false;
   const update = () => {
     queued = false;
     const passed = !heroActions || heroActions.getBoundingClientRect().bottom < 0;
-    const over = zones.some(z => { const r = z.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; });
+    const over = dlg?.open || zones.some(z => { const r = z.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; });
     mcta.classList.toggle("away", !passed || over);
   };
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
