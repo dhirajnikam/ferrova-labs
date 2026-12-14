@@ -362,3 +362,4 @@ ts	id	event	commit	hash	note	result
 2026-12-14T17:23:12Z	check-dialog	mutate	efa1ed4	63ff35cac6209cf5	killed 12, survived 3, invalid 0. 15 planted of 63 possible, seed 1. Report in verify/mutation/check-dialog.txt	killed 12 of 15
 2026-12-14T17:24:07Z	check-dialog	mutate	efa1ed4	63ff35cac6209cf5	killed 13, survived 2, invalid 0. 15 planted of 63 possible, seed 1. Report in verify/mutation/check-dialog.txt	killed 13 of 15
 2026-12-14T17:24:16Z	check-dialog	run	efa1ed4	63ff35cac6209cf5	exit 1, 3 s	broken
+2026-12-14T17:24:37Z	check-dialog	run	7aef0c3	63ff35cac6209cf5	exit 0, 2.7 s	holds
