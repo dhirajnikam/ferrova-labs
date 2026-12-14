@@ -699,6 +699,19 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.deepEqual(page.errors, []);
   });
 
+  test("the check dialog header stays pinned at the top while its body scrolls, at laptop and phone sizes", async () => {
+    for (const [w, h] of [[1440, 900], [390, 844]]) {
+      await page.viewport(w, h);
+      await page.open(`${base}/index.html`);
+      await openCheck();
+      const r = await page.js(`(() => { const d = document.getElementById('check'), hd = d.querySelector('.dlg-head'); d.scrollTop = 100000; const dt = d.getBoundingClientRect().top, ht = hd.getBoundingClientRect(); return { pos: getComputedStyle(hd).position, scrolled: d.scrollTop, gap: Math.abs(ht.top - dt), vis: ht.height > 0 }; })()`);
+      assert.equal(r.pos, "sticky");
+      assert.ok(r.vis);
+      if (r.scrolled > 0) assert.ok(r.gap < 2, `header ${r.gap}px from the dialog top at ${w}px`);
+    }
+    assert.deepEqual(page.errors, []);
+  });
+
   test("an early result shows the first of three stages, not a low mark, and the email still carries the score", async () => {
     await page.viewport(390, 844);
     await page.open(`${base}/index.html`);
@@ -714,14 +727,21 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.deepEqual(page.errors, []);
   });
 
-  test("on a phone the console hides only its third line and the footer meta row sits left", async () => {
+  test("the hero console plays a run, stops for a person to approve, ends on its pilot, and the visitor can pick another run", async () => {
     await page.viewport(390, 844);
     await page.open(`${base}/index.html`);
-    const r = await page.js(`({ shown: [...document.querySelectorAll('.con-lines li')].filter((li) => getComputedStyle(li).display !== 'none').length, total: document.querySelectorAll('.con-lines li').length, hidden3: getComputedStyle(document.querySelector('.con-lines li:nth-child(3)')).display, jc: getComputedStyle(document.querySelector('.foot-meta')).justifyContent, over: document.documentElement.scrollWidth > innerWidth })`);
-    assert.equal(r.shown, r.total - 1);
-    assert.equal(r.hidden3, "none");
+    await page.sleep(3200);
+    const r = await page.js(`({ approve: !!document.querySelector('.con-approve'), shown: [...document.querySelectorAll('.con-lines li')].filter(li => getComputedStyle(li).display !== 'none').length, jc: getComputedStyle(document.querySelector('.foot-meta')).justifyContent, over: document.documentElement.scrollWidth > innerWidth })`);
+    assert.equal(r.approve, true, "the run waits on Approve");
+    assert.ok(r.shown <= 4, "phones show the newest four lines");
     assert.match(r.jc, /flex-start|start|normal/);
     assert.equal(r.over, false);
+    await page.js(`document.querySelector('.con-approve').click(); true`);
+    await page.sleep(1000);
+    assert.equal(await page.js(`document.querySelector('.con-cta')?.getAttribute('href')`), "#p-docs", "the run ends on its pilot card");
+    await page.js(`document.querySelector('.con-chips [data-run="forecast"]').click(); true`);
+    await page.sleep(400);
+    assert.deepEqual(await page.js(`[document.querySelector('.con-agent').textContent, document.querySelector('.con-chips [data-run="forecast"]').getAttribute('aria-pressed')]`), ["Forecasting agent", "true"]);
     assert.deepEqual(page.errors, []);
   });
 

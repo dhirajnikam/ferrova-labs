@@ -28,13 +28,16 @@ if (root) {
 
   // When a step appeared: a click on the same spot moments later is the tail of the last answer, not a new one.
   let shownAt = 0;
+  const dlgEl = root.closest("dialog");
   function renderStep() {
     shownAt = performance.now();
+    if (dlgEl) dlgEl.dataset.step = state.step === 0 ? "first" : "mid";
+    setTimeout(() => root.querySelector(".ck-q")?.classList.remove("ck-wait"), 450);
     const s = steps[state.step], n = state.step, total = steps.length, chosen = valueOf(s);
     root.innerHTML = `
       <div class="ck-top"><span class="ck-count">${n === 0 ? "Start" : `Question ${n} of ${total - 1}`}</span>
         <span class="ck-bar" aria-hidden="true"><i style="width:${Math.round((n / (total - 1)) * 100)}%"></i></span></div>
-      <fieldset class="ck-q ck-in"><legend tabindex="-1">${esc(s.q)}</legend>
+      <fieldset class="ck-q ck-in ck-wait"><legend tabindex="-1">${esc(s.q)}</legend>
         <div class="ck-opts">${s.a.map((t, i) => `<label class="ck-opt"><input type="radio" name="ck-${s.id}" value="${i}"${chosen === s.values[i] ? " checked" : ""}><span class="ck-dot" aria-hidden="true"></span><span>${esc(t)}</span></label>`).join("")}</div>
       </fieldset>
       <div class="ck-nav ck-step-nav">
@@ -44,6 +47,7 @@ if (root) {
   }
 
   function renderResult() {
+    if (dlgEl) dlgEl.dataset.step = "result";
     const r = result(state.area, state.answers);
     const deg = Math.round(r.score * 3.6);
     // Early on, a number out of 100 reads as a mark. Below pilot range the dial shows the first of three stages instead;
@@ -159,4 +163,6 @@ if (root) {
   });
 
   renderStep();
+  // Arriving on #check opens the dialog before this module draws the question, so focus moves to it now.
+  if (dlgEl?.open && dlgEl.contains(document.activeElement) && document.activeElement.matches(".dlg-x")) root.querySelector("legend").focus({ preventScroll: true });
 }

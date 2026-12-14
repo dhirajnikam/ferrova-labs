@@ -285,7 +285,7 @@ def page(file, title, desc, body, home=True):
 <link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text summary for AI assistants">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body class="hero-{HERO if home else "light"}">
+<body class="hero-{HERO if home else "light"} head-{HERO}">
 {SPRITE}
 {header(home)}
 <main id="main">
@@ -350,8 +350,21 @@ svc_panels = [(cid, esc(name),
   f'<p class="measure"><span>Impact we measure</span>{measure}</p>{to_contact("Talk to us about this", cid)}</div>{pv}</div>')
   for cid, name, outcome, what, measure, uses, pv in CAPS]
 
+# A small drawn example of what each pilot hands over, marked as an example. Shapes and made-up labels, no client data.
+def bars(rows): return '<ul class="ex-rows">' + "".join(f'<li><span>{k}</span><i style="--w:{w}%"></i>{f"<b>{flag}</b>" if flag else ""}</li>' for k, w, flag in rows) + '</ul>'
+SPARK = '<svg class="ex-spark" viewBox="0 0 200 56" aria-hidden="true"><path class="act" d="M0 40 L20 36 L40 42 L60 30 L80 34 L100 24 L120 28"/><path class="fc" d="M120 28 L140 20 L160 24 L180 14 L200 18"/><path class="band" d="M120 28 L140 12 L160 14 L180 4 L200 6 L200 30 L180 24 L160 34 L140 28 Z"/></svg><p class="ex-key"><i class="k-act"></i>Actual <i class="k-fc"></i>Forecast</p>'
+EXAMPLES = {
+  "docs": bars([("Invoice no.", 96, ""), ("GST number", 92, ""), ("Due date", 41, "Review")]),
+  "support": '<div class="ex-chat"><p class="q">Where is my order?</p><p class="a">It left Pune today and arrives Thursday.</p></div>',
+  "knowledge": '<div class="ex-chat"><p class="q">How many days of leave carry over?</p><p class="a">Up to 10 days. <span class="src">Leave policy, p. 4</span></p></div>',
+  "forecast": SPARK,
+  "foundations": '<ol class="ex-flow"><li>ERP</li><li>CRM</li><li class="hub">One tested table</li></ol>',
+  "governance": bars([("Support chatbot", 30, "Low"), ("Credit scoring", 82, "High"), ("CV screening", 64, "Medium")]),
+}
+def example(pid): return f'<figure class="ex" aria-label="Example output">{EXAMPLES[pid]}<figcaption>Example output</figcaption></figure>'
+
 pilot_cards = "".join(
-  f'<article class="pilot" id="p-{pid}"><p class="tag">{esc(SERVICE_NAMES[sid])}</p><h3>{name}</h3><p class="pl-what">{what}</p>'
+  f'<article class="pilot" id="p-{pid}">{example(pid)}<p class="tag">{esc(SERVICE_NAMES[sid])}</p><h3>{name}</h3><p class="pl-what">{what}</p>'
   f'<details class="pl-more"><summary>What it involves</summary><dl><div><dt>You bring</dt><dd>{bring}</dd></div><div><dt>You get</dt><dd>{get}</dd></div><div><dt>The number it moves</dt><dd>{moves}</dd></div></dl></details>'
   f'{to_contact("Scope this " + {"foundations": "sprint", "governance": "check"}.get(pid, "pilot"), sid, engagement="project" if pid in ("foundations", "governance") else "pilot").replace(" data-engagement", f' data-pilot="{name}" data-engagement')}</article>'
   for pid, name, sid, what, bring, get, moves in PILOTS)
@@ -405,17 +418,34 @@ CONTACT_FORM_HTML = f"""<form class="form" id="contact-form" action="{FORM_ENDPO
       </div>
     </form>"""
 
-# The hero console: an illustrative run of a document agent, labelled as an example. No client, no real data.
-CONSOLE = [
-  ("in", "file", "New file: supplier-invoice-march.pdf"),
-  ("ok", "check", "Read 14 fields · GST number valid"),
-  ("ok", "check", "Matched to purchase order and goods receipt"),
-  ("ask", "users", "Due date unclear · sent to a person to confirm"),
-  ("ok", "check", "Draft entry ready in your ERP, waiting for approval"),
+# The hero console: illustrative agent runs, labelled as examples. No client, no real data. The first run is in the page as
+# plain HTML; site.js plays all three, pauses on the step a person approves, and ends on the matching pilot card.
+RUNS = [
+  {"id": "docs", "chip": "Invoice", "agent": "Document agent", "card": "p-docs", "cta": "Scope the Document AI pilot", "lines": [
+    ["in", "file", "New file: supplier-invoice-march.pdf"],
+    ["ok", "check", "Read 14 fields · GST number valid"],
+    ["ok", "check", "Matched to purchase order and goods receipt"],
+    ["ask", "users", "Due date unclear · a person confirms it"],
+    ["ok", "check", "Draft entry posted to your ERP"]]},
+  {"id": "support", "chip": "Support ticket", "agent": "Support agent", "card": "p-support", "cta": "Scope the support agent pilot", "lines": [
+    ["in", "mail", "New WhatsApp message: “Where is my order?”"],
+    ["ok", "check", "Found the order and the courier status"],
+    ["ok", "check", "Reply drafted in the customer’s language"],
+    ["ask", "users", "Refund asked for · a person approves it"],
+    ["ok", "check", "Reply sent · ticket closed with notes"]]},
+  {"id": "forecast", "chip": "Forecast", "agent": "Forecasting agent", "card": "p-forecast", "cta": "Scope the forecasting pilot", "lines": [
+    ["in", "file", "Loaded three years of sales by store"],
+    ["ok", "check", "Gaps in the data found and flagged"],
+    ["ok", "check", "Scored against today’s method on months it never saw"],
+    ["ask", "users", "One store’s spike looks unusual · a person checks it"],
+    ["ok", "check", "Next quarter’s forecast ready in your dashboard"]]},
 ]
-console_html = f"""<figure class="console" aria-label="Example: an AI agent working through an invoice">
-        <div class="con-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Document agent</b><span class="con-tag">Example run</span></div>
-        <ol class="con-lines">{"".join(f'<li class="l-{k}">{ico(i, "ico ico-sm")}<span>{t}</span></li>' for k, i, t in CONSOLE)}</ol>
+def con_line(k, i, t): return f'<li class="l-{k}">{ico(i, "ico ico-sm")}<span>{t}</span></li>'
+console_html = f"""<figure class="console" aria-label="Example runs: an AI agent at work, with a person approving the step that matters" data-runs='{html_lib.escape(json.dumps(RUNS, ensure_ascii=False), quote=True)}'>
+        <div class="con-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b class="con-agent">{RUNS[0]["agent"]}</b><span class="con-tag">Example run</span></div>
+        <div class="con-chips" role="group" aria-label="Pick an example" hidden>{"".join(f'<button type="button" data-run="{r["id"]}" aria-pressed="{"true" if i == 0 else "false"}">{r["chip"]}</button>' for i, r in enumerate(RUNS))}</div>
+        <ol class="con-lines">{"".join(con_line(*l) for l in RUNS[0]["lines"])}</ol>
+        <div class="con-act"></div>
         <figcaption>{ico("spark", "ico ico-sm")}People approve what matters. Every step is logged.</figcaption>
       </figure>"""
 TOOL_NAMES = [t for _g, items in TOOLS for t in items]
@@ -471,6 +501,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <h2 id="pilots-title">Start with one win, <em>ready to scope.</em></h2>
       <p class="lede">Pre-scoped pilots we shape around your workflow and data, each ending with a go or no-go on the number it moves. Or start from your industry.</p>
     </div>
+    <p class="ck-nudge">{ico("spark", "ico ico-sm")}Not sure where you stand? <a href="#check" data-open-check>Take the one-minute readiness check</a></p>
     {tabs("Where to start", [("pilot-list", "Starter pilots", f'<p class="swipe" aria-hidden="true">Swipe for all six →</p><div class="cards pilots">{pilot_cards}</div>'), ("industries", "By industry", f'<div class="cards inds">{ind_cards}</div>')], "start-tabs")}
   </div>
 </section>
@@ -531,6 +562,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
         <li><b>{"We reply within one business day (IST)" if REPLY_FAST else "We reply by email"}</b><span>With questions, and a time to talk if it’s a fit.</span></li>
         <li><b>You get a pilot proposal</b><span>The metric, the data we need, cost and timeline.</span></li>
       </ol>
+      <p class="ck-nudge on-dark">{ico("spark", "ico ico-sm")}Not ready to write yet? <a href="#check" data-open-check>Take the one-minute readiness check</a></p>
       <ul class="locs" aria-label="Where we are">{"".join(f'<li>{ico("pin")}<b>{c}</b><span>{r}, India</span></li>' for c, r in LOCATIONS)}</ul>
       {f'<p class="alt-contact">{ico("mail")}<span>Prefer email? <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></span></p>' if CONTACT_FORM else ""}
       {social_links("social social-contact")}
@@ -546,7 +578,7 @@ f"""<section class="hero lost" aria-labelledby="page-title">
     <p class="eyebrow">Error 404</p>
     <h1 id="page-title">Lost <em>page.</em></h1>
     <p class="lede">The page you’re looking for doesn’t exist or has moved. Everything lives on one page.</p>
-    <div class="actions"><a class="btn btn-ink" href="index.html">Go to the homepage</a><a class="btn btn-line" href="index.html#contact">Start a project</a></div>
+    <div class="actions"><a class="btn btn-ink" href="index.html">Go to the homepage</a><a class="btn btn-line" href="index.html#contact">{CTA}</a></div>
   </div>
 </section>""", home=False)
 
@@ -602,7 +634,7 @@ f"""<section class="hero brand-hero" aria-labelledby="page-title">
     <ul class="brules">
       <li><b>Clear space</b>Keep a quarter of the tile’s width empty on every side.</li>
       <li><b>Smallest size</b>16 px on screen, 6 mm in print. Below that, use the name alone.</li>
-      <li><b>One colour</b>Ivory on indigo, or indigo on ivory, when saffron cannot print.</li>
+      <li><b>One colour</b>Paper on indigo, or indigo on paper, when saffron cannot print.</li>
       <li><b>Never</b>Stretch it, recolour the ring, trace or dot, add shadows or put it on a busy photo.</li>
     </ul>
     <div class="sizes" aria-label="The mark at 64, 32 and 16 pixels">{"".join(f'<span>{logo_svg(size=px)}<small>{px} px</small></span>' for px in (64, 32, 16))}</div>

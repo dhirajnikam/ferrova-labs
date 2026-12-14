@@ -232,7 +232,7 @@ if (form) {
 const mcta = document.querySelector(".mcta");
 if (mcta) {
   const heroActions = document.querySelector(".hero .actions");
-  const zones = [...document.querySelectorAll("#pilots, #security, #contact")];
+  const zones = [...document.querySelectorAll("#pilots, #contact")];
   let queued = false;
   const update = () => {
     queued = false;
@@ -243,4 +243,52 @@ if (mcta) {
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener("resize", update);
   update();
+}
+
+// Hero console: plays example runs line by line, stops on the step a person approves, and ends on the matching pilot.
+// It plays by itself until the visitor picks a run or presses Approve; with reduced motion every run shows whole.
+const con = document.querySelector(".console[data-runs]");
+if (con) {
+  const runs = JSON.parse(con.dataset.runs);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const list = con.querySelector(".con-lines"), act = con.querySelector(".con-act"), chips = con.querySelector(".con-chips");
+  const icon = n => `<svg class="ico ico-sm" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const line = ([k, i, t]) => Object.assign(document.createElement("li"), { className: `l-${k} con-new`, innerHTML: `${icon(i)}<span></span>` });
+  let at = 0, timers = [], auto = !calm, token = 0;
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const add = l => { const li = line(l); li.querySelector("span").textContent = l[2]; list.append(li); return li; };
+  const finish = (run, me) => {
+    if (me !== token) return;
+    const approved = add(["ok", "check", "Approved by your team · logged"]);
+    approved.classList.add("l-approved");
+    const done = () => {
+      if (me !== token) return;
+      add(run.lines[4]);
+      act.innerHTML = `<a class="con-cta" href="#${run.card}">${run.cta} ${icon("arrow")}</a>`;
+      if (auto) later(() => play((at + 1) % runs.length), 6000);
+    };
+    calm ? done() : later(done, 700);
+  };
+  const play = i => {
+    timers.forEach(clearTimeout); timers = []; token++; const me = token;
+    at = i; const run = runs[i];
+    con.querySelector(".con-agent").textContent = run.agent;
+    chips.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+    list.innerHTML = ""; act.innerHTML = "";
+    const steps = run.lines.slice(0, 4);
+    const ask = () => {
+      if (me !== token) return;
+      const b = Object.assign(document.createElement("button"), { type: "button", className: "btn con-approve", textContent: "Approve" });
+      b.addEventListener("click", () => { auto = false; b.disabled = true; finish(run, me); act.innerHTML = ""; });
+      act.append(b);
+      // Playing by itself, the console approves after a pause so the run reaches its end.
+      if (auto) later(() => { if (me === token && b.isConnected) { b.classList.add("pressed"); later(() => { if (me === token) { act.innerHTML = ""; finish(run, me); } }, 350); } }, 2600);
+    };
+    if (calm) { steps.forEach(add); finish(run, me); act.innerHTML = `<a class="con-cta" href="#${run.card}">${run.cta} ${icon("arrow")}</a>`; return; }
+    steps.forEach((l, j) => later(() => { if (me === token) add(l); }, 250 + j * 650));
+    later(ask, 250 + steps.length * 650);
+  };
+  chips.hidden = false;
+  chips.addEventListener("click", e => { const b = e.target.closest("[data-run]"); if (!b) return; auto = false; play(runs.findIndex(r => r.id === b.dataset.run)); });
+  play(0);
 }
