@@ -391,3 +391,18 @@ ts	id	event	commit	hash	note	result
 2026-12-14T17:30:39Z	gap-per-answer	sync	2424f0a	67fe0f16475c3ed8	pass 2: wording only (foundations band text, result headings, dial label) and dialog scroll target; scoring unchanged; check rerun and passed	holds
 2026-12-14T17:30:39Z	check-dialog	run	2424f0a	b5402571c25625bc	exit 0, 2.8 s	holds
 2026-12-14T17:30:42Z	check-dialog	sync	2424f0a	b5402571c25625bc	pass 2: wording only (foundations band text, result headings, dial label) and dialog scroll target; scoring unchanged; check rerun and passed	holds
+2026-12-14T17:31:43Z	score-pre	run	d3a3919	67fe0f16475c3ed8	exit 0, 0.3 s	holds
+2026-12-14T17:31:43Z	score-post	run	d3a3919	67fe0f16475c3ed8	exit 0, 0.2 s	holds
+2026-12-14T17:31:43Z	score-mono	run	d3a3919	67fe0f16475c3ed8	exit 0, 0.3 s	holds
+2026-12-14T17:31:44Z	start-valid	run	d3a3919	67fe0f16475c3ed8	exit 0, 0.6 s	holds
+2026-12-14T17:31:44Z	summary-post	run	d3a3919	67fe0f16475c3ed8	exit 0, 0.2 s	holds
+2026-12-14T17:31:45Z	hand-cases	run	d3a3919	67fe0f16475c3ed8	exit 0, 0.2 s	holds
+2026-12-14T17:31:45Z	check-live	run	d3a3919	d92ee55200faac46	exit 0, 3.8 s	holds
+2026-12-14T17:31:49Z	check-handoff	run	d3a3919	d92ee55200faac46	exit 0, 1.5 s	holds
+2026-12-14T17:31:50Z	pilot-prefill	run	d3a3919	b5402571c25625bc	exit 0, 1.2 s	holds
+2026-12-14T17:31:51Z	result-explains	run	d3a3919	67fe0f16475c3ed8	exit 0, 0.2 s	holds
+2026-12-14T17:31:52Z	band-honest	run	d3a3919	67fe0f16475c3ed8	exit 0, 0.3 s	holds
+2026-12-14T17:31:52Z	bad-url-404	run	d3a3919	0cc99f517edf7548	exit 0, 0.3 s	holds
+2026-12-14T17:31:52Z	no-target-no-pilot	run	d3a3919	67fe0f16475c3ed8	exit 0, 0.2 s	holds
+2026-12-14T17:31:52Z	gap-per-answer	run	d3a3919	67fe0f16475c3ed8	exit 0, 0.2 s	holds
+2026-12-14T17:31:53Z	check-dialog	run	d3a3919	b5402571c25625bc	exit 0, 2.3 s	holds
