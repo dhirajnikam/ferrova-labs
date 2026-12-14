@@ -46,7 +46,7 @@ if (root) {
     root.innerHTML = `
       <div class="ck-result ck-in" tabindex="-1">
         <div class="ck-head">
-          <div class="ck-dial band-${r.band}" style="--deg:0deg" role="img" aria-label="Score ${r.score} out of 100"><b aria-hidden="true">${calm ? r.score : 0}</b><small>/100</small></div>
+          <div class="ck-dial band-${r.band}" style="--deg:0deg" role="img" aria-label="Score ${r.score} out of 100"><b aria-hidden="true">${calm ? r.score : 0}</b><small>readiness</small></div>
           <div><p class="ck-band">${esc(r.title)}</p><p>${esc(r.text)}</p></div>
         </div>
         <div class="ck-start"><span>Suggested first step</span><b>${esc(r.start.name)}</b>${r.start.card ? `<a href="#${r.start.card}">What it involves</a>` : ""}</div>
@@ -55,8 +55,8 @@ if (root) {
           <button type="button" class="btn btn-line" data-ck="again">Start again</button>
         </div>
         ${mailTo ? `<p class="ck-mail" role="status"></p>` : ""}
-        ${r.gaps.length ? `<h3>What to fix first</h3><ul class="ck-gaps">${r.gaps.map(g => `<li>${esc(g.text)}</li>`).join("")}</ul>`
-          : r.next.length ? `<h3>What would raise your score</h3><ul class="ck-gaps">${r.next.map(g => `<li>${esc(g.text)}</li>`).join("")}</ul>`
+        ${r.gaps.length ? `<h3>Where we would start</h3><ul class="ck-gaps">${r.gaps.map(g => `<li>${esc(g.text)}</li>`).join("")}</ul>`
+          : r.next.length ? `<h3>What would take you further</h3><ul class="ck-gaps">${r.next.map(g => `<li>${esc(g.text)}</li>`).join("")}</ul>`
           : `<p class="ck-none">Full marks on every question. You are ready to pilot fast.</p>`}
       </div>`;
     root.querySelector(".ck-result").focus({ preventScroll: true });

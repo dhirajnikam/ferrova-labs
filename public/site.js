@@ -43,7 +43,7 @@ const reveal = (id, scroll) => {
   if (panel) select(panel.closest("[data-tabs]"), panel.id);
   el.querySelector?.(".pl-more")?.setAttribute("open", "");
   if (el.tagName === "DETAILS") el.open = true;
-  if (scroll && panel) el.scrollIntoView({ block: el === panel ? "start" : "center" });
+  if (scroll && panel) (el === panel ? panel.closest("section") : el).scrollIntoView({ block: el === panel ? "start" : "center" });
 };
 addEventListener("hashchange", () => reveal(location.hash.slice(1), true));
 reveal(location.hash.slice(1), true);

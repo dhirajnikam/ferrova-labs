@@ -103,7 +103,7 @@ describe("pages and links", () => {
     }
     assert.ok(html.indexOf('id="services"') < html.indexOf('id="approach"'), "services come before approach");
     assert.doesNotMatch(html, /SalesBot/, "pure services: no products");
-    assert.doesNotMatch(html, /most clients|our clients|trusted by|#\d{4}/i, "no claims about clients we cannot show, no mock data");
+    assert.doesNotMatch(html, /most clients|our clients|trusted by|#\d{4}(?![\da-f])/i, "no claims about clients we cannot show, no mock data");
     assert.doesNotMatch(html.replace(/<[^>]*>/g, " "), /\d+\s?%/, "no unproven percentage claims in visible text");
   });
 

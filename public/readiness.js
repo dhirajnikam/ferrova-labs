@@ -59,7 +59,7 @@ const SCOPING = { name: "Pilot scoping: owner, target and handover agreed first"
 
 export const BANDS = {
   // Band text speaks about the score only, never about a named area, so it cannot contradict the gaps listed under it.
-  foundations: { min: 0, title: "Start with the foundations", text: "Some basics a pilot depends on are missing. Fixing them first gives the pilot that follows a fair chance." },
+  foundations: { min: 0, title: "Start with the foundations", text: "A great place to begin. A short foundations step first sets up the pilot that follows to succeed." },
   pilot: { min: 40, title: "Ready for a focused pilot", text: "Enough is in place to prove one use case in your business, and the pilot itself can close what is left." },
   scale: { min: 75, title: "Ready to pilot fast and scale", text: "Most of what a pilot needs is in place. Close the points below inside the pilot and it can move fast." },
 };

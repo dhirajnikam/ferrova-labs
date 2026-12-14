@@ -68,8 +68,8 @@ TAGLINES = {
 }
 TAGLINE = "ambition"
 SLOGAN = " ".join(TAGLINES[TAGLINE])
-# Hero look: "light" (ivory, the default) or "dark" (indigo night with a saffron glow). Both share every other style.
-HERO = "light"
+# Hero look: "dark" (night blue with an indigo and saffron glow, the default) or "light" (off-white). Both share every other style.
+HERO = "dark"
 CTA = "Get a pilot proposal"
 
 # Logo. Three concepts behind one switch; LOGO picks the one the whole site, the icons and the social card use.
@@ -285,7 +285,7 @@ def page(file, title, desc, body, home=True):
 <link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text summary for AI assistants">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body class="hero-{HERO}">
+<body class="hero-{HERO if home else "light"}">
 {SPRITE}
 {header(home)}
 <main id="main">
@@ -460,6 +460,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <h2 id="services-title">Six services. <em>One measure: impact.</em></h2>
       <p class="lede">AI first, with the data, cloud, software and compliance work that makes it last a year after launch. Each one is tied to a number we track with you.</p>
     </div>
+    <p class="swipe" aria-hidden="true">Swipe the tabs for all six →</p>
     {tabs("Services", svc_panels, "svc-tabs")}
   </div>
 </section>
@@ -500,6 +501,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <h2 id="security-title">Your cloud, <em>your rules.</em></h2>
       <p class="lede">{"What we do on every engagement." if PROMISES_CONFIRMED else "Where your data lives and who decides how it is handled."} Anything else is agreed in writing with your security team.</p>
     </div>
+    <p class="swipe" aria-hidden="true">Swipe for all eight →</p>
     <div class="secs">{"".join(f'<div>{ico(i)}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in SECURITY)}<div class="sec-cta"><h3>Have a security questionnaire?</h3><a class="btn btn-line sec-ask" href="#contact" data-engagement="unsure" data-ask="Please send your answers to our security questionnaire.">Ask for our security answers</a></div></div>
     <div class="frameworks">
       <p>Frameworks we align to <small>Alignment, not certification</small></p>
