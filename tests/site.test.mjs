@@ -526,6 +526,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     const r = await page.js(`[document.getElementById('check').open, !document.getElementById('pilot-list').hidden, document.querySelector('#p-foundations .pl-more').open, document.getElementById('p-foundations').getBoundingClientRect().top]`);
     assert.deepEqual(r.slice(0, 3), [false, true, true], "the check closes, the pilots tab shows and the card opens");
     assert.ok(r[3] >= 0 && r[3] < 900, `the card is on screen (${r[3]})`);
+    assert.deepEqual(page.errors, []);
   });
 
   test("static hosting (no form endpoint): submit hands the request to email, says nothing is sent yet, and offers the email again and a copy", { skip: NOFORM }, async () => {
@@ -675,6 +676,8 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     await page.viewport(1440, 900);
     await page.open(`${base}/index.html`);
     await openCheck();
+    await page.js(`document.querySelectorAll('#check-app .ck-opt')[1].click(); document.querySelector('.ck-honest').click(); true`);
+    assert.equal(await page.js(`document.getElementById('check').open`), true, "clicks inside the check keep it open");
     await page.js(`document.querySelector('#check-app input').focus(); document.getElementById('check').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); document.getElementById('check').requestClose ? document.getElementById('check').requestClose() : document.getElementById('check').close(); true`);
     await page.sleep(100);
     assert.deepEqual(await page.js(`[document.getElementById('check').open, document.activeElement.matches('.hero a[data-open-check]')]`), [false, true]);
