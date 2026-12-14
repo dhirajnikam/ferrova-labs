@@ -437,7 +437,8 @@ f"""<section class="hero" aria-labelledby="hero-title">
   </div>
   <div class="wrap tools" aria-labelledby="tools-title">
     <p id="tools-title">Tools we build with <small>Tools we use, not partnerships or endorsements</small></p>
-    <div class="marquee"><ul>{marquee}</ul><ul aria-hidden="true">{marquee}</ul></div>
+    <p class="sr">{", ".join(esc(t) for t in TOOL_NAMES)}.</p>
+    <div class="marquee" aria-hidden="true"><ul>{marquee}</ul><ul>{marquee}</ul></div>
   </div>
 </section>
 
