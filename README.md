@@ -18,7 +18,7 @@ Edit content in `tools/build_pages.py`, never in `public/*.html`.
 ## Switches in tools/build_pages.py
 
 - `TAGLINE`: `"ambition"` (Your ambition, engineered., the default), `"next"` (Build what’s next, with AI that works.) or `"future"` (Shape the future your data points to.). The hero, meta, structured data, llms.txt and the social card follow.
-- `HERO`: `"light"` (off-white, the default) or `"dark"` (night-blue hero with an indigo and saffron glow).
+- `HERO`: `"dark"` (night-blue hero with an indigo and saffron glow, the default) or `"light"` (off-white).
 - `LOCATIONS`: the cities shown in the hero, contact section, footer, privacy page and structured data. City names only.
 
 - `LOGO`: `"trace"` (the S as a circuit trace, open ring to saffron dot, the default), `"joined"` (two pieces put together) or `"dot"` (S with a saffron dot). Rebuild; the icons follow. All three are on `/brand.html`.

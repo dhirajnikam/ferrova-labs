@@ -52,14 +52,16 @@ reveal(location.hash.slice(1), true);
 const dlg = document.getElementById("check");
 if (dlg?.showModal) {
   let opener;
-  const open = from => { if (dlg.open) return; opener = from || document.activeElement; dlg.showModal(); };
+  const open = from => { if (dlg.open) return; opener = from || document.activeElement; dlg.showModal(); dlg.querySelector("#check-app legend, #check-app .ck-result")?.focus({ preventScroll: true }); };
   dlg.addEventListener("close", () => { if (opener?.isConnected && !location.hash.startsWith("#p-")) opener.focus({ preventScroll: true }); });
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href="#check"]');
     if (a) { e.preventDefault(); open(a); }
   });
   dlg.addEventListener("click", e => {
-    if (e.target === dlg || e.target.closest("[data-close-check]")) dlg.close();
+    // The backdrop is the dialog element itself, so a click counts as outside only when it lands beyond the box.
+    const r = dlg.getBoundingClientRect(), out = e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+    if (out || e.target.closest("[data-close-check]")) dlg.close();
     // A link inside the check (the suggested step) closes it, then the page goes to the card.
     const a = e.target.closest('a[href^="#"]');
     if (a && a.getAttribute("href").length > 1) { dlg.close(); if (location.hash === a.getAttribute("href")) reveal(location.hash.slice(1), true); }

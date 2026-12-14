@@ -76,5 +76,5 @@ export function createSite() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT) || 8080;
-  createSite().listen(port, () => console.log(`Samadhan AI running at http://localhost:${port}`));
+  createSite().listen(port, "127.0.0.1", () => console.log(`Samadhan AI running at http://localhost:${port}`));
 }

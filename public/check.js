@@ -26,7 +26,10 @@ if (root) {
   const mailHref = () => `mailto:${mailTo}?subject=${encodeURIComponent(`AI readiness check: ${result(state.area, state.answers).score}/100`)}&body=${encodeURIComponent(summary(state.area, state.answers) + "\n\nName:\nCompany:\n")}`;
   const valueOf = s => (s.id === "area" ? state.area : state.answers[s.id]);
 
+  // When a step appeared: a click on the same spot moments later is the tail of the last answer, not a new one.
+  let shownAt = 0;
   function renderStep() {
+    shownAt = performance.now();
     const s = steps[state.step], n = state.step, total = steps.length, chosen = valueOf(s);
     root.innerHTML = `
       <div class="ck-top"><span class="ck-count">${n === 0 ? "Start" : `Question ${n} of ${total - 1}`}</span>
@@ -91,6 +94,7 @@ if (root) {
   // A pointer choice moves on by itself; keyboard users move with Next, so arrowing through options never skips a question.
   root.addEventListener("click", e => {
     const opt = e.target.closest(".ck-opt");
+    if (opt && e.detail > 0 && performance.now() - shownAt < 450) { e.preventDefault(); return; }
     if (opt && e.detail > 0) { const at = state.step; setTimeout(() => { if (state.step === at && valueOf(steps[at]) != null) go(at + 1); }, 220); return; }
     const act = e.target.closest("[data-ck]")?.dataset.ck;
     if (act === "next") go(state.step + 1);
@@ -148,6 +152,7 @@ if (root) {
       const status = document.getElementById("form-note");
       status.className = "status note show ok";
       status.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><div><b>${full ? "Your result is attached." : "Your message is full."}</b><span>${full ? `It is in the message box below${cut ? ", shortened to fit your message" : ""}. ` : "The result did not fit in the 2,000 characters, so it was not added. "}Add your name, work email and company, then send.</span></div>`;
+      root.closest("dialog")?.close();
       form.scrollIntoView({ behavior: "instant", block: "start" });
       form.elements.name.focus({ preventScroll: true });
     }

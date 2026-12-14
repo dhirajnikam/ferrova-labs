@@ -3,8 +3,9 @@
   <g id="mark" transform="translate(96 96) scale(2.5)"><rect width="48" height="48" rx="11" fill="#1A1F4B"/><path d="M31.5 11H17.5L13 15.5V19.5L17.5 24H30.5L35 28.5V32.5L30.5 37H18" fill="none" stroke="#F7F1E6" stroke-width="5" stroke-linejoin="round"/><circle cx="35.5" cy="11" r="3.6" fill="none" stroke="#F7F1E6" stroke-width="3"/><circle cx="13.5" cy="37" r="5" fill="#F28C1E"/></g>
   <!-- text -->
   <text x="236" y="186" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#0F1733" letter-spacing="-1.5">Samadhan <tspan font-weight="500" fill="#586079">AI</tspan></text>
-  <text x="96" y="370" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="84" font-weight="700" fill="#0F1733" letter-spacing="-3">Your ambition, <tspan fill="#2E3A8C">engineered.</tspan></text>
-  <text x="96" y="460" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" fill="#333B52">AI agents · Machine learning · Data · Cloud</text>
+  <text x="96" y="330" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#0F1733" letter-spacing="-2.5">Your ambition,</text>
+  <text x="96" y="410" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#2E3A8C" letter-spacing="-2.5">engineered.</text>
+  <text x="96" y="480" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" fill="#333B52">AI agents · Machine learning · Data · Cloud</text>
   <text x="96" y="580" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#0F1733">Pune &amp; Mumbai, India</text>
   <text x="1104" y="580" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" fill="#586079">samadhanai.in</text>
   <!-- /text -->

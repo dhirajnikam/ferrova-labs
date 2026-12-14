@@ -115,7 +115,7 @@ describe("pages and links", () => {
     assert.equal(cards.length, 6, "six industries");
     for (const [card] of cards) {
       assert.equal(card.match(/<li>/g)?.length, 3, "three starting points per industry");
-      assert.match(card, FORM ? /href="#contact" data-service="(ai|ml|compliance|data|software|cloud)" data-engagement="pilot"/ : /href="mailto:[^"]+" data-mail data-industry="[^"]+" data-service="(ai|ml|compliance|data|software|cloud)" data-engagement="pilot"/, "industry links name a real service");
+      assert.match(card, FORM ? /href="#contact" data-industry="[^"]+" data-service="(ai|ml|compliance|data|software|cloud)" data-engagement="pilot"/ : /href="mailto:[^"]+" data-mail data-industry="[^"]+" data-service="(ai|ml|compliance|data|software|cloud)" data-engagement="pilot"/, "industry links name a real service");
     }
     assert.equal(html.match(/<details class="qa"/g)?.length, html.match(/"@type": "Question"/g)?.length, "every FAQ is in the FAQPage data");
     const faq = JSON.parse(html.match(/<script type="application\/ld\+json">(\{"@context": "https:\/\/schema.org", "@type": "FAQPage"[\s\S]*?)<\/script>/)[1]);
@@ -167,6 +167,13 @@ describe("pages and links", () => {
     assert.match(html, /class="model main"[\s\S]*?class="model"[\s\S]*?class="model"/, "three ways to work");
     assert.match(html, /<li>DPDP Act &amp; Rules 2025<\/li>/, "frameworks row");
     assert.match(html, /Example run/, "the hero console says it is an example");
+    // Pinned to the page before the redesign (9b8d07f), so an item removed from the build and the page together still fails here.
+    for (const t of ["Document AI pilot", "Support agent pilot", "Knowledge assistant pilot", "Forecasting pilot", "Data foundations sprint", "AI governance check",
+      "Banking, NBFC &amp; insurance", "Manufacturing", "Retail &amp; D2C", "Healthcare &amp; diagnostics", "Logistics &amp; supply chain", "SaaS &amp; startups",
+      "Your cloud, or India", "Your security team decides", "Logged and tested", "Named people only", "Not used to train models", "Less personal data", "Deleted at the end",
+      "How much does a pilot cost?", "What if the pilot misses the number?", "Who owns what you build?", "Where does our data go?",
+      "Find", "Prove", "Scale", "Dedicated team", "Every pilot includes", "governance through every layer", "Impact we measure", "Tools we use, not partnerships or endorsements"])
+      assert.ok(html.includes(t), `missing: ${t}`);
   });
 
   test("every image exists, has alt text and a responsive srcset", async () => {
@@ -392,13 +399,13 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.equal(await page.js(`document.getElementById("f-service").value`), "unsure", "ignores unknown values");
   });
 
-  test("a service's contact link prefills the form, and links to a service open its row", { skip: NOFORM }, async () => {
+  test("a service's contact link prefills the form, and links to a service show its tab", { skip: NOFORM }, async () => {
     await page.open(`${base}/index.html`);
     await page.js(`document.querySelector('a[data-service="cloud"]').click(); true`);
     assert.deepEqual(await page.js(`[document.getElementById("f-service").value, document.getElementById("f-engagement").value]`), ["cloud", "pilot"]);
-    await page.js(`document.querySelector('.index a[href="#ml"]').click(); true`);
+    await page.js(`location.hash = "#ml"; true`);
     await page.sleep(200);
-    assert.equal(await page.js(`document.getElementById("ml").open`), true);
+    assert.equal(await page.js(`document.getElementById("ml").hidden`), false);
   });
 
   test("empty submit flags required fields; fixing them clears the errors", { skip: NOFORM }, async () => {
@@ -602,7 +609,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     await page.js(`document.querySelector('[data-ck=send]').click(); for (const [id, v] of [["f-name","Grace Hopper"],["f-email","grace@example.com"],["f-company","COBOL Ltd"]]) document.getElementById(id).value = v; document.getElementById("contact-form").requestSubmit(); true`);
     await page.sleep(900);
     const r = await page.js(`({ note: document.getElementById('form-note').classList.contains('show'), status: document.querySelector('#form-status b')?.textContent, bar: document.querySelector('.mcta').getAttribute('href') })`);
-    assert.deepEqual(r, { note: false, status: "Request received.", bar: "#check-app" });
+    assert.deepEqual(r, { note: false, status: "Request received.", bar: "#check" });
   });
 
   test("no request leaves the site on load, the privacy page is linked, and on static hosting the button says it writes an email", async () => {
@@ -705,6 +712,32 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
       assert.equal(new URL(await page.js(`document.querySelector('.ck-mail').dataset.href`)).searchParams.get("subject"), "AI readiness check: 0/100");
     }
     assert.deepEqual(page.errors, []);
+  });
+
+  test("on a phone the console hides only its third line and the footer meta row sits left", async () => {
+    await page.viewport(390, 844);
+    await page.open(`${base}/index.html`);
+    const r = await page.js(`({ shown: [...document.querySelectorAll('.con-lines li')].filter((li) => getComputedStyle(li).display !== 'none').length, total: document.querySelectorAll('.con-lines li').length, hidden3: getComputedStyle(document.querySelector('.con-lines li:nth-child(3)')).display, jc: getComputedStyle(document.querySelector('.foot-meta')).justifyContent, over: document.documentElement.scrollWidth > innerWidth })`);
+    assert.equal(r.shown, r.total - 1);
+    assert.equal(r.hidden3, "none");
+    assert.match(r.jc, /flex-start|start|normal/);
+    assert.equal(r.over, false);
+    assert.deepEqual(page.errors, []);
+  });
+
+  test("a slow second click on the same spot does not answer the next question unread", async () => {
+    await page.viewport(390, 844);
+    await page.open(`${base}/index.html`);
+    await openCheck();
+    await page.sleep(500);
+    const tap = () => page.js(`document.querySelectorAll('#check-app .ck-opt')[0].dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 })); true`);
+    await tap();
+    await page.sleep(300);
+    assert.match(await page.js(`document.querySelector('.ck-count').textContent`), /Question 1 of 6/, "the first click answered and moved on");
+    await tap();
+    await page.sleep(500);
+    assert.match(await page.js(`document.querySelector('.ck-count').textContent`), /Question 1 of 6/, "the second click, 80 ms after the step appeared, was ignored");
+    assert.equal(await page.js(`document.querySelector('#check-app input:checked')`), null);
   });
 
   test("tabs work by keyboard: arrows move between tabs and show their panel", async () => {

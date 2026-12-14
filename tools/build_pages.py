@@ -458,7 +458,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
     <div class="sec-head split">
       <h2 id="services-title">Six services. <em>One measure: impact.</em></h2>
-      <p class="lede">AI first, with the data, cloud, software and compliance work that makes it last a year after launch. Each one is tied to a number we track with you.</p>
+      <p class="lede">AI first, built on the software, cloud and data underneath, with governance through every layer, so it still works a year after launch. Each one is tied to a number we track with you.</p>
     </div>
     <p class="swipe" aria-hidden="true">Swipe the tabs for all six →</p>
     {tabs("Services", svc_panels, "svc-tabs")}
@@ -626,8 +626,9 @@ og_path = os.path.join(TOOLS_DIR, "og.svg")
 og = open(og_path).read()
 og = re.sub(r'<!-- text -->.*<!-- /text -->', f'''<!-- text -->
   <text x="236" y="186" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#0F1733" letter-spacing="-1.5">{BRAND} <tspan font-weight="500" fill="#586079">AI</tspan></text>
-  <text x="96" y="370" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="84" font-weight="700" fill="#0F1733" letter-spacing="-3">{TAGLINES[TAGLINE][0]} <tspan fill="#2E3A8C">{TAGLINES[TAGLINE][1].replace("’", "&#8217;")}</tspan></text>
-  <text x="96" y="460" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" fill="#333B52">AI agents · Machine learning · Data · Cloud</text>
+  <text x="96" y="330" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#0F1733" letter-spacing="-2.5">{TAGLINES[TAGLINE][0].replace("’", "&#8217;")}</text>
+  <text x="96" y="410" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#2E3A8C" letter-spacing="-2.5">{TAGLINES[TAGLINE][1].replace("’", "&#8217;")}</text>
+  <text x="96" y="480" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" fill="#333B52">AI agents · Machine learning · Data · Cloud</text>
   <text x="96" y="580" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#0F1733">{CITIES.replace("&", "&amp;")}, India</text>
   <text x="1104" y="580" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" fill="#586079">samadhanai.in</text>
   <!-- /text -->''', og, count=1, flags=re.S)
