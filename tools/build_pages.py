@@ -297,7 +297,7 @@ def page(file, title, desc, body, home=True):
     <nav aria-label="Footer">{"".join(f'<a href="{foot_p}{h}">{t}</a>' for h, t in FOOT_NAV)}<a href="{foot_p}#contact">Contact</a></nav>
     {social_links("social")}
     <p class="foot-loc">{ico("pin", "ico ico-sm")}{" · ".join(c for c, _r in LOCATIONS)}, India</p>
-    <p><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> · © <span id="year">2026</span> {BRAND} AI · <a href="privacy.html">Privacy</a> · <a href="brand.html">Brand</a></p>
+    <p class="foot-meta"><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a><span>© <span id="year">2026</span> {BRAND} AI</span><a href="privacy.html">Privacy</a><a href="brand.html">Brand</a></p>
   </div>
 </footer>
 {f'<a class="mcta btn btn-accent away" href="#check" data-open-check>Check your AI readiness {ico("arrow", "ico ico-sm")}</a>' if home else ""}
@@ -430,7 +430,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <p class="eyebrow loc">{ico("pin", "ico ico-sm")}AI engineering · {CITIES}</p>
       <h1 id="hero-title">{TAGLINES[TAGLINE][0]} <em>{TAGLINES[TAGLINE][1]}</em></h1>
       <div class="actions"><a href="#check" class="btn btn-accent" data-open-check>Check your AI readiness {ico("arrow", "ico ico-sm")}</a>{to_contact(CTA, cls="btn btn-line")}</div>
-      <p class="lede">We design, build and run <b>AI agents, document automation and machine learning</b> for businesses across India, with the data, cloud and software underneath, and prove each one on your own data before you scale.</p>
+      <p class="lede">We design, build and run <b>AI agents, document automation and machine learning</b> for businesses across India. Each one is proven on your own data before you scale.</p>
       <ul class="proof" aria-label="How we work">{"".join(f'<li>{ico("check", "ico ico-sm")}{t}</li>' for t in PROOF)}</ul>
     </div>
     {console_html}

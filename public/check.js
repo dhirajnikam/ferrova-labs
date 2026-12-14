@@ -43,10 +43,14 @@ if (root) {
   function renderResult() {
     const r = result(state.area, state.answers);
     const deg = Math.round(r.score * 3.6);
+    // Early on, a number out of 100 reads as a mark. Below pilot range the dial shows the first of three stages instead;
+    // the score still travels in the emailed summary.
+    const early = r.band === "foundations";
     root.innerHTML = `
       <div class="ck-result ck-in" tabindex="-1">
         <div class="ck-head">
-          <div class="ck-dial band-${r.band}" style="--deg:0deg" role="img" aria-label="Score ${r.score} out of 100"><b aria-hidden="true">${calm ? r.score : 0}</b><small>readiness</small></div>
+          ${early ? `<div class="ck-dial ck-stage band-foundations" style="--deg:120deg" role="img" aria-label="Stage 1 of 3: foundations"><b aria-hidden="true">Step 1</b><small>of 3 stages</small></div>`
+            : `<div class="ck-dial band-${r.band}" style="--deg:0deg" role="img" aria-label="Score ${r.score} out of 100"><b aria-hidden="true">${calm ? r.score : 0}</b><small>readiness</small></div>`}
           <div><p class="ck-band">${esc(r.title)}</p><p>${esc(r.text)}</p></div>
         </div>
         <div class="ck-start"><span>Suggested first step</span><b>${esc(r.start.name)}</b>${r.start.card ? `<a href="#${r.start.card}">What it involves</a>` : ""}</div>
@@ -64,6 +68,7 @@ if (root) {
     root.closest("dialog")?.scrollTo(0, 0);
     // The payoff: the ring fills and the number counts up to the score together, about 0.9 s, skipped for reduced motion.
     const dial = root.querySelector(".ck-dial"), num = dial.querySelector("b");
+    if (early) return;
     if (calm) { dial.style.setProperty("--deg", deg + "deg"); return; }
     requestAnimationFrame(() => dial.style.setProperty("--deg", deg + "deg"));
     const t0 = performance.now();

@@ -692,6 +692,21 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.deepEqual(page.errors, []);
   });
 
+  test("an early result shows the first of three stages, not a low mark, and the email still carries the score", async () => {
+    await page.viewport(390, 844);
+    await page.open(`${base}/index.html`);
+    await openCheck();
+    for (const v of [0, 0, 0, 0, 0, 0, 0]) await page.js(`document.querySelectorAll('#check-app input')[${v}].click(); document.querySelector('[data-ck=next]').click(); true`);
+    await page.sleep(300);
+    const r = await page.js(`({ dial: document.querySelector('.ck-dial').textContent.replace(/\\s+/g, ' '), label: document.querySelector('.ck-dial').getAttribute('aria-label') })`);
+    assert.deepEqual({ ...r, dial: r.dial.trim() }, { dial: "Step 1of 3 stages", label: "Stage 1 of 3: foundations" });
+    if (!FORM) {
+      await page.js(`document.querySelector('[data-ck=send]').click(); true`);
+      assert.equal(new URL(await page.js(`document.querySelector('.ck-mail').dataset.href`)).searchParams.get("subject"), "AI readiness check: 0/100");
+    }
+    assert.deepEqual(page.errors, []);
+  });
+
   test("tabs work by keyboard: arrows move between tabs and show their panel", async () => {
     await page.viewport(1440, 900);
     await page.open(`${base}/index.html`);

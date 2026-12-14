@@ -406,3 +406,7 @@ ts	id	event	commit	hash	note	result
 2026-12-14T17:31:52Z	no-target-no-pilot	run	d3a3919	67fe0f16475c3ed8	exit 0, 0.2 s	holds
 2026-12-14T17:31:52Z	gap-per-answer	run	d3a3919	67fe0f16475c3ed8	exit 0, 0.2 s	holds
 2026-12-14T17:31:53Z	check-dialog	run	d3a3919	b5402571c25625bc	exit 0, 2.3 s	holds
+2026-12-14T17:38:26Z	check-live	run	77c79d1	99b6bb7051af798f	exit 0, 4.4 s	holds
+2026-12-14T17:38:31Z	check-live	sync	77c79d1	99b6bb7051af798f	pass-2 answers: early results show stage 1 of 3 instead of a number; scoring unchanged; check rerun and passed	holds
+2026-12-14T17:38:31Z	check-handoff	run	77c79d1	99b6bb7051af798f	exit 0, 2 s	holds
+2026-12-14T17:38:33Z	check-handoff	sync	77c79d1	99b6bb7051af798f	pass-2 answers: early results show stage 1 of 3 instead of a number; scoring unchanged; check rerun and passed	holds

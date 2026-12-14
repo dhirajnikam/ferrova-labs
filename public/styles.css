@@ -122,9 +122,9 @@ b { font-weight: 600; color: var(--ink); }
 .console figcaption .ico { color: var(--accent-d); }
 @media (prefers-reduced-motion: no-preference) {
   .con-lines li { animation: con-in .45s cubic-bezier(.2,.7,.2,1) both; }
-  .con-lines li:nth-child(1) { animation-delay: .2s; } .con-lines li:nth-child(2) { animation-delay: .7s; } .con-lines li:nth-child(3) { animation-delay: 1.2s; }
-  .con-lines li:nth-child(4) { animation-delay: 1.7s; } .con-lines li:nth-child(5) { animation-delay: 2.2s; }
-  .con-lines li:last-child .ico { animation: pulse 2s 2.7s ease-in-out infinite; }
+  .con-lines li:nth-child(1) { animation-delay: .1s; } .con-lines li:nth-child(2) { animation-delay: .35s; } .con-lines li:nth-child(3) { animation-delay: .6s; }
+  .con-lines li:nth-child(4) { animation-delay: .85s; } .con-lines li:nth-child(5) { animation-delay: 1.1s; }
+  .con-lines li:last-child .ico { animation: pulse 2s 1.6s ease-in-out infinite; }
   @keyframes con-in { from { opacity: 0; transform: translateY(6px); } }
   @keyframes pulse { 50% { opacity: .35; } }
 }
@@ -328,7 +328,7 @@ b { font-weight: 600; color: var(--ink); }
 .foot nav a:hover, .foot p a:hover { color: var(--ink); }
 .foot-loc { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 600; }
 .foot-loc .ico { color: var(--accent-ink); }
-.foot p:last-child { text-align: right; }
+.foot-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; column-gap: 20px; }
 
 /* mobile call-to-action bar */
 .mcta { display: none; }
@@ -376,6 +376,8 @@ html:not(.js) .check-dlg:target { display: block; position: static; margin: 24px
 .ck-dial.band-foundations { --c: var(--accent-ink); }
 .ck-dial.band-scale { --c: var(--ok-ink); }
 .ck-dial b { font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+.ck-stage b { font-size: 24px; letter-spacing: -0.02em; }
+.ck-dial small { max-width: 84%; margin-inline: auto; line-height: 1.2; }
 .ck-dial small { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .ck-band { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); margin-bottom: 6px; }
 .ck-head p:not(.ck-band) { color: var(--muted); font-size: 15px; }
@@ -495,7 +497,7 @@ html:not(.js) .check-dlg:target { display: block; position: static; margin: 24px
   .console { padding: 14px 14px 16px; }
   .con-lines { font-size: 12.5px; gap: 6px; }
   .con-lines li { padding: 8px 10px; }
-  .con-lines li:nth-child(n+4) { display: none; }
+  .con-lines li:nth-child(3) { display: none; }
   .console figcaption { margin-top: 10px; }
   .hero .lede { font-size: 16.5px; }
   .tools { grid-template-columns: 1fr; gap: 12px; padding: 28px 0; }
@@ -536,7 +538,7 @@ html:not(.js) .check-dlg:target { display: block; position: static; margin: 24px
   .locs { grid-template-columns: 1fr 1fr; }
   .foot-row { grid-template-columns: 1fr; }
   .foot nav { justify-content: flex-start; }
-  .foot p:last-child { text-align: left; display: flex; flex-wrap: wrap; column-gap: 6px; }
+  .foot-meta { justify-content: flex-start; }
   .check-dlg { padding: 20px 18px 24px; border-radius: 18px; }
   .check { min-height: 0; }
   .ck-nav .btn { flex: 1 1 100%; }
@@ -550,6 +552,13 @@ html:not(.js) .check-dlg:target { display: block; position: static; margin: 24px
   .locs { grid-template-columns: 1fr; }
   .hero .actions .btn { width: 100%; }
 }
+@media (max-height: 500px) and (orientation: landscape) and (min-width: 700px) {
+  .hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 24px; }
+  .hero-main { display: grid; gap: 14px; }
+  .console { order: 0; padding: 12px; } .con-top { padding-bottom: 8px; margin-bottom: 8px; }
+  .con-lines { font-size: 12px; gap: 4px; } .con-lines li { padding: 6px 8px; } .con-lines li:nth-child(3) { display: none; }
+  .console figcaption { display: none; }
+}
 @media (max-height: 500px) and (orientation: landscape) {
   .hero { padding-top: 20px; } .hero-main { gap: 14px; } .hero h1 { font-size: 40px; }
   .ck-opt { min-height: 44px; padding-block: 6px; }
@@ -557,7 +566,7 @@ html:not(.js) .check-dlg:target { display: block; position: static; margin: 24px
   .ck-top { margin-bottom: 12px; }
   .check-dlg { padding: 14px 20px; }
   .ck-head { grid-template-columns: 64px 1fr; gap: 14px; padding-bottom: 12px; }
-  .ck-dial { width: 64px; } .ck-dial b { font-size: 22px; } .ck-band { font-size: 18px; } .ck-head p:not(.ck-band) { display: none; }
+  .ck-dial { width: 72px; } .ck-dial b { font-size: 22px; } .ck-stage b { font-size: 15px; } .ck-dial small { font-size: 9px; letter-spacing: 0; } .ck-band { font-size: 18px; } .ck-head p:not(.ck-band) { font-size: 13px; }
   .ck-start { margin-top: 10px; padding: 10px 14px; } .ck-result .ck-nav { margin-top: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
