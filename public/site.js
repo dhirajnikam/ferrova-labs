@@ -288,7 +288,9 @@ if (con) {
     steps.slice(2).forEach((l, j) => later(() => { if (me === token) add(l); }, 500 + j * 600));
     later(() => wait(run, me), 500 + 2 * 600);
   };
+  // On load the first run already stands at the decision, so the first screen shows a person deciding; picking a run replays it.
+  const show = i => { timers.forEach(clearTimeout); timers = []; const me = ++token; list.innerHTML = ""; act.innerHTML = ""; runs[i].lines.slice(0, 4).forEach(l => add(l)); wait(runs[i], me); };
   chips.hidden = false;
   chips.addEventListener("click", e => { const b = e.target.closest("[data-run]"); if (b) play(runs.findIndex(r => r.id === b.dataset.run)); });
-  play(0);
+  show(0);
 }
