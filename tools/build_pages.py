@@ -69,7 +69,7 @@ TAGLINES = {
 TAGLINE = "ambition"
 SLOGAN = " ".join(TAGLINES[TAGLINE])
 # Hero look: "dark" (night blue with an indigo and saffron glow, the default) or "light" (off-white). Both share every other style.
-HERO = "dark"
+HERO = "light"
 CTA = "Get a pilot proposal"
 
 # Logo. Three concepts behind one switch; LOGO picks the one the whole site, the icons and the social card use.
@@ -442,11 +442,11 @@ RUNS = [
 ]
 def con_line(k, i, t): return f'<li class="l-{k}">{ico(i, "ico ico-sm")}<span>{t}</span></li>'
 console_html = f"""<figure class="console" aria-label="Example runs: an AI agent at work, with a person approving the step that matters" data-runs='{html_lib.escape(json.dumps(RUNS, ensure_ascii=False), quote=True)}'>
-        <div class="con-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b class="con-agent">{RUNS[0]["agent"]}</b><span class="con-tag">Example run</span></div>
+        <div class="con-top"><b class="con-agent">{RUNS[0]["agent"]}</b><span class="con-tag">Example run</span></div>
         <div class="con-chips" role="group" aria-label="Pick an example" hidden>{"".join(f'<button type="button" data-run="{r["id"]}" aria-pressed="{"true" if i == 0 else "false"}">{r["chip"]}</button>' for i, r in enumerate(RUNS))}</div>
         <ol class="con-lines">{"".join(con_line(*l) for l in RUNS[0]["lines"])}</ol>
         <div class="con-act"></div>
-        <figcaption>{ico("spark", "ico ico-sm")}People approve what matters. Every step is logged.</figcaption>
+        <figcaption>People approve what matters. Every step is logged.</figcaption>
       </figure>"""
 TOOL_NAMES = [t for _g, items in TOOLS for t in items]
 marquee = "".join(f"<li>{esc(t)}</li>" for t in TOOL_NAMES)
@@ -454,10 +454,9 @@ marquee = "".join(f"<li>{esc(t)}</li>" for t in TOOL_NAMES)
 page("index.html", f"{BRAND} AI: AI engineering from {CITIES}",
  f"{BRAND} AI builds AI agents, machine learning, data platforms, cloud and software for businesses across India, from Pune and Mumbai, and gets AI ready for compliance. Every engagement is tied to a measurable business outcome.",
 f"""<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-main">
-      <p class="eyebrow loc">{ico("pin", "ico ico-sm")}AI engineering · {CITIES}</p>
+      <p class="eyebrow loc">AI engineering, {CITIES}</p>
       <h1 id="hero-title">{TAGLINES[TAGLINE][0]} <em>{TAGLINES[TAGLINE][1]}</em></h1>
       <p class="hero-sub">AI agents, document automation and machine learning, proven on your data.</p>
       <div class="actions"><a href="#check" class="btn btn-accent" data-open-check>Check your AI readiness {ico("arrow", "ico ico-sm")}</a>{to_contact(CTA, cls="btn btn-line")}</div>
@@ -468,8 +467,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
   </div>
   <div class="wrap tools" aria-labelledby="tools-title">
     <p id="tools-title">Tools we build with <small>Tools we use, not partnerships or endorsements</small></p>
-    <p class="sr">{", ".join(esc(t) for t in TOOL_NAMES)}.</p>
-    <div class="marquee" aria-hidden="true"><ul>{marquee}</ul><ul>{marquee}</ul></div>
+    <ul class="tool-list">{marquee}</ul>
   </div>
 </section>
 
@@ -502,7 +500,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <h2 id="pilots-title">Start with one win, <em>ready to scope.</em></h2>
       <p class="lede">Pre-scoped pilots we shape around your workflow and data, each ending with a go or no-go on the number it moves. Or start from your industry.</p>
     </div>
-    <p class="ck-nudge">{ico("spark", "ico ico-sm")}Not sure where you stand? <a href="#check" data-open-check>Take the one-minute readiness check</a></p>
+    <p class="ck-nudge">Not sure where you stand? <a href="#check" data-open-check>Take the one-minute readiness check</a></p>
     {tabs("Where to start", [("pilot-list", "Starter pilots", f'<p class="swipe" aria-hidden="true">Swipe for all six →</p><div class="cards pilots">{pilot_cards}</div>'), ("industries", "By industry", f'<div class="cards inds">{ind_cards}</div>')], "start-tabs")}
   </div>
 </section>
@@ -527,13 +525,13 @@ f"""<section class="hero" aria-labelledby="hero-title">
   </div>
 </section>
 
-<section class="sec dark" id="security" aria-labelledby="security-title">
+<section class="sec sec-alt" id="security" aria-labelledby="security-title">
   <div class="wrap">
     <div class="sec-head split">
       <h2 id="security-title">Your cloud, <em>your rules.</em></h2>
       <p class="lede">{"What we do on every engagement." if PROMISES_CONFIRMED else "Where your data lives and who decides how it is handled."} Anything else is agreed in writing with your security team.</p>
     </div>
-    <div class="secs">{"".join(f'<div>{ico(i)}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in SECURITY)}<div class="sec-cta"><h3>Have a security questionnaire?</h3><a class="btn btn-line sec-ask" href="#contact" data-engagement="unsure" data-ask="Please send your answers to our security questionnaire.">Ask for our security answers</a></div></div>
+    <div class="secs">{"".join(f'<div><h3>{t}</h3><p>{d}</p></div>' for i, t, d in SECURITY)}<div class="sec-cta"><h3>Have a security questionnaire?</h3><a class="btn btn-line sec-ask" href="#contact" data-engagement="unsure" data-ask="Please send your answers to our security questionnaire.">Ask for our security answers</a></div></div>
     <div class="frameworks">
       <p>Frameworks we align to <small>Alignment, not certification</small></p>
       <ul><li>DPDP Act &amp; Rules 2025</li><li>India AI Governance Guidelines</li><li>RBI FREE-AI</li><li>CERT-In directions</li><li>ISO/IEC 42001</li><li>ISO/IEC 27001</li><li>EU AI Act</li><li>GDPR</li><li>OWASP Top 10 for LLMs</li></ul>
@@ -552,8 +550,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
   </div>
 </section>
 
-<section class="sec dark contact" id="contact" aria-labelledby="contact-title">
-  <div class="contact-bg" aria-hidden="true"></div>
+<section class="sec contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap contact-grid">
     <div>
       <h2 id="contact-title">Let’s build <em>what’s next.</em></h2>
@@ -563,7 +560,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
         <li><b>{"We reply within one business day (IST)" if REPLY_FAST else "We reply by email"}</b><span>With questions, and a time to talk if it’s a fit.</span></li>
         <li><b>You get a pilot proposal</b><span>The metric, the data we need, cost and timeline.</span></li>
       </ol>
-      <p class="ck-nudge on-dark">{ico("spark", "ico ico-sm")}Not ready to write yet? <a href="#check" data-open-check>Take the one-minute readiness check</a></p>
+      <p class="ck-nudge">Not ready to write yet? <a href="#check" data-open-check>Take the one-minute readiness check</a></p>
       <ul class="locs" aria-label="Where we are">{"".join(f'<li>{ico("pin")}<b>{c}</b><span>{r}, India</span></li>' for c, r in LOCATIONS)}</ul>
       {f'<p class="alt-contact">{ico("mail")}<span>Prefer email? <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></span></p>' if CONTACT_FORM else ""}
       {social_links("social social-contact")}
