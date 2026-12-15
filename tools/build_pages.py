@@ -421,19 +421,19 @@ CONTACT_FORM_HTML = f"""<form class="form" id="contact-form" action="{FORM_ENDPO
 # The hero console: illustrative agent runs, labelled as examples. No client, no real data. The first run is in the page as
 # plain HTML; site.js plays all three, pauses on the step a person approves, and ends on the matching pilot card.
 RUNS = [
-  {"id": "docs", "chip": "Invoice", "agent": "Document agent", "card": "p-docs", "cta": "Scope the Document AI pilot", "lines": [
+  {"id": "docs", "chip": "Invoice", "agent": "Document agent", "card": "p-docs", "cta": "Scope the Document AI pilot", "who": "your finance reviewer", "metric": "Cost per invoice processed", "lines": [
     ["in", "file", "New file: supplier-invoice-march.pdf"],
     ["ok", "check", "Read 14 fields · GST number valid"],
     ["ok", "check", "Matched to purchase order and goods receipt"],
     ["ask", "users", "Due date unclear · a person confirms it"],
     ["ok", "check", "Draft entry posted to your ERP"]]},
-  {"id": "support", "chip": "Support ticket", "agent": "Support agent", "card": "p-support", "cta": "Scope the support agent pilot", "lines": [
+  {"id": "support", "chip": "Support ticket", "agent": "Support agent", "card": "p-support", "cta": "Scope the support agent pilot", "who": "your support lead", "metric": "Tickets resolved without a hand-off", "lines": [
     ["in", "mail", "New WhatsApp message: “Where is my order?”"],
     ["ok", "check", "Found the order and the courier status"],
     ["ok", "check", "Reply drafted in the customer’s language"],
     ["ask", "users", "Refund asked for · a person approves it"],
     ["ok", "check", "Reply sent · ticket closed with notes"]]},
-  {"id": "forecast", "chip": "Forecast", "agent": "Forecasting agent", "card": "p-forecast", "cta": "Scope the forecasting pilot", "lines": [
+  {"id": "forecast", "chip": "Forecast", "agent": "Forecasting agent", "card": "p-forecast", "cta": "Scope the forecasting pilot", "who": "your planning lead", "metric": "Forecast error against today’s method", "lines": [
     ["in", "file", "Loaded three years of sales by store"],
     ["ok", "check", "Gaps in the data found and flagged"],
     ["ok", "check", "Scored against today’s method on months it never saw"],
@@ -444,9 +444,9 @@ def con_line(k, i, t): return f'<li class="l-{k}">{ico(i, "ico ico-sm")}<span>{t
 console_html = f"""<figure class="console" aria-label="Example runs: an AI agent at work, with a person approving the step that matters" data-runs='{html_lib.escape(json.dumps(RUNS, ensure_ascii=False), quote=True)}'>
         <div class="con-top"><b class="con-agent">{RUNS[0]["agent"]}</b><span class="con-tag">Example run</span></div>
         <div class="con-chips" role="group" aria-label="Pick an example" hidden>{"".join(f'<button type="button" data-run="{r["id"]}" aria-pressed="{"true" if i == 0 else "false"}">{r["chip"]}</button>' for i, r in enumerate(RUNS))}</div>
-        <ol class="con-lines">{"".join(con_line(*l) for l in RUNS[0]["lines"])}</ol>
-        <div class="con-act"></div>
-        <figcaption>People approve what matters. Every step is logged.</figcaption>
+        <ol class="con-lines">{"".join(con_line(*l) for l in RUNS[0]["lines"][:4])}</ol>
+        <div class="con-act"><div class="con-wait"><p><b>Waiting for {RUNS[0]["who"]}</b><span>Nothing posts until a person approves. Every step is logged.</span></p></div></div>
+        <dl class="con-score"><div><dt>Agreed number</dt><dd class="con-metric">{RUNS[0]["metric"]}</dd></div><div><dt>Baseline</dt><dd>Measured on your data in week one</dd></div><div><dt>Decision</dt><dd>Go or no-go against that baseline</dd></div></dl>
       </figure>"""
 TOOL_NAMES = [t for _g, items in TOOLS for t in items]
 marquee = "".join(f"<li>{esc(t)}</li>" for t in TOOL_NAMES)
@@ -464,10 +464,6 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <ul class="proof" aria-label="How we work">{"".join(f'<li>{ico("check", "ico ico-sm")}{t}</li>' for t in PROOF)}</ul>
     </div>
     {console_html}
-  </div>
-  <div class="wrap tools" aria-labelledby="tools-title">
-    <p id="tools-title">Tools we build with <small>Tools we use, not partnerships or endorsements</small></p>
-    <ul class="tool-list">{marquee}</ul>
   </div>
 </section>
 
@@ -522,6 +518,10 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <article class="model"><p class="tag">Month to month</p><h3>Dedicated team</h3><p>AI, data, cloud and software engineers working as part of your team.</p>{to_contact("Build a team", engagement="team")}</article>
       <details class="includes"><summary>Every pilot includes</summary><ul class="gets">{"".join(f'<li>{ico("check", "ico ico-sm")}{t}</li>' for t in ["A workflow chosen with you, and the number it has to move", "A baseline measured on your real data", "A working system on your data, not a slide deck", "A scorecard against the agreed number", "A go or no-go report, with the cost to scale", "Documentation and findings for your team"])}</ul></details>
     </div>
+  </div>
+  <div class="wrap tools" aria-labelledby="tools-title">
+    <p id="tools-title">Tools we build with <small>Tools we use, not partnerships or endorsements</small></p>
+    <ul class="tool-list">{marquee}</ul>
   </div>
 </section>
 

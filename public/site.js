@@ -245,54 +245,50 @@ if (mcta) {
   update();
 }
 
-// Hero console: plays example runs line by line, stops on the step a person approves, and ends on the matching pilot.
-// It plays by itself until the visitor picks a run or presses Approve; with reduced motion every run shows whole.
+// Hero console: plays an example run line by line and stops where a person decides: Approve or Hold.
+// Nothing approves itself; with reduced motion the lines show at once. The visitor can pick another run.
 const con = document.querySelector(".console[data-runs]");
 if (con) {
   const runs = JSON.parse(con.dataset.runs);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const list = con.querySelector(".con-lines"), act = con.querySelector(".con-act"), chips = con.querySelector(".con-chips");
   const icon = n => `<svg class="ico ico-sm" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-  const line = ([k, i, t]) => Object.assign(document.createElement("li"), { className: `l-${k} con-new`, innerHTML: `${icon(i)}<span></span>` });
-  let at = 0, timers = [], auto = !calm, token = 0;
+  let timers = [], token = 0;
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-  const add = l => { const li = line(l); li.querySelector("span").textContent = l[2]; list.append(li); return li; };
-  const finish = (run, me, byHand) => {
-    if (me !== token) return;
-    const approved = add(["ok", "check", "Approved by your team · logged"]);
-    approved.classList.add("l-approved");
-    const done = () => {
+  const add = ([k, i, t], extra = "") => {
+    const li = Object.assign(document.createElement("li"), { className: `l-${k} con-new ${extra}`, innerHTML: `${icon(i)}<span></span>` });
+    li.querySelector("span").textContent = t; list.append(li); return li;
+  };
+  const end = (run, me, line, last) => {
+    add(line, "l-decided");
+    later(() => {
       if (me !== token) return;
-      add(run.lines[4]);
+      if (last) add(last);
       act.innerHTML = `<a class="con-cta" href="#${run.card}">${run.cta} ${icon("arrow")}</a>`;
-      if (byHand) act.querySelector("a").focus({ preventScroll: true });
-      // Plays by itself once: the first run approves itself, then the second run waits for the visitor.
-      if (auto && at === 0) later(() => play(1), 5000);
-    };
-    calm ? done() : later(done, 700);
+      act.querySelector("a").focus({ preventScroll: true });
+    }, calm ? 0 : 600);
+  };
+  const wait = (run, me) => {
+    if (me !== token) return;
+    act.innerHTML = `<div class="con-wait"><p><b></b><span>Nothing posts until a person approves. Every step is logged.</span></p><div class="con-btns"><button type="button" class="btn con-approve">Approve</button><button type="button" class="btn btn-line con-hold">Hold</button></div></div>`;
+    act.querySelector("b").textContent = `Waiting for ${run.who}`;
+    act.querySelector(".con-approve").addEventListener("click", () => { act.innerHTML = ""; end(run, me, ["ok", "check", "Approved by your team · logged"], run.lines[4]); });
+    act.querySelector(".con-hold").addEventListener("click", () => { act.innerHTML = ""; end(run, me, ["ask", "users", "Held and sent back with a note · logged"]); });
   };
   const play = i => {
-    timers.forEach(clearTimeout); timers = []; token++; const me = token;
-    at = i; const run = runs[i];
+    timers.forEach(clearTimeout); timers = []; const me = ++token; const run = runs[i];
     con.querySelector(".con-agent").textContent = run.agent;
+    con.querySelector(".con-metric").textContent = run.metric;
     chips.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
     list.innerHTML = ""; act.innerHTML = "";
     const steps = run.lines.slice(0, 4);
-    const ask = () => {
-      if (me !== token) return;
-      const b = Object.assign(document.createElement("button"), { type: "button", className: "btn con-approve", textContent: "Approve" });
-      b.addEventListener("click", () => { auto = false; b.disabled = true; finish(run, me, true); act.innerHTML = ""; });
-      act.append(b);
-      // Playing by itself, the console approves after a pause so the run reaches its end.
-      if (auto && i === 0) later(() => { if (me === token && b.isConnected) { b.classList.add("pressed"); later(() => { if (me === token) { act.innerHTML = ""; finish(run, me); } }, 350); } }, 2600);
-    };
-    if (calm) { steps.forEach(add); finish(run, me); act.innerHTML = `<a class="con-cta" href="#${run.card}">${run.cta} ${icon("arrow")}</a>`; return; }
+    if (calm) { steps.forEach(l => add(l)); wait(run, me); return; }
     // The first two lines are there at once, so the box is never empty.
-    steps.slice(0, 2).forEach(add);
-    steps.slice(2).forEach((l, j) => later(() => { if (me === token) add(l); }, 600 + j * 650));
-    later(ask, 600 + 2 * 650);
+    steps.slice(0, 2).forEach(l => add(l));
+    steps.slice(2).forEach((l, j) => later(() => { if (me === token) add(l); }, 500 + j * 600));
+    later(() => wait(run, me), 500 + 2 * 600);
   };
   chips.hidden = false;
-  chips.addEventListener("click", e => { const b = e.target.closest("[data-run]"); if (!b) return; auto = false; play(runs.findIndex(r => r.id === b.dataset.run)); });
+  chips.addEventListener("click", e => { const b = e.target.closest("[data-run]"); if (b) play(runs.findIndex(r => r.id === b.dataset.run)); });
   play(0);
 }

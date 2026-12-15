@@ -746,3 +746,28 @@ h2 { font-weight: 550; }
 .proof .ico, .gets .ico, .pv .gets .ico { color: var(--ink); }
 .ex-rows i { background: linear-gradient(90deg, var(--brand) var(--w), rgba(22,23,28,.08) var(--w)); }
 @media (min-width: 1001px) { .faq { max-width: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; align-items: start; border-top: 0; } .faq .qa { border-top: 1px solid var(--line); } }
+
+/* hero console v3: the run stops where a person decides, and the agreed number sits under it */
+.console { min-height: 0; }
+.con-act { display: block; margin-top: 12px; }
+.con-wait { display: grid; gap: 12px; padding: 12px 14px; border-left: 2px solid var(--brand); background: var(--brand-soft); border-radius: 0 var(--r-control) var(--r-control) 0; }
+.con-wait p { display: grid; gap: 2px; font-size: 14px; color: var(--body); }
+.con-wait b { color: var(--ink); font-size: 15px; }
+.con-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.con-btns .btn { min-height: 44px; padding: 0 18px; font-size: 14px; }
+.con-hold { background: var(--card); }
+.l-decided { color: var(--ok-ink); }
+.l-ask.l-decided { color: var(--ink); }
+.con-score { margin: 16px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+.con-score div { padding: 12px 12px 0 0; display: grid; gap: 2px; }
+.con-score div + div { padding-left: 12px; border-left: 1px solid var(--line); }
+.con-score dt { font-size: 12px; color: var(--muted); }
+.con-score dd { margin: 0; font-size: 13.5px; line-height: 1.35; color: var(--ink); font-weight: 500; }
+@media (max-width: 760px) { .con-score { grid-template-columns: 1fr; } .con-score div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); padding-bottom: 8px; } html { scroll-padding-bottom: 96px; } }
+
+/* Find, Prove, Scale: the decision step carries the filled dot, the line runs the full width */
+.steps li:nth-child(3)::before { right: -16px; }
+.steps li:nth-child(2)::after { width: 17px; height: 17px; top: 2px; background: var(--brand); border-color: var(--brand); }
+.steps li:nth-child(3)::after { left: 0; background: var(--bg); border: 3px solid var(--ink); }
+.steps li:last-child::before { right: 0; }
+#approach .tools { margin-top: 48px; }
