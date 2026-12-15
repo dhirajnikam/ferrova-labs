@@ -69,7 +69,7 @@ b { font-weight: 600; color: var(--ink); }
 .brand-name { font: 700 19px/1 var(--sans); letter-spacing: -0.03em; }
 .brand-name span { font-weight: 500; color: var(--muted); }
 .nav { display: flex; align-items: center; gap: 28px; }
-.nav a:not(.btn) { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; font-size: 14.5px; font-weight: 500; color: var(--body); transition: color .15s; }
+.nav a:not(.btn) { min-height: 44px; min-width: 44px; justify-content: center; display: inline-flex; align-items: center; text-decoration: none; font-size: 14.5px; font-weight: 500; color: var(--body); transition: color .15s; }
 .nav a:not(.btn):hover { color: var(--ink); }
 .nav .btn { min-height: 44px; padding: 0 18px; font-size: 14px; }
 .menu { display: none; position: relative; }
@@ -512,9 +512,7 @@ html:not(.js) .check-dlg:target { display: block; position: static; margin: 24px
   .console { padding: 14px 14px 16px; }
   .con-lines { font-size: 12.5px; gap: 6px; }
   .con-lines li { padding: 8px 10px; }
-  /* phones: the newest four lines show, like a terminal that scrolls */
   .console { min-height: 392px; }
-  .con-lines li:nth-last-child(n+5) { display: none; }
   .console figcaption { margin-top: 10px; }
   .hero .lede { font-size: 16.5px; }
   .tools { grid-template-columns: 1fr; gap: 12px; padding: 28px 0; }
@@ -577,7 +575,7 @@ html:not(.js) .check-dlg:target { display: block; position: static; margin: 24px
   .hero-sub { display: block; order: 0; margin: -4px 0 0; font-size: 15px; line-height: 1.4; }
   .hero .lede { display: none; }
   .hero .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .hero .actions .btn { padding: 0 10px; font-size: 13.5px; }
-  .con-agent { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .con-top .dots { display: none; }
 }
 @media (max-height: 500px) and (orientation: landscape) and (min-width: 700px) {
   .hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: start; }
@@ -613,7 +611,7 @@ html:not(.js) .check-dlg:target { display: block; position: static; margin: 24px
 .ex-chat p { max-width: 86%; padding: 7px 11px; border-radius: 12px; }
 .ex-chat .q { justify-self: end; background: var(--brand); border-bottom-right-radius: 4px; }
 .ex-chat .a { background: rgba(255,255,255,.08); border-bottom-left-radius: 4px; }
-.ex-chat .src { display: inline-block; margin-top: 4px; font: 500 11.5px var(--mono); color: var(--accent-d); }
+.ex-chat .src { display: inline-block; margin-top: 4px; font: 500 12px var(--mono); color: var(--accent-d); }
 .ex-spark { width: 100%; height: 56px; overflow: visible; }
 .ex-spark path { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .ex-spark .act { stroke: #AEB8FF; }
