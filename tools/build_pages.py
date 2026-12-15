@@ -475,7 +475,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
   <div class="dlg-head">
     <div>
       <p class="eyebrow">AI readiness check · about a minute</p>
-      <h2 id="check-title">How ready is your business <em>for AI?</em></h2>
+      <h2 id="check-title">How ready is your business for AI?</h2>
     </div>
     <button type="button" class="dlg-x" data-close-check aria-label="Close the readiness check">{ico("x", "ico ico-lg")}</button>
   </div>
@@ -486,7 +486,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
 <section class="sec" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <div class="sec-head split">
-      <h2 id="services-title">Six services. <em>One measure: impact.</em></h2>
+      <h2 id="services-title">What we build</h2>
       <p class="lede">AI first, built on the software, cloud and data underneath, with governance through every layer, so it still works a year after launch. Each one is tied to a number we track with you.</p>
     </div>
     <p class="swipe" aria-hidden="true">Swipe the tabs for all six →</p>
@@ -497,7 +497,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
 <section class="sec alt" id="pilots" aria-labelledby="pilots-title">
   <div class="wrap">
     <div class="sec-head split">
-      <h2 id="pilots-title">Start with one win, <em>ready to scope.</em></h2>
+      <h2 id="pilots-title">Pilots we can scope with you</h2>
       <p class="lede">Pre-scoped pilots we shape around your workflow and data, each ending with a go or no-go on the number it moves. Or start from your industry.</p>
     </div>
     <p class="ck-nudge">Not sure where you stand? <a href="#check" data-open-check>Take the one-minute readiness check</a></p>
@@ -508,7 +508,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
 <section class="sec" id="approach" aria-labelledby="approach-title">
   <div class="wrap">
     <div class="sec-head split">
-      <h2 id="approach-title">Proof first. <em>Then scale.</em></h2>
+      <h2 id="approach-title">How an engagement runs</h2>
       <p class="lede">Every engagement starts small, on one workflow, with a number agreed up front, and grows only when it pays.</p>
     </div>
     <ol class="steps">
@@ -527,8 +527,8 @@ f"""<section class="hero" aria-labelledby="hero-title">
 
 <section class="sec sec-alt" id="security" aria-labelledby="security-title">
   <div class="wrap">
-    <div class="sec-head split">
-      <h2 id="security-title">Your cloud, <em>your rules.</em></h2>
+    <div class="sec-head stack">
+      <h2 id="security-title">Your data stays where you decide</h2>
       <p class="lede">{"What we do on every engagement." if PROMISES_CONFIRMED else "Where your data lives and who decides how it is handled."} Anything else is agreed in writing with your security team.</p>
     </div>
     <div class="secs">{"".join(f'<div><h3>{t}</h3><p>{d}</p></div>' for i, t, d in SECURITY)}<div class="sec-cta"><h3>Have a security questionnaire?</h3><a class="btn btn-line sec-ask" href="#contact" data-engagement="unsure" data-ask="Please send your answers to our security questionnaire.">Ask for our security answers</a></div></div>
@@ -542,7 +542,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
 <section class="sec" id="faq" aria-labelledby="faq-title">
   <div class="wrap faq-grid">
     <div class="sec-head">
-      <h2 id="faq-title">Questions, <em>answered.</em></h2>
+      <h2 id="faq-title">Questions buyers ask first</h2>
       <p class="lede">What buyers ask us first. Anything else, {"ask in the form" if CONTACT_FORM else "email us"}.</p>
       <a class="btn btn-line faq-ask" href="#contact" data-engagement="unsure">{ico("mail", "ico ico-sm")}Ask your own question</a>
     </div>
@@ -553,7 +553,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
 <section class="sec contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap contact-grid">
     <div>
-      <h2 id="contact-title">Let’s build <em>what’s next.</em></h2>
+      <h2 id="contact-title">Tell us what you want to build</h2>
       <p class="lede">Tell us the work you’d like AI to take on, or the number you want to move.</p>
       <ol class="next">
         <li><b>An engineer reads it</b><span>Someone who builds these systems, not a salesperson.</span></li>
@@ -574,7 +574,7 @@ page("404.html", f"Page not found: {BRAND} AI", "This page does not exist.",
 f"""<section class="hero lost" aria-labelledby="page-title">
   <div class="wrap">
     <p class="eyebrow">Error 404</p>
-    <h1 id="page-title">Lost <em>page.</em></h1>
+    <h1 id="page-title">This page does not exist</h1>
     <p class="lede">The page you’re looking for doesn’t exist or has moved. Everything lives on one page.</p>
     <div class="actions"><a class="btn btn-ink" href="index.html">Go to the homepage</a><a class="btn btn-line" href="index.html#contact">{CTA}</a></div>
   </div>
@@ -592,13 +592,13 @@ def concept(name):
             f'<a class="link" href="logo-{name}.svg" download>Download SVG {ico("arrow", "ico ico-sm")}</a></article>')
 def lockup(cls, top, bottom, tile):
     return (f'<div class="block {cls}"><span class="brand">{logo_svg(top=top, bottom=bottom, tile=tile).replace("<svg xmlns", "<svg class=\"mark\" aria-hidden=\"true\" xmlns")}{WORDMARK}</span></div>')
-SWATCHES = [("Navy ink", "#0F1733", "Headings, buttons, text"), ("Indigo", "#2E3A8C", "Links, tabs, highlights"), ("Paper", "#FAFAF8", "Page background"), ("Mist", "#F1F2F6", "Alternate sections, cards"), ("Night", "#0D1330", "Dark sections, the hero console"), ("Logo tile", INK_HEX, "The tile behind the mark"), ("Saffron", SAFFRON_HEX, "The logo dot and small accents only"), ("Leaf", "#0F5A2C", "Status only: ticks, done, success")]
+SWATCHES = [("Ink", "#16171C", "Headings, buttons, text"), ("Indigo", "#2E3A8C", "Links, active states, the one accent"), ("Paper", "#FAF9F6", "Page background"), ("Stone", "#F2F1EC", "Alternate sections, example panels"), ("Logo tile", INK_HEX, "The tile behind the mark"), ("Saffron", SAFFRON_HEX, "The logo dot and small accents only"), ("Leaf", "#2F6B45", "Status only: done, approved")]
 PRIVACY_CONTACT = ("It asks for your name, work email and company, the kind of help you need and a message. " + ("It is sent to our form service and read by our team, only to reply to you." if FORM_ENDPOINT else "On this site it opens your own email app with the request written out, so it reaches us only if you press send there, and we read it only to reply to you.")) if CONTACT_FORM else "When you email us, we read it only to reply to you. You choose what to write."
 page("privacy.html", f"Privacy: {BRAND} AI", f"What the {BRAND} AI website collects and how to reach us about it.",
 f"""<section class="hero brand-hero" aria-labelledby="page-title">
   <div class="wrap prose">
     <p class="eyebrow">Privacy</p>
-    <h1 id="page-title">What this site <em>collects.</em></h1>
+    <h1 id="page-title">What this site collects</h1>
     <h2>{"The contact form" if CONTACT_FORM else "Email"}</h2>
     <p>{PRIVACY_CONTACT}</p>
     <h2>The readiness check</h2>
@@ -616,14 +616,14 @@ page("brand.html", f"Brand: {BRAND} AI", f"The {BRAND} AI logo, colours and how 
 f"""<section class="hero brand-hero" aria-labelledby="page-title">
   <div class="wrap">
     <p class="eyebrow">Brand</p>
-    <h1 id="page-title">One mark, <em>everywhere.</em></h1>
+    <h1 id="page-title">One mark, used everywhere</h1>
     <p class="lede">The {BRAND} AI logo, the colours around it and the few rules that keep it looking the same everywhere.</p>
     <div class="bconcepts">{"".join(concept(n) for n in (LOGO, *[x for x in LOGOS if x != LOGO]))}</div>
   </div>
 </section>
 <section class="sec alt" aria-labelledby="use-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="use-title">Lockups <em>and limits.</em></h2></div>
+    <div class="sec-head"><h2 id="use-title">Lockups and limits</h2></div>
     <div class="blocks">
       {lockup("light", IVORY_HEX, SAFFRON_HEX, INK_HEX)}
       {lockup("dark", IVORY_HEX, SAFFRON_HEX, "#2B3270")}
@@ -640,7 +640,7 @@ f"""<section class="hero brand-hero" aria-labelledby="page-title">
 </section>
 <section class="sec" aria-labelledby="col-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="col-title">Navy, indigo, <em>a touch of saffron.</em></h2></div>
+    <div class="sec-head"><h2 id="col-title">Ink, indigo and paper</h2></div>
     <ul class="swatches">{"".join(f'<li><span style="background:{hx}"></span><b>{n}</b><code>{hx}</code><small>{u}</small></li>' for n, hx, u in SWATCHES)}</ul>
     <p class="btype">Headings and text in <b>Hanken Grotesk</b>, small labels in <b>JetBrains Mono</b>.</p>
   </div>

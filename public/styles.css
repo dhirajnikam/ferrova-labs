@@ -735,3 +735,14 @@ h1 em, h2 em, .dark h2 em { font-weight: 400; color: var(--ink); background: non
 .contact .ck-nudge { margin: 24px 0 0; }
 .swipe { font: 400 13px var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
 @media (max-width: 760px) { .secs > div { grid-template-columns: 1fr; } }
+/* headings are plain sentences, one weight; sections vary their layout */
+h1 em, h2 em { font-weight: inherit; }
+h2 { font-weight: 550; }
+.sec-head.stack { max-width: 62ch; }
+.faq-grid { grid-template-columns: 1fr; gap: 32px; }
+.faq-grid .sec-head { position: static; max-width: 62ch; }
+.faq { max-width: 880px; }
+.measure span { font: 500 14px var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.proof .ico, .gets .ico, .pv .gets .ico { color: var(--ink); }
+.ex-rows i { background: linear-gradient(90deg, var(--brand) var(--w), rgba(22,23,28,.08) var(--w)); }
+@media (min-width: 1001px) { .faq { max-width: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; align-items: start; border-top: 0; } .faq .qa { border-top: 1px solid var(--line); } }
