@@ -297,7 +297,7 @@ def page(file, title, desc, body, home=True):
     <nav aria-label="Footer">{"".join(f'<a href="{foot_p}{h}">{t}</a>' for h, t in FOOT_NAV)}<a href="{foot_p}#contact">Contact</a></nav>
     {social_links("social")}
     <p class="foot-loc">{ico("pin", "ico ico-sm")}{" · ".join(c for c, _r in LOCATIONS)}, India</p>
-    <p class="foot-meta"><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a><span>© <span id="year">2026</span> {BRAND} AI</span><a href="privacy.html">Privacy</a><a href="brand.html">Brand</a></p>
+    <p class="foot-meta"><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a><span>© <span id="year">2026</span> {BRAND} AI</span><span class="foot-links"><a href="privacy.html">Privacy</a><a href="brand.html">Brand</a></span></p>
   </div>
 </footer>
 {f'<a class="mcta btn btn-accent away" href="#check" data-open-check>Check your AI readiness {ico("arrow", "ico ico-sm")}</a>' if home else ""}
@@ -318,7 +318,7 @@ def mail_href(attrs):
     get = lambda k: (re.search(f'data-{k}="([^"]*)"', attrs) or [None, None])[1]
     pilot, service, ask, eng, industry = get("pilot"), get("service"), get("ask"), get("engagement"), get("industry")
     industry = industry and html_lib.unescape(industry)
-    if industry: subject, line = f"{industry}: use case", f"We would like to discuss an AI use case in {industry.lower()}."
+    if industry: subject, line = f"{industry}: use case", f"We would like to discuss an AI use case in {industry}."
     elif pilot: subject, line = pilot, f"We would like to scope the {pilot}."
     elif ask: subject, line = "Security questions", ask
     elif service in SERVICE_NAMES: subject, line = f"{SERVICE_NAMES[service]}: pilot proposal", f"We would like a pilot proposal for {SERVICE_NAMES[service]}."
@@ -459,6 +459,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
     <div class="hero-main">
       <p class="eyebrow loc">{ico("pin", "ico ico-sm")}AI engineering · {CITIES}</p>
       <h1 id="hero-title">{TAGLINES[TAGLINE][0]} <em>{TAGLINES[TAGLINE][1]}</em></h1>
+      <p class="hero-sub">AI agents, document automation and machine learning, proven on your data.</p>
       <div class="actions"><a href="#check" class="btn btn-accent" data-open-check>Check your AI readiness {ico("arrow", "ico ico-sm")}</a>{to_contact(CTA, cls="btn btn-line")}</div>
       <p class="lede">We design, build and run <b>AI agents, document automation and machine learning</b> for businesses across India. Each one is proven on your own data before you scale.</p>
       <ul class="proof" aria-label="How we work">{"".join(f'<li>{ico("check", "ico ico-sm")}{t}</li>' for t in PROOF)}</ul>
@@ -472,7 +473,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
   </div>
 </section>
 
-<dialog class="check-dlg" id="check" aria-labelledby="check-title">
+<dialog class="check-dlg" id="check" aria-labelledby="check-title" tabindex="-1">
   <div class="dlg-head">
     <div>
       <p class="eyebrow">AI readiness check · about a minute</p>
@@ -532,7 +533,6 @@ f"""<section class="hero" aria-labelledby="hero-title">
       <h2 id="security-title">Your cloud, <em>your rules.</em></h2>
       <p class="lede">{"What we do on every engagement." if PROMISES_CONFIRMED else "Where your data lives and who decides how it is handled."} Anything else is agreed in writing with your security team.</p>
     </div>
-    <p class="swipe" aria-hidden="true">Swipe for all eight →</p>
     <div class="secs">{"".join(f'<div>{ico(i)}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in SECURITY)}<div class="sec-cta"><h3>Have a security questionnaire?</h3><a class="btn btn-line sec-ask" href="#contact" data-engagement="unsure" data-ask="Please send your answers to our security questionnaire.">Ask for our security answers</a></div></div>
     <div class="frameworks">
       <p>Frameworks we align to <small>Alignment, not certification</small></p>
@@ -546,6 +546,7 @@ f"""<section class="hero" aria-labelledby="hero-title">
     <div class="sec-head">
       <h2 id="faq-title">Questions, <em>answered.</em></h2>
       <p class="lede">What buyers ask us first. Anything else, {"ask in the form" if CONTACT_FORM else "email us"}.</p>
+      <a class="btn btn-line faq-ask" href="#contact" data-engagement="unsure">{ico("mail", "ico ico-sm")}Ask your own question</a>
     </div>
     <div class="faq">{"".join(f'<details class="qa" name="faq"><summary>{q}<span class="pm" aria-hidden="true"></span></summary><p>{a}</p></details>' for q, a in FAQ)}</div>
   </div>
@@ -706,7 +707,7 @@ Key facts:
 
 ## AI readiness check
 
-- [Readiness check]({U}#check): opens over the page; six questions in the browser (data, workflow, the number to move, ownership, data rules, engineering) give a score out of 100, the gaps to fix first and a suggested first step. It is a self-assessment, not an audit, and sends nothing unless the visitor chooses to share the result {"through the contact form" if CONTACT_FORM else "by email"}.
+- [Readiness check]({U}#check): opens over the page; six questions in the browser (data, workflow, the number to move, ownership, data rules, engineering) give a readiness result (early results show the first of three stages; others show a score out of 100), the gaps to fix first and a suggested first step. It is a self-assessment, not an audit, and sends nothing unless the visitor chooses to share the result {"through the contact form" if CONTACT_FORM else "by email"}.
 
 ## Security
 

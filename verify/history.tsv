@@ -428,3 +428,7 @@ ts	id	event	commit	hash	note	result
 2026-12-14T18:28:47Z	pilot-prefill	sync	74ac3fd	6003bba32a59758e	round 2: playable console, pilot example outputs, header dark on all pages, nudges to the check; rerun passed	holds
 2026-12-14T18:28:48Z	check-dialog	run	74ac3fd	6003bba32a59758e	exit 0, 2.1 s	holds
 2026-12-14T18:28:50Z	check-dialog	sync	74ac3fd	6003bba32a59758e	round 2: playable console, pilot example outputs, header dark on all pages, nudges to the check; rerun passed	holds
+2026-12-15T00:06:29Z	pilot-prefill	run	1f85aa0	930ab3078d3262f8	exit 0, 1.7 s	holds
+2026-12-15T00:06:31Z	pilot-prefill	sync	1f85aa0	930ab3078d3262f8	round 3: console plays once, focus to pilot link, sec tile column, dial 96px; rerun passed	holds
+2026-12-15T00:06:31Z	check-dialog	run	1f85aa0	930ab3078d3262f8	exit 0, 2.4 s	holds
+2026-12-15T00:06:34Z	check-dialog	sync	1f85aa0	930ab3078d3262f8	round 3: console plays once, focus to pilot link, sec tile column, dial 96px; rerun passed	holds

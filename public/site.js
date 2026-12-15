@@ -257,7 +257,7 @@ if (con) {
   let at = 0, timers = [], auto = !calm, token = 0;
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
   const add = l => { const li = line(l); li.querySelector("span").textContent = l[2]; list.append(li); return li; };
-  const finish = (run, me) => {
+  const finish = (run, me, byHand) => {
     if (me !== token) return;
     const approved = add(["ok", "check", "Approved by your team · logged"]);
     approved.classList.add("l-approved");
@@ -265,7 +265,9 @@ if (con) {
       if (me !== token) return;
       add(run.lines[4]);
       act.innerHTML = `<a class="con-cta" href="#${run.card}">${run.cta} ${icon("arrow")}</a>`;
-      if (auto) later(() => play((at + 1) % runs.length), 6000);
+      if (byHand) act.querySelector("a").focus({ preventScroll: true });
+      // Plays by itself once: the first run approves itself, then the second run waits for the visitor.
+      if (auto && at === 0) later(() => play(1), 5000);
     };
     calm ? done() : later(done, 700);
   };
@@ -279,14 +281,16 @@ if (con) {
     const ask = () => {
       if (me !== token) return;
       const b = Object.assign(document.createElement("button"), { type: "button", className: "btn con-approve", textContent: "Approve" });
-      b.addEventListener("click", () => { auto = false; b.disabled = true; finish(run, me); act.innerHTML = ""; });
+      b.addEventListener("click", () => { auto = false; b.disabled = true; finish(run, me, true); act.innerHTML = ""; });
       act.append(b);
       // Playing by itself, the console approves after a pause so the run reaches its end.
-      if (auto) later(() => { if (me === token && b.isConnected) { b.classList.add("pressed"); later(() => { if (me === token) { act.innerHTML = ""; finish(run, me); } }, 350); } }, 2600);
+      if (auto && i === 0) later(() => { if (me === token && b.isConnected) { b.classList.add("pressed"); later(() => { if (me === token) { act.innerHTML = ""; finish(run, me); } }, 350); } }, 2600);
     };
     if (calm) { steps.forEach(add); finish(run, me); act.innerHTML = `<a class="con-cta" href="#${run.card}">${run.cta} ${icon("arrow")}</a>`; return; }
-    steps.forEach((l, j) => later(() => { if (me === token) add(l); }, 250 + j * 650));
-    later(ask, 250 + steps.length * 650);
+    // The first two lines are there at once, so the box is never empty.
+    steps.slice(0, 2).forEach(add);
+    steps.slice(2).forEach((l, j) => later(() => { if (me === token) add(l); }, 600 + j * 650));
+    later(ask, 600 + 2 * 650);
   };
   chips.hidden = false;
   chips.addEventListener("click", e => { const b = e.target.closest("[data-run]"); if (!b) return; auto = false; play(runs.findIndex(r => r.id === b.dataset.run)); });

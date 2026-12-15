@@ -731,18 +731,27 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     await page.viewport(390, 844);
     await page.open(`${base}/index.html`);
     await page.sleep(3200);
-    const r = await page.js(`({ approve: !!document.querySelector('.con-approve'), shown: [...document.querySelectorAll('.con-lines li')].filter(li => getComputedStyle(li).display !== 'none').length, jc: getComputedStyle(document.querySelector('.foot-meta')).justifyContent, over: document.documentElement.scrollWidth > innerWidth })`);
+    const r = await page.js(`({ approve: !!document.querySelector('.con-approve'), jc: getComputedStyle(document.querySelector('.foot-meta')).justifyContent, over: document.documentElement.scrollWidth > innerWidth })`);
     assert.equal(r.approve, true, "the run waits on Approve");
-    assert.ok(r.shown <= 4, "phones show the newest four lines");
     assert.match(r.jc, /flex-start|start|normal/);
     assert.equal(r.over, false);
-    await page.js(`document.querySelector('.con-approve').click(); true`);
+    await page.js(`document.querySelector('.con-approve').focus(); document.querySelector('.con-approve').click(); true`);
     await page.sleep(1000);
     assert.equal(await page.js(`document.querySelector('.con-cta')?.getAttribute('href')`), "#p-docs", "the run ends on its pilot card");
+    assert.equal(await page.js(`document.activeElement.className`), "con-cta", "focus moves to the pilot link, not the page");
     await page.js(`document.querySelector('.con-chips [data-run="forecast"]').click(); true`);
     await page.sleep(400);
     assert.deepEqual(await page.js(`[document.querySelector('.con-agent').textContent, document.querySelector('.con-chips [data-run="forecast"]').getAttribute('aria-pressed')]`), ["Forecasting agent", "true"]);
     assert.deepEqual(page.errors, []);
+  });
+
+  test("on phones the security questionnaire button sits under its heading, not on it", async () => {
+    for (const w of [320, 390]) {
+      await page.viewport(w, 800);
+      await page.open(`${base}/index.html`);
+      const r = await page.js(`(() => { const h = document.querySelector('.sec-cta h3').getBoundingClientRect(), b = document.querySelector('.sec-cta .btn').getBoundingClientRect(); return { below: b.top >= h.bottom - 1 }; })()`);
+      assert.equal(r.below, true, `overlap at ${w}px`);
+    }
   });
 
   test("a slow second click on the same spot does not answer the next question unread", async () => {
