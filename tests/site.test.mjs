@@ -673,11 +673,7 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     await page.js(`document.querySelector('#p-forecast a[data-mail]').click(); true`);
     assert.equal(await page.js(`scrollY`), y, "the click does not travel the page");
     assert.equal(await page.js(`location.protocol`), "http:", "the test browser stays on the page");
-    const bar = await page.js(`(() => { const b = document.querySelector('.mailbar.show'); if (!b) return null; const r = b.getBoundingClientRect(); return { text: b.innerText, top: r.top, bottom: r.bottom }; })()`);
-    assert.ok(bar, "the click answers on the page");
-    assert.match(bar.text, /No email app\? Write to info@samadhanai\.in/);
-    assert.match(bar.text, /Copy address/);
-    assert.ok(bar.top >= 0 && bar.bottom <= 844, `bar on screen: ${bar.top}-${bar.bottom}`);
+    assert.equal(await page.js(`document.querySelector('.mailbar')`), null, "no popup over the page");
     const industry = await page.js(`document.querySelector('.ind a[data-mail]').getAttribute('href')`);
     assert.match(decodeURIComponent(industry.replaceAll("&amp;", "&")), /subject=Banking, NBFC & insurance: use case/, "industry buttons name the industry");
   });

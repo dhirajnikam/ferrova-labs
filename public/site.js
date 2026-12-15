@@ -74,30 +74,6 @@ if (dlg?.showModal) {
 
 // Email buttons: automated browsers (tests, reviewers) set navigator.webdriver, so they never open the real email app here.
 if (navigator.webdriver) document.addEventListener("click", e => { if (e.target.closest("a[data-mail], #contact-mail a.btn")) e.preventDefault(); });
-// Every email button answers on the page too: a visitor on webmail sees the address and can copy it, so a click never does nothing.
-document.addEventListener("click", e => {
-  const a = e.target.closest("a[data-mail], #contact-mail a.btn");
-  if (!a) return;
-  const to = decodeURIComponent(a.getAttribute("href").slice(7).split("?")[0]);
-  let bar = document.querySelector(".mailbar");
-  if (!bar) {
-    bar = document.createElement("div");
-    bar.className = "mailbar";
-    bar.setAttribute("role", "status");
-    bar.innerHTML = `<p><b>Your email app should open with the email written.</b> <span>No email app? Write to <a></a>.</span></p>
-      <button type="button" class="btn btn-accent mb-copy">Copy address</button><button type="button" class="mb-close" aria-label="Close">×</button>`;
-    document.body.append(bar);
-    bar.querySelector(".mb-close").addEventListener("click", () => bar.classList.remove("show"));
-    bar.querySelector(".mb-copy").addEventListener("click", async ev => {
-      try { await navigator.clipboard.writeText(bar.dataset.to); ev.target.textContent = "Copied"; }
-      catch { ev.target.textContent = "Select the address to copy it"; }
-    });
-  }
-  bar.dataset.to = to;
-  Object.assign(bar.querySelector("p a"), { href: `mailto:${to}`, textContent: to });
-  bar.querySelector(".mb-copy").textContent = "Copy address";
-  bar.classList.add("show");
-});
 
 // Contact form
 const form = document.getElementById("contact-form");

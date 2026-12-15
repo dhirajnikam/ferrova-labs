@@ -399,15 +399,6 @@ html:not(.js) .check-dlg:target { display: block; position: static; margin: 24px
 .ck-gaps li:nth-child(1) { animation-delay: .35s; } .ck-gaps li:nth-child(2) { animation-delay: .45s; } .ck-gaps li:nth-child(n+3) { animation-delay: .55s; }
 .ck-start { animation-delay: .25s; }
 
-/* the answer to an email button: fixed at the bottom, above the phone bar */
-.mailbar { position: fixed; left: 50%; bottom: 16px; z-index: 60; transform: translate(-50%, 140%); width: min(640px, calc(100% - 24px)); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 16px 14px 20px; background: var(--ink); color: var(--on-dark); border-radius: var(--r-surface); box-shadow: 0 20px 40px -12px rgba(0,0,0,.5); transition: transform .2s; font-size: 15px; }
-.mailbar.show { transform: translate(-50%, 0); }
-.mailbar p { flex: 1 1 260px; margin: 0; }
-.mailbar b { color: inherit; }
-.mailbar a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
-.mailbar .btn { min-height: 44px; background: #fff; color: var(--ink); }
-.mb-close { width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 24px; cursor: pointer; }
-
 /* dark hero option (HERO = "dark" in tools/build_pages.py) */
 .head-dark .site-head { background: rgba(13, 19, 48, .96); border-color: var(--line-d); }
 .head-dark .site-head .brand, .head-dark .menu summary { color: var(--on-dark); }
