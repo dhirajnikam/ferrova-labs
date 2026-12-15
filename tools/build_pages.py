@@ -14,6 +14,7 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
   <symbol id="i-loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
@@ -34,6 +35,8 @@ BRAND = "Samadhan"
 SITE_URL = "https://samadhanai.in/"
 # ponytail: until there is a form backend, the static site hands submissions to the visitor's email app.
 CONTACT_EMAIL = "info@samadhanai.in"  # empty = form shows the preview notice on static hosting
+CONTACT_PHONE = "+91 22 3595 1704"  # shown as written; the tel: link drops the spaces
+TEL = "tel:" + CONTACT_PHONE.replace(" ", "")
 # Social profiles, in display order. Paste the full URL; an empty one is left off the page.
 # WhatsApp: https://wa.me/91XXXXXXXXXX (country code, no + or spaces).
 SOCIAL = [
@@ -57,7 +60,7 @@ CONTACT_FORM = False
 MAILTO = f"mailto:{CONTACT_EMAIL}?subject=" + "Project%20enquiry"
 NAV = [("#services", "Services"), ("#pilots", "Pilots"), ("#industries", "Industries"), ("#approach", "How we work"), ("#security", "Security"), ("#faq", "FAQ")]
 FOOT_NAV = NAV[:4] + [("#engage", "Ways to work"), ("#security", "Security"), ("#faq", "FAQ")]
-# Where we are. City names only: no street address or phone is published until the owner adds them here.
+# Where we are. City names only: no street address is published until the owner adds one here.
 LOCATIONS = [("Pune", "Maharashtra"), ("Mumbai", "Maharashtra")]
 CITIES = " & ".join(c for c, _r in LOCATIONS)
 # Tagline. Three options behind one switch; each is about where the visitor is heading, never about what is wrong.
@@ -171,7 +174,7 @@ LD = '<script type="application/ld+json">' + json.dumps({
     "@context": "https://schema.org", "@type": "ProfessionalService", "name": f"{BRAND} AI", "url": SITE_URL,
     "logo": SITE_URL + "icon-512.png", "image": SITE_URL + "og.png",
     "slogan": SLOGAN, "description": f"AI engineering company in {CITIES.replace('&', 'and')}, India: AI agents and generative AI, machine learning, AI governance and compliance, data engineering, software development, and cloud and DevOps.",
-    "knowsAbout": [c[1] for c in CAPS], **({"email": CONTACT_EMAIL} if CONTACT_EMAIL else {}), **({"sameAs": [u for _n, u in SOCIAL]} if SOCIAL else {}), "areaServed": "IN",
+    "knowsAbout": [c[1] for c in CAPS], **({"email": CONTACT_EMAIL} if CONTACT_EMAIL else {}), "telephone": CONTACT_PHONE, **({"sameAs": [u for _n, u in SOCIAL]} if SOCIAL else {}), "areaServed": "IN",
     "address": [{"@type": "PostalAddress", "addressLocality": c, "addressRegion": r, "addressCountry": "IN"} for c, r in LOCATIONS],
 }) + "</script>"
 
@@ -297,7 +300,7 @@ def page(file, title, desc, body, home=True):
     <nav aria-label="Footer">{"".join(f'<a href="{foot_p}{h}">{t}</a>' for h, t in FOOT_NAV)}<a href="{foot_p}#contact">Contact</a></nav>
     {social_links("social")}
     <p class="foot-loc">{ico("pin", "ico ico-sm")}{" · ".join(c for c, _r in LOCATIONS)}, India</p>
-    <p class="foot-meta"><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a><span>© <span id="year">2026</span> {BRAND} AI</span><span class="foot-links"><a href="privacy.html">Privacy</a><a href="brand.html">Brand</a></span></p>
+    <p class="foot-meta"><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a><a href="{TEL}">{CONTACT_PHONE}</a><span>© <span id="year">2026</span> {BRAND} AI</span><span class="foot-links"><a href="privacy.html">Privacy</a><a href="brand.html">Brand</a></span></p>
   </div>
 </footer>
 {f'<a class="mcta btn btn-accent away" href="#check" data-open-check>Check your AI readiness {ico("arrow", "ico ico-sm")}</a>' if home else ""}
@@ -307,7 +310,7 @@ def page(file, title, desc, body, home=True):
 </html>"""
     if not CONTACT_FORM: html = mail_links(html)
     # The 404 page is served at any depth (/a/b), so its own files and links start at the site root.
-    if file == "404.html": html = re.sub(r'(href|src)="(?![/#]|https?:|mailto:|data:)([^"]+)"', r'\1="/\2"', html)
+    if file == "404.html": html = re.sub(r'(href|src)="(?![/#]|https?:|mailto:|tel:|data:)([^"]+)"', r'\1="/\2"', html)
     with open(os.path.join(OUT, file), "w") as f:
         f.write(html)
 
@@ -377,6 +380,7 @@ MAIL_CARD_HTML = f"""<div class="form mail-card" id="contact-mail">
       <h3>Email an engineer</h3>
       <p>Write a few lines: the work you want AI to take on or the number you want to move, your company, and the best way to reach you.</p>
       <a class="btn btn-accent" href="{MAILTO}">{ico("mail")}{CONTACT_EMAIL}</a>
+      <a class="btn btn-line" href="{TEL}" aria-label="Call {CONTACT_PHONE}">{ico("phone")}{CONTACT_PHONE}</a>
       <small>{ico("shield", "ico ico-sm")}We use your details only to reply to you. <a href="privacy.html">How we handle them</a></small>
     </div>"""
 CONTACT_FORM_HTML = f"""<form class="form" id="contact-form" action="{FORM_ENDPOINT or "/api/contact"}" method="post" novalidate{f' data-endpoint' if FORM_ENDPOINT else ""}{' data-reply-fast' if REPLY_FAST else ""}{f' data-email="{CONTACT_EMAIL}"' if CONTACT_EMAIL else ""}>
@@ -682,7 +686,7 @@ Key facts:
 - The recommended first step is a short pilot on one workflow, scored on the client's real data, ending in a go or no-go decision.
 - After a pilot, clients continue with a fixed-milestone project or a dedicated team billed month to month.
 - We work on AWS, Azure and Google Cloud, including Indian regions (Mumbai, Hyderabad, Delhi) for data residency, and align to India's DPDP Act 2023 and DPDP Rules 2025, MeitY's India AI Governance Guidelines (November 2025), RBI's FREE-AI framework (August 2025), CERT-In's incident-reporting directions, ISO/IEC 42001, ISO/IEC 27001, the EU AI Act, GDPR and the OWASP Top 10 for LLM applications. Aligning to a framework is not a certification.
-- Contact is {"through the form on the website or " if CONTACT_FORM else ""}by email at {CONTACT_EMAIL}{"".join(f", {n}: {u}" for n, u in SOCIAL)}; an engineer{" replies within one business day (IST)" if REPLY_FAST else ", not a salesperson, reads and answers each request"}.
+- Contact is {"through the form on the website or " if CONTACT_FORM else ""}by email at {CONTACT_EMAIL} or by phone at {CONTACT_PHONE}{"".join(f", {n}: {u}" for n, u in SOCIAL)}; an engineer{" replies within one business day (IST)" if REPLY_FAST else ", not a salesperson, reads and answers each request"}.
 
 ## Services
 

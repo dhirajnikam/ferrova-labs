@@ -154,7 +154,10 @@ describe("pages and links", () => {
     assert.deepEqual(ld.address.map(a => a.addressLocality), ["Pune", "Mumbai"]);
     assert.ok(cities(await (await fetch(`${base}/privacy.html`)).text()), "privacy");
     assert.ok(cities(await (await fetch(`${base}/llms.txt`)).text()), "llms.txt");
-    assert.doesNotMatch(html, /\+91[\s\d]{8,}|Road|Floor|Tower/, "no invented address or phone");
+    assert.doesNotMatch(html, /Road|Floor|Tower/, "no invented address");
+    assert.deepEqual([...new Set([...html.matchAll(/\+91[\s\d]{8,}/g)].map(m => m[0].replace(/\s/g, "")))], ["+912235951704"], "only the owner's phone number");
+    assert.equal(html.match(/href="tel:\+912235951704"/g)?.length, 2, "contact card and footer call it");
+    assert.equal(ld.telephone, "+91 22 3595 1704", "structured data");
   });
 
   test("nothing honest was lost in the shorter page: every service, pilot, industry, security line and FAQ is still there", async () => {
@@ -791,6 +794,6 @@ describe("in the browser", { skip: !chromePath && "Chrome not found (set CHROME_
     assert.equal(res.status, 404);
     const html = await res.text();
     assert.match(html, /href="\/styles\.css"/);
-    assert.doesNotMatch(html, /(href|src)="(?![\/#]|https?:|mailto:|data:)/, "no relative links left");
+    assert.doesNotMatch(html, /(href|src)="(?![\/#]|https?:|mailto:|tel:|data:)/, "no relative links left");
   });
 });
